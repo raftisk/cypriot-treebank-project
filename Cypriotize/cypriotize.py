@@ -5,8 +5,10 @@ Usage:  python cypriotize.py in.conllu -o out.conllu [--diff [conllu]] [--only k
 Add rules at the bottom (RULES SECTION): a rule is a function of one Sentence, decorated with @rule.
 """
 import argparse, difflib, re, sys
+import os
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 
 import unicodedata
 import logging
@@ -254,14 +256,19 @@ def ligos_llios(s):
     for t in s.find(lemma={"λίγος", "λίγο"}, upos={'DET', "ADV"}):
         t.form, t.lemma = sub(t.form), sub(t.lemma)
 
+NU_LEMMA_EXCEPTIONS = []
+
 @rule
 def final_nu(s):
-    for t in s.find(upos={'NOUN', 'DET', 'ADJ'},
+    ## depending on how granular this rule gets, it can become a bit complicated with ADV and DET
+    # I have also omitted verbs from this rule, it might be best to handle verbs separately.
+    for t in s.find(upos={'NOUN', 'ADJ'},
                     form=R(r'[ιίοόαάεέηήυύ]$'),
                     not_=dict(feats={'PronType': 'Art'}),
                     mwt=False):
         feats = [{'Case': 'Acc', 'Number': 'Sing'},
-                 {'Case': 'Nom', 'Number': 'Sing', 'Gender': 'Neut'}]
+                 {'Case': 'Nom', 'Number': 'Sing', 'Gender': 'Neut'},
+                 ]
         if t.matches(feats=feats[0]):
             t.form += 'ν'
         elif t.matches(feats=feats[1]):
@@ -275,14 +282,16 @@ CLITIC = dict(upos='PRON', feats={'PronType': 'Prs', 'Poss': None},           # 
               form=R(rf'(?i)^({forms})$'), ## case-insensitive match
               deprel={'obj', 'iobj', 'obl'}, mwt=False)
 REVERSE_CLUSTER = True            # μου το είπε → είπε το μου (True) or είπε μου το (False)
-KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      # EDIT ME: contexts where the clitic stays before the verb
-    dict(upos='SCONJ', lemma='να'),                    #   να μου πεις
-    dict(lemma={'θα', 'εννά'}),                        #   εννά μου πει
-    # dict(feats={'Polarity': 'Neg'}),                 #   negation: uncomment to keep εν μου το είπε
+KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      ### contexts where the clitic stays before the verb
+    dict(upos='SCONJ'),                    #   να μου πεις, ότι τους είπα
+    dict(lemma={'θα', 'εννά', 'ας'}),                        #   εννά μου πει
+    dict(feats={'Polarity': 'Neg'}),                 #   negation: uncomment to keep εν μου το είπε
+    dict(feats={'PronType': 'Int'})
 ]
 
 @rule
 def clitics_after_verb(s):
+    # Newton p. 64-5
     if not s.find(**CLITIC):
         logging.info('No valid clitics')
         return
@@ -291,8 +300,8 @@ def clitics_after_verb(s):
             continue
         if any(verb.matches(children=c) for c in KEEP_BEFORE_IF_VERB_HAS_CHILD):
             continue
-        cluster, t = [], verb.prev                    # the clitics sitting directly before their verb
-        while t and t.head is verb and t.matches(**CLITIC):
+        cluster, t = [], verb.prev
+        while t and t.head is verb and t.matches(**CLITIC): # gather all clitics positioned before their verb
             cluster.insert(0, t)
             t = t.prev
         if not cluster:
@@ -330,6 +339,7 @@ def convert(s, rules):
     return fired
 
 def main():
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('input')
     ap.add_argument('-o', '--output', help='write the converted CoNLL-U here')
@@ -337,6 +347,9 @@ def main():
                     help='print before/after of every changed sentence (text, or full conllu diff)')
     ap.add_argument('--only', help='comma-separated rule names to run (default: all)')
     args = ap.parse_args()
+
+    Path('differences.txt').unlink(missing_ok=True)
+    Path('before_and_after.txt').unlink(missing_ok=True)
 
     rules = [r for r in RULES if not args.only or r.__name__ in args.only.split(',')]
     sents, changed, bad = read(args.input), 0, 0
@@ -353,6 +366,8 @@ def main():
                 with open('differences.txt', 'a', encoding='utf-8') as f:
                     f.write(log_entry)
             print()
+            with open('before_and_after.txt', 'a', encoding='utf-8') as f:
+                f.write(f"[{s.meta.get('sent_id')}] {s.meta['rules']}\n- {s.meta.get('text_orig', s.meta.get('text'))}\n+ {s.meta.get('text')}\n\n")
         problems = validate(s)
         bad += bool(problems)
         for p in problems: print(f"[{s.meta.get('sent_id')}] {p}", file=sys.stderr)
