@@ -210,6 +210,8 @@ def adv_tora(s): lex(s, 'τώρα', 'τωρά', upos='ADV')
 FRONT = r'(?:[εέιίηήυύ]|[αεου][ιί])'                   # front vowels: ε ι η υ αι ει οι υι (accented or not)
 KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a front vowel; not in γκ, κκ, σκ  (ASSUMPTION: edit me)
 
+FRICATIVE = r''
+STOP = r''
 
 @rule
 def palatal_k(s):
@@ -218,6 +220,26 @@ def palatal_k(s):
         t.form, t.lemma = sub(t.form), sub(t.lemma)
 
 LIGO = R(rf"^λ[ιί]γ")
+
+eimai_variant_forms = {
+    "είναι": "ένι",
+    "είμαστε": "είμαστον",
+    "είστε": "είσαστιν",
+    "είσαστε": "είσαστιν",
+}
+
+APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and (not x.next.matches(upos='PUNCT'))
+
+@rule
+def eimai(s):
+    for t in s.find(lemma={"είμαι"}):
+        key = t.form if t.form.lower() in eimai_variant_forms else None
+        if not key: continue
+        target_form = eimai_variant_forms[key.lower()]
+        if APOSTROPHE_CONDITION(t): target_form = target_form[:-1] + "'"
+        sub = lambda x : keep_case(x, target_form)
+        t.form = sub(t.form)
+
 
 @rule
 def ligos_llios(s):
@@ -229,12 +251,13 @@ def ligos_llios(s):
 @rule
 def final_nu(s):
     for t in s.find(upos={'NOUN', 'DET', 'ADJ'},
-                    feats=[{'Case':'Acc', 'Number':'Sing'},
-                           {'Case':'Nom', 'Number':'Sing', 'Gender':'Neut'}],
                     form=R(r'[ιίοό]$'),
                     not_=dict(feats={'PronType': 'Art'}),
                     mwt=False):
-        t.form += 'ν'
+        feats = [{'Case': 'Acc', 'Number': 'Sing'},
+                 {'Case': 'Nom', 'Number': 'Sing', 'Gender': 'Neut'}]
+        if t.matches(feats=feats[0]) or t.matches(feats=feats[1]):
+            t.form += 'ν'
 
 
 # ── clitics go after the verb:  μου το είπε → είπε το μου ──────────────────
