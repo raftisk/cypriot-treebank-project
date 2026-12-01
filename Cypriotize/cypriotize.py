@@ -9,6 +9,9 @@ from collections import Counter
 from datetime import datetime
 
 import unicodedata
+import logging
+
+logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
 R = re.compile  # shorthand for regex filters:  form=R(r'^κ')
 UPOS = set('ADJ ADP ADV AUX CCONJ DET INTJ NOUN NUM PART PRON PROPN PUNCT SCONJ SYM VERB X'.split())
@@ -234,9 +237,11 @@ EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and (no
 def eimai(s):
     for t in s.find(lemma={"είμαι"}):
         key = t.form if t.form.lower() in eimai_variant_forms else None
-        if not key: continue
+        if not key:
+            continue
         target_form = eimai_variant_forms[key.lower()]
-        if EIMAI_APOSTROPHE_CONDITION(t): target_form = target_form[:-1] + "'"
+        if EIMAI_APOSTROPHE_CONDITION(t):
+            target_form = target_form[:-1] + "'"
         sub = lambda x : keep_case(x, target_form)
         t.form = sub(t.form)
 
@@ -257,37 +262,49 @@ def final_nu(s):
                     mwt=False):
         feats = [{'Case': 'Acc', 'Number': 'Sing'},
                  {'Case': 'Nom', 'Number': 'Sing', 'Gender': 'Neut'}]
-        if t.matches(feats=feats[0]) or t.matches(feats=feats[1]):
+        if t.matches(feats=feats[0]):
             t.form += 'ν'
-            if t.matches(feats={'Gender': 'Neut'}) and t.lemma[-1] != 'ν':
-                t.lemma += 'ν'
+        elif t.matches(feats=feats[1]):
+            t.form += 'ν'
+            if t.lemma[-1] != 'ν': t.lemma += 'ν'
 
 
-# ── clitics go after the verb:  μου το είπε → είπε το μου ──────────────────
+# ── clitics go after the verb ───
+forms = "μου|σου|του|της|μας|σας|τους|με|σε|τον|την|τη|το|τα|τις|τες" ## we could filter by lemma ?
 CLITIC = dict(upos='PRON', feats={'PronType': 'Prs', 'Poss': None},           # personal, not possessive
-              form=R(r'(?i)^(μου|σου|του|της|μας|σας|τους|με|σε|τον|την|τη|το|τα|τις|τες)$'),
+              form=R(rf'(?i)^({forms})$'), ## case-insensitive match
               deprel={'obj', 'iobj', 'obl'}, mwt=False)
 REVERSE_CLUSTER = True            # μου το είπε → είπε το μου (True) or είπε μου το (False)
 KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      # EDIT ME: contexts where the clitic stays before the verb
     dict(upos='SCONJ', lemma='να'),                    #   να μου πεις
     dict(lemma={'θα', 'εννά'}),                        #   εννά μου πει
-    # dict(feats={'Polarity': 'Neg'}),                 #   negation: uncomment to keep  εν μου το είπε
+    # dict(feats={'Polarity': 'Neg'}),                 #   negation: uncomment to keep εν μου το είπε
 ]
 
 @rule
 def clitics_after_verb(s):
+    if not s.find(**CLITIC):
+        logging.info('No valid clitics')
+        return
     for verb in s.find(upos={'VERB', 'AUX'}):
-        if verb.matches(upos="AUX") and not verb.matches(lemma="είμαι"): continue
-        if any(verb.matches(children=c) for c in KEEP_BEFORE_IF_VERB_HAS_CHILD): continue
+        if verb.matches(upos="AUX") and not verb.matches(lemma="είμαι"):
+            continue
+        if any(verb.matches(children=c) for c in KEEP_BEFORE_IF_VERB_HAS_CHILD):
+            continue
         cluster, t = [], verb.prev                    # the clitics sitting directly before their verb
-        while t and t.head is verb and t.matches(**CLITIC): cluster.insert(0, t); t = t.prev
-        if not cluster: continue
+        while t and t.head is verb and t.matches(**CLITIC):
+            cluster.insert(0, t)
+            t = t.prev
+        if not cluster:
+            continue
         sentence_initial = cluster[0].prev is None
         anchor = verb
         for c in (reversed(cluster) if REVERSE_CLUSTER else cluster):
-            s.move(c, after=anchor); anchor = c
+            s.move(c, after=anchor)
+            anchor = c
         if sentence_initial:                          # Μου το είπε → Είπε το μου
-            for c in cluster: c.form = c.form.lower()
+            for c in cluster:
+                c.form = c.form.lower()
             verb.form = verb.form[:1].upper() + verb.form[1:]
 
 
