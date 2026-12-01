@@ -259,6 +259,8 @@ def final_nu(s):
                  {'Case': 'Nom', 'Number': 'Sing', 'Gender': 'Neut'}]
         if t.matches(feats=feats[0]) or t.matches(feats=feats[1]):
             t.form += 'ν'
+            if t.matches(feats={'Gender': 'Neut'}) and t.lemma[-1] != 'ν':
+                t.lemma += 'ν'
 
 
 # ── clitics go after the verb:  μου το είπε → είπε το μου ──────────────────
