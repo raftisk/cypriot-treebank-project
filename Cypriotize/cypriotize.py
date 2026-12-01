@@ -219,7 +219,6 @@ def palatal_k(s):
         sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
         t.form, t.lemma = sub(t.form), sub(t.lemma)
 
-LIGO = R(rf"^λ[ιί]γ")
 
 eimai_variant_forms = {
     "είναι": "ένι",
@@ -241,13 +240,13 @@ def eimai(s):
         sub = lambda x : keep_case(x, target_form)
         t.form = sub(t.form)
 
+LIGO = R(rf"^λ[ιί]γ")
 
 @rule
 def ligos_llios(s):
     for t in s.find(lemma={"λίγος", "λίγο"}, upos={'DET', "ADV"}):
         sub = lambda x: LIGO.sub(lambda m: keep_case(m.group(), 'λλι' if not is_accented(m.group()) else 'λλί'), x)
         t.form, t.lemma = sub(t.form), sub(t.lemma)
-
 
 @rule
 def final_nu(s):
