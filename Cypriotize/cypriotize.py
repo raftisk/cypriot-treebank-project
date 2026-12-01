@@ -132,6 +132,7 @@ def read(path):
         elif meta or rows: sents.append(Sentence(meta, rows)); meta, rows = [], []
     return sents
 
+
 def write(sents, path):
     with open(path, 'w', encoding='utf8') as f: f.write('\n'.join(str(s) for s in sents) + '\n')
 
@@ -206,7 +207,6 @@ def adv_tora(s): lex(s, 'τώρα', 'τωρά', upos='ADV')
 #def adv_poly(s): lex(s, 'πολύ', 'πολλά', upos='ADV')
 
 
-
 FRONT = r'(?:[εέιίηήυύ]|[αεου][ιί])'                   # front vowels: ε ι η υ αι ει οι υι (accented or not)
 KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a front vowel; not in γκ, κκ, σκ  (ASSUMPTION: edit me)
 
@@ -244,14 +244,15 @@ LIGO = R(rf"^λ[ιί]γ")
 
 @rule
 def ligos_llios(s):
+    new_maintain_case_and_accent = lambda m: keep_case(m.group(), 'λλι' if not is_accented(m.group()) else 'λλί')
+    sub = lambda old: LIGO.sub(new_maintain_case_and_accent, old)
     for t in s.find(lemma={"λίγος", "λίγο"}, upos={'DET', "ADV"}):
-        sub = lambda x: LIGO.sub(lambda m: keep_case(m.group(), 'λλι' if not is_accented(m.group()) else 'λλί'), x)
         t.form, t.lemma = sub(t.form), sub(t.lemma)
 
 @rule
 def final_nu(s):
     for t in s.find(upos={'NOUN', 'DET', 'ADJ'},
-                    form=R(r'[ιίοό]$'),
+                    form=R(r'[ιίοόαάεέηήυύ]$'),
                     not_=dict(feats={'PronType': 'Art'}),
                     mwt=False):
         feats = [{'Case': 'Acc', 'Number': 'Sing'},
@@ -274,6 +275,7 @@ KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      # EDIT ME: contexts where
 @rule
 def clitics_after_verb(s):
     for verb in s.find(upos={'VERB', 'AUX'}):
+        if verb.matches(upos="AUX") and not verb.matches(lemma="είμαι"): continue
         if any(verb.matches(children=c) for c in KEEP_BEFORE_IF_VERB_HAS_CHILD): continue
         cluster, t = [], verb.prev                    # the clitics sitting directly before their verb
         while t and t.head is verb and t.matches(**CLITIC): cluster.insert(0, t); t = t.prev
