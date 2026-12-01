@@ -224,11 +224,12 @@ LIGO = R(rf"^λ[ιί]γ")
 eimai_variant_forms = {
     "είναι": "ένι",
     "είμαστε": "είμαστον",
+    "ήμασταν": "ήμαστον",
     "είστε": "είσαστιν",
     "είσαστε": "είσαστιν",
 }
 
-APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and (not x.next.matches(upos='PUNCT'))
+EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and (not x.next.matches(upos={"PUNCT", "INTJ"}))
 
 @rule
 def eimai(s):
@@ -236,7 +237,7 @@ def eimai(s):
         key = t.form if t.form.lower() in eimai_variant_forms else None
         if not key: continue
         target_form = eimai_variant_forms[key.lower()]
-        if APOSTROPHE_CONDITION(t): target_form = target_form[:-1] + "'"
+        if EIMAI_APOSTROPHE_CONDITION(t): target_form = target_form[:-1] + "'"
         sub = lambda x : keep_case(x, target_form)
         t.form = sub(t.form)
 
