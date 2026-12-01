@@ -7,10 +7,10 @@ parse; feed it output from a UD parser (Stanza, UDPipe, …).
 ## Quick start
 
 ```bash
-python cypriotize.py standard.conllu -o cypriot.conllu            # convert
-python cypriotize.py el_gud-ud-test.conllu --diff                       # before/after text of changed sentences
-python cypriotize.py standard.conllu --diff conllu                # ...plus a CoNLL-U diff
-python cypriotize.py standard.conllu --only kai,clitics_after_verb -o out.conllu   # run chosen rules only
+python cypriotize.py sample.conllu -o cypriot.conllu            # convert
+python cypriotize.py sample.conllu --diff                       # before/after text of changed sentences
+python cypriotize.py sample.conllu --diff conllu                # ...plus a CoNLL-U diff
+python cypriotize.py sample.conllu --only kai,clitics_after_verb -o out.conllu   # run chosen rules only
 ```
 
 Example output of `--diff`:
