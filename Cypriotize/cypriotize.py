@@ -182,6 +182,10 @@ def lex(s, old_lemma, new, **crit):
     for t in s.find(lemma=old_lemma, **crit):
         t.form, t.lemma = keep_case(t.form, new), new
 
+def inflect(t, new):
+    """Changes the surface form while preserving the original lemma."""
+    t.form = keep_case(t.form, new)
+
 
 # ───────────────────────────── RULES SECTION ─────────────────────────────
 @rule
@@ -323,6 +327,155 @@ def clitics_after_verb(s):
 #     for a in s.find(feats={'Polarity': 'Neg'}, mwt=False, next=dict(upos='AUX', mwt=False)):
 #         s.make_mwt([a, a.next], 'έννεν’')
 
+
+
+# the following two are restricted to DET, so they cannot affect relevant personal pronouns
+@rule
+def definite_articles(s):
+    # 3rd person singular accusative, feminine: τη / την → την
+    for t in s.find(upos='DET', feats={'PronType': 'Art', 'Definite': 'Def','Case': 'Acc',
+            'Number': 'Sing','Gender': 'Fem'},form=R(r'^(τη|την)$')):
+        inflect(t, 'την')
+
+    # 3rd person singular accusative, masculine: το / τον → την
+    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
+            'Number': 'Sing','Gender': 'Masc'},form=R(r'^(το|τον)$')):inflect(t, 'την')
+
+    # 3rd person plural accusative, feminine: τις → τες
+    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
+            'Number': 'Plur','Gender': 'Fem'},form='τις'):
+        inflect(t, 'τες')
+
+@rule
+def indefinite_articles(s):
+    # Singular nominative, feminine: μία / μια → μια
+    for t in s.find(upos='DET', feats={'PronType': 'Art','Definite': 'Ind',
+            'Case': 'Nom', 'Number': 'Sing','Gender': 'Fem' }, form=R(r'^(μία|μια)$')):
+        inflect(t, 'μια')
+
+    # Singular nominative/accusative, neuter & singular accusative, masculine: ένα / έναν → έναν
+    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Ind','Case': 'Nom',
+            'Number': 'Sing', 'Gender': 'Neut'},form=R(r'^(ένα|έναν)$')):
+        inflect(t, 'έναν')
+
+    for t in s.find(upos='DET', feats={'PronType': 'Art','Definite': 'Ind',
+            'Case': 'Acc','Number': 'Sing', 'Gender': 'Neut' }, form=R(r'^(ένα|έναν)$')):
+        inflect(t, 'έναν')
+
+    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Ind',
+            'Case': 'Acc', 'Number': 'Sing', 'Gender': 'Masc' },form=R(r'^(ένα|έναν)$')):
+        inflect(t, 'έναν')
+
+    # Singular accusative, feminine: μία / μια → μιαν
+    for t in s.find( upos='DET', feats={'PronType': 'Art','Definite': 'Ind', 'Case': 'Acc',
+            'Number': 'Sing','Gender': 'Fem'},form=R(r'^(μία|μια)$')):
+        inflect(t, 'μιαν')
+
+    # Singular genitive, feminine: μίας / μιας → μιας
+    for t in s.find(upos='DET',feats={ 'PronType': 'Art','Definite': 'Ind',
+            'Case': 'Gen','Number': 'Sing','Gender': 'Fem'},form=R(r'^(μίας|μιας)$')):
+        inflect(t, 'μιας')
+
+    # Singular genitive, masculine/neuter: ενός → ενιού
+    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Ind',
+            'Case': 'Gen', 'Number': 'Sing','Gender': {'Masc', 'Neut'}},form='ενός'):
+        inflect(t, 'ενιού')
+
+
+@rule
+def personal_pronouns(s):
+    # 1st and 2nd person singular accusative, stressed type: Forms ending in -α → -αν (e.g. εμένα → εμέναν, εσένα → εσέναν)
+    for t in s.find(upos='PRON',feats={'Person': {'1', '2'},'Number': 'Sing','Case': 'Acc'},form=R(r'α$')):
+        inflect(t, t.form + 'ν')
+
+    # 3rd person singular accusative, feminine, unstressed: τη / την → την
+    for t in s.find(upos='PRON',
+        feats={'Person': '3','Number': 'Sing','Gender': 'Fem','Case': 'Acc' }, form=R(r'^(τη|την)$')):
+        inflect(t, 'την')
+
+    # 3rd person singular accusative, masculine, unstressed: το / τον → τον
+    for t in s.find(upos='PRON',feats={'Person': '3',
+            'Number': 'Sing','Gender': 'Masc','Case': 'Acc' },form=R(r'^(το|τον)$')):
+        inflect(t, 'τον')
+
+    # 3rd person plural accusative, feminine, unstressed τις → τες
+    for t in s.find(upos='PRON',feats={'Person': '3','Number': 'Plur',
+            'Gender': 'Fem','Case': 'Acc'},form='τις'):
+        inflect(t, 'τες')
+
+
+# All inflected forms of αυτός receive the Cypriot lemma τούτος
+@rule
+def demonstrative_pronouns(s):
+    # Singular nominative, masculine: αυτός → τούτος
+    for t in s.find( upos='PRON',lemma='αυτός', feats={ 'Person': '3','Number': 'Sing',
+            'Gender': 'Masc','Case': 'Nom'}):
+        t.form = keep_case(t.form, 'τούτος')
+        t.lemma = 'τούτος'
+
+    # Singular nominative, feminine: αυτή → τούτη
+    for t in s.find( upos='PRON',lemma='αυτός', feats={ 'Person': '3','Number': 'Sing','Gender': 'Fem','Case': 'Nom' }):
+        t.form = keep_case(t.form, 'τούτη')
+        t.lemma = 'τούτος'
+
+    # Singular nominative/accusative, neuter & Singular accusative, masculine: αυτό / αυτόν → τούτον
+    for t in s.find(upos='PRON', lemma='αυτός',feats={'Person': '3',
+            'Number': 'Sing','Gender': 'Neut','Case': {'Nom', 'Acc'}}):
+        t.form = keep_case(t.form, 'τούτον')
+        t.lemma = 'τούτος'
+
+    for t in s.find(upos='PRON', lemma='αυτός',feats={'Person': '3',
+            'Number': 'Sing','Gender': 'Masc','Case': 'Acc'}):
+        t.form = keep_case(t.form, 'τούτον')
+        t.lemma = 'τούτος'
+
+    # Singular genitive, masculine/neuter: αυτού → τούτος
+    for t in s.find(upos='PRON',lemma='αυτός', feats={'Person': '3',
+            'Number': 'Sing','Gender': {'Masc', 'Neut'},'Case': 'Gen'}):
+        t.form = keep_case(t.form, 'τούτος')
+        t.lemma = 'τούτος'
+
+    # Singular genitive, feminine: αυτής → τούτης
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Sing','Gender': 'Fem','Case': 'Gen'}):
+        t.form = keep_case(t.form, 'τούτης')
+        t.lemma = 'τούτος'
+
+    # Singular accusative, feminine: αυτή(ν) → τούτην
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Sing', 'Gender': 'Fem','Case': 'Acc'}):
+        t.form = keep_case(t.form, 'τούτην')
+        t.lemma = 'τούτος'
+
+    # Plural nominative, masculine: αυτοί → τούτοι
+    for t in s.find( upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Plur','Gender': 'Masc','Case': 'Nom'}):
+        t.form = keep_case(t.form, 'τούτοι')
+        t.lemma = 'τούτος'
+
+    # Plural nominative, feminine: αυτές → τούτες
+    for t in s.find(upos='PRON', lemma='αυτός', feats={'Person': '3',
+            'Number': 'Plur','Gender': 'Fem', 'Case': 'Nom'}):
+        t.form = keep_case(t.form, 'τούτες')
+        t.lemma = 'τούτος'
+
+    # Plural nominative/accusative, neuter: αυτά → τούτα
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Plur','Gender': 'Neut','Case': {'Nom', 'Acc'}}):
+        t.form = keep_case(t.form, 'τούτα')
+        t.lemma = 'τούτος'
+
+    # Plural genitive, all genders: αυτών → τούτων
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Plur', 'Gender': {'Masc', 'Fem', 'Neut'},'Case': 'Gen'}):
+        t.form = keep_case(t.form, 'τούτων')
+        t.lemma = 'τούτος'
+
+    # Plural accusative, masculine: αυτούς → τούτους
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3', 'Number': 'Plur',
+            'Gender': 'Masc','Case': 'Acc'}):
+        t.form = keep_case(t.form, 'τούτους')
+        t.lemma = 'τούτος'
 
 # ───────────────────────────── command line ─────────────────────────────
 def convert(s, rules):
