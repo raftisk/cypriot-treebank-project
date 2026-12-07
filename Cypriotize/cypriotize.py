@@ -596,7 +596,7 @@ def phonological_mwt(s):
 
         my_segment_is_accented = is_accented(t.form[-2:]) or is_accented(t.next.form[0])
 
-        if not my_prev_syll_is_accented:
+        if not my_segment_is_accented:
             # Skips for now, because the rule might over apply, enabling cases like που εν -> πον
             # ... but also που ξαναγύρισαν -> ποξαναγύρισαν. I am allowing verbs as the second
             # component of the multiword to enable cases such as που έχεις -> πόχεις. If we want to
