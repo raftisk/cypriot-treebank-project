@@ -173,22 +173,49 @@ def rule(f):
     RULES.append(f)
     return f          # rules run in the order they are defined, on every sentence
 
-def keep_case(old, new):
+def keep_case(old:str, new:str):
     return new[0].upper() + new[1:] if old[:1].isupper() else new
 
-def is_accented(t):
+def is_accented(_str:str):
     """True if the syllable carries a greek accent mark."""
-    return "\u0301" in unicodedata.normalize("NFD", t)
+    return "\u0301" in unicodedata.normalize("NFD", _str)
 
-def lex(s, old_lemma, new, **crit):
+def lex(s:Sentence, old_lemma:str, new:str, **crit):
     """Replace every token whose lemma is `old_lemma` by `new` (sets form AND lemma, keeps capitalisation)."""
     for t in s.find(lemma=old_lemma, **crit):
         t.form, t.lemma = keep_case(t.form, new), new
 
-def inflect(t, new):
+def inflect(t:Tok, new:str):
     """Changes the surface form while preserving the original lemma."""
     t.form = keep_case(t.form, new)
 
+
+def no_elision(t:Tok) -> str:
+    """
+    Ensures that a token with an elision apostrophe is returned to its full form.
+    DOES NOT COVER VERB FORMS, SUCH AS IN el_gud-ud-train-403:
+    «'πε το τζ̆αι σ' εμέναν τζ̆αι σκέφτηκα μ' έναν σμπάρον δυο τριγώνια».
+    NEEDS FIX.
+
+    Use clitics_after_verb.+\n.+' in editor to find examples
+    """
+
+    if t.matches(form=R("(?i)έν'")): # exception = "είμαι" forms at the moment
+        return t.form
+
+    det_pron_forms_dict = { # organized into (case, person)
+        'Acc': ['με', 'σε'],
+        'Gen': ['μου', 'σου']
+    }
+
+    elision = "'’"
+    if t.form[-1] in elision:
+        if t.matches(upos={"ADP", "SCONJ", "CCONJ"}):
+            t.form = t.lemma
+        elif t.matches(upos={"DET", "PRON"}):
+            t.form = det_pron_forms_dict[t.feats['Case']][int(t.feats['Person'])-1]
+
+    return t.form
 
 # ───────────────────────────── RULES SECTION ─────────────────────────────
 # CAPITALIZATION ?
