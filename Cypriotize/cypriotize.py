@@ -184,6 +184,7 @@ def lex(s, old_lemma, new, **crit):
 
 
 # ───────────────────────────── RULES SECTION ─────────────────────────────
+# CAPITALIZATION ?
 @rule
 def kai(s): lex(s, 'και', 'τζ̆αι')                     # note: τζ̆ = τζ + U+0306 (as in the treebank)
 
@@ -220,6 +221,8 @@ STOP = r''
 
 @rule
 def palatal_k(s):
+    ## 77 Newton
+    ## Should not apply at final c of verb stem, such as in πλέκει. Might become easier to implement once we make the verb rules.
     for t in s.find(not_=dict(upos='PROPN'), mwt=False):   # names untouched; words inside MWTs untouched (exceptions live here)
         sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
         t.form, t.lemma = sub(t.form), sub(t.lemma)
@@ -237,6 +240,7 @@ EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and (no
 
 @rule
 def eimai(s):
+    ## 89 Newton
     for t in s.find(lemma={"είμαι"}):
         key = t.form if t.form.lower() in eimai_variant_forms else None
         if not key:
@@ -256,11 +260,11 @@ def ligos_llios(s):
     for t in s.find(lemma={"λίγος", "λίγο"}, upos={'DET', "ADV"}):
         t.form, t.lemma = sub(t.form), sub(t.lemma)
 
-NU_LEMMA_EXCEPTIONS = []
+NU_LEMMA_EXCEPTIONS = ['κάθε', 'κάτι']
 
 @rule
 def final_nu(s):
-    ## depending on how granular this rule gets, it can become a bit complicated with ADV and DET
+    ## This one can become a bit complicated with ADV and DET / PRON
     # I have also omitted verbs from this rule, it might be best to handle verbs separately.
     for t in s.find(upos={'NOUN', 'ADJ'},
                     form=R(r'[ιίοόαάεέηήυύ]$'),
@@ -280,8 +284,8 @@ def final_nu(s):
 forms = "μου|σου|του|της|μας|σας|τους|με|σε|τον|την|τη|το|τα|τις|τες" ## we could filter by lemma ?
 CLITIC = dict(upos='PRON', feats={'PronType': 'Prs', 'Poss': None},           # personal, not possessive
               form=R(rf'(?i)^({forms})$'), ## case-insensitive match
-              deprel={'obj', 'iobj', 'obl'}, mwt=False)
-REVERSE_CLUSTER = True            # μου το είπε → είπε το μου (True) or είπε μου το (False)
+              deprel={'obj', 'iobj', 'obl', 'expl'}, mwt=False)
+REVERSE_CLUSTER = False            # μου το είπε → είπεν το μου (True) or είπε μου το (False)
 KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      ### contexts where the clitic stays before the verb
     dict(upos='SCONJ'),                    #   να μου πεις, ότι τους είπα
     dict(lemma={'θα', 'εννά', 'ας'}),                        #   εννά μου πει
@@ -292,6 +296,7 @@ KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      ### contexts where the cl
 @rule
 def clitics_after_verb(s):
     # Newton p. 64-5
+    ## BUG : "Σας ευχαριστουμε" --> "ευχαριστούμεΣας" --> Because of "" marks and lack of space marker!!!!!!!
     if not s.find(**CLITIC):
         logging.info('No valid clitics')
         return
