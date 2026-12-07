@@ -245,8 +245,8 @@ def adv_tora(s): lex(s, 'τώρα', 'τωρά', upos='ADV')
 
 #@rule
 #def adv_poly(s): lex(s, 'πολύ', 'πολλά', upos='ADV')
-
-
+VOW = r'[αάεέιίϊΐοόυύΰηήωώ]'
+VOWELS = rf'(?i:{VOW})'
 FRONT = r'(?:[εέιίηήυύ]|[αεου][ιί])'                   # front vowels: ε ι η υ αι ει οι υι (accented or not)
 KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a front vowel; not in γκ, κκ, σκ  (ASSUMPTION: edit me)
 
@@ -314,8 +314,9 @@ def final_nu(s):
             if t.lemma[-1] != 'ν': t.lemma += 'ν'
 
 
+
 # ── clitics go after the verb ───
-forms = "μου|σου|του|της|μας|σας|τους|με|σε|τον|την|τη|το|τα|τις|τες" ## we could filter by lemma ?
+forms = "μου|σου|του|της|μας|σας|τους|με|σε|τον|την|τη|το|τα|τις|τες|μ'|σ'" ## we could filter by lemma ?
 CLITIC = dict(upos='PRON', feats={'PronType': 'Prs', 'Poss': None},           # personal, not possessive
               form=R(rf'(?i)^({forms})$'), ## case-insensitive match
               deprel={'obj', 'iobj', 'obl', 'expl'}, mwt=False)
@@ -326,6 +327,8 @@ KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      ### contexts where the cl
     dict(feats={'Polarity': 'Neg'}),                 #   negation: uncomment to keep εν μου το είπε
     dict(feats={'PronType': 'Int'})
 ]
+
+
 
 @rule
 def clitics_after_verb(s):
@@ -365,6 +368,10 @@ def clitics_after_verb(s):
                 c.form = c.form.lower()
             verb.form = verb.form[:1].upper() + verb.form[1:]
 
+        cluster[-1].form = no_elision(cluster[-1]) #never allow for apostrophe if one existed
+
+
+
 
 
 
@@ -384,9 +391,10 @@ def definite_articles(s):
             'Number': 'Sing','Gender': 'Fem'},form=R(r'^(τη|την)$')):
         inflect(t, 'την')
 
-    # 3rd person singular accusative, masculine: το / τον → την
+    # 3rd person singular accusative, masculine: το / τον → τον
     for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
-            'Number': 'Sing','Gender': 'Masc'},form=R(r'^(το|τον)$')):inflect(t, 'την')
+            'Number': 'Sing','Gender': 'Masc'},form=R(r'^(το|τον)$')):
+        inflect(t, 'τον')
 
     # 3rd person plural accusative, feminine: τις → τες
     for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
@@ -427,7 +435,6 @@ def indefinite_articles(s):
     for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Ind',
             'Case': 'Gen', 'Number': 'Sing','Gender': {'Masc', 'Neut'}},form='ενός'):
         inflect(t, 'ενιού')
-
 
 @rule
 def personal_pronouns(s):
