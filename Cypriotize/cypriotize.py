@@ -579,7 +579,7 @@ def phonological_mwt(s):
     for t in s.find(not_=dict(upos={"DET", "PRON", "NOUN", "VERB"}),
                     form=R(r'(?i:ο[υύ])$'), mwt=False, # ε not followed by ι
                     ):
-
+        #, feats = {'Polarity': 'Neg'}, any_ = True
         if not t.next or not t.next.matches(form=R(r'^[εέ](?![ϊΐιίυύΰϋ])'),
                                             not_=dict(upos={"NOUN"}),  mwt=False):
             continue
@@ -596,7 +596,11 @@ def phonological_mwt(s):
 
         my_segment_is_accented = is_accented(t.form[-2:]) or is_accented(t.next.form[0])
 
-        if not my_segment_is_accented:
+        if not my_prev_syll_is_accented:
+            # Skips for now, because the rule might over apply, enabling cases like που εν -> πον
+            # ... but also που ξαναγύρισαν -> ποξαναγύρισαν. I am allowing verbs as the second
+            # component of the multiword to enable cases such as που έχεις -> πόχεις. If we want to
+            # exclude function words and only allow cases like που εννά -> πόννα
             continue
 
         if my_segment_is_accented and (my_prev_syll_is_accented or the_next_syll_is_accented):
@@ -633,6 +637,8 @@ def main():
 
     rules = [r for r in RULES if not args.only or r.__name__ in args.only.split(',')]
     sents, changed, bad = read(args.input), 0, 0
+    if args.diff: Path('differences.conllu').unlink(missing_ok=True)
+    if args.diff: Path('before_and_after.txt').unlink(missing_ok=True)
     for s in sents:
         fired = convert(s, rules)
         changed += bool(fired)
@@ -640,14 +646,13 @@ def main():
             print(f"[{s.meta.get('sent_id')}] {s.meta['rules']}")
             print(f"- {s.meta.get('text_orig', s.meta.get('text'))}\n+ {s.meta.get('text')}")
             if args.diff == 'conllu':
-                Path('differences.conllu').unlink(missing_ok=True)
                 diffs = '\n'.join(difflib.unified_diff(s.before.splitlines(), str(s).splitlines(), lineterm='', n=0))
                 timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                 log_entry = f"[{timestamp}]\n{diffs}\n"
                 with open('differences.conllu', 'a', encoding='utf-8') as f:
                     f.write(log_entry)
             print()
-            Path('before_and_after.txt').unlink(missing_ok=True)
+
             with open('before_and_after.txt', 'a', encoding='utf-8') as f:
                 f.write(f"[{s.meta.get('sent_id')}] {s.meta['rules']}\n- {s.meta.get('text_orig', s.meta.get('text'))}\n+ {s.meta.get('text')}\n\n")
         problems = validate(s)

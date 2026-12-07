@@ -870,10 +870,11 @@
 4	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-49
-# text = Αρτζ̆εί που εξαναγύρισαν στα παλιά, τζ̆ινούν τες Μπε-εμ-βε τζ̆αι τες Μερσεντές τους, έν' έξω κάθε βράδυν τζ̆αι μέτοιτζ̆οι κάθε Σαββατοκύριακο.
+# text = Αρτζ̆εί ποξαναγύρισαν στα παλιά, τζ̆ινούν τες Μπε-εμ-βε τζ̆αι τες Μερσεντές τους, έν' έξω κάθε βράδυν τζ̆αι μέτοιτζ̆οι κάθε Σαββατοκύριακο.
 # text_orig = Αρκεί που ξαναγύρισαν στα παλιά, κινούν τις Μπε-εμ-βε και τις Μερσεντές τους, είναι έξω κάθε βράδυ και μέτοικοι κάθε Σαββατοκύριακο.
-# rules = kai, palatal_k, syllabic_augment, eimai, final_nu, definite_articles
+# rules = kai, palatal_k, syllabic_augment, eimai, final_nu, definite_articles, phonological_mwt
 1	Αρτζ̆εί	αρκώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+2-3	ποξαναγύρισαν	_	_	_	_	_	_	_	SpaceAfter
 2	που	που	SCONJ	_	_	3	mark	_	_
 3	εξαναγύρισαν	ξαναγυρίζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	1	csubj	_	_
 4-5	στα	_	_	_	_	_	_	_	_
@@ -4041,14 +4042,15 @@
 17	.	.	PUNCT	_	_	11	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-228
-# text = «Συνεπώς, κάνατε σωστά που εν εψάξατε παραπέρα».
+# text = «Συνεπώς, κάνατε σωστά πον εψάξατε παραπέρα».
 # text_orig = «Συνεπώς, κάνατε σωστά που δεν ψάξατε παραπέρα».
-# rules = den, syllabic_augment
+# rules = den, syllabic_augment, phonological_mwt
 1	«	«	PUNCT	_	_	4	punct	_	PunctType=Quot|SpaceAfter=No
 2	Συνεπώς	συνεπώς	ADV	_	_	4	advmod	_	SpaceAfter=No
 3	,	,	PUNCT	_	_	4	punct	_	PunctType=Comm
 4	κάνατε	κάνω	VERB	_	Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
 5	σωστά	σωστά	ADV	_	_	4	advmod	_	_
+6-7	πον	_	_	_	_	_	_	_	SpaceAfter
 6	που	που	SCONJ	_	_	8	mark	_	_
 7	εν	εν	PART	_	Polarity=Neg	8	advmod	_	_
 8	εψάξατε	ψάχνω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act	4	advcl	_	_
@@ -4188,9 +4190,9 @@
 8	»	»	PUNCT	_	_	2	punct	_	PunctType=Quot
 
 # sent_id = el_gud-ud-train-235
-# text = Τωρά, αν αυτό ήταν μίζα ή κάτι άλλο, εν το ξέρω, αλλά κάπου εννά βρούμε την άκρην, είτε εμείς είτε η Αρχή για το ξέπλυμαν μαύρου χρήματος.
+# text = Τωρά, αν αυτό ήταν μίζα ή κάτι άλλο, εν το ξέρω, αλλά κάποννά βρούμε την άκρην, είτε εμείς είτε η Αρχή για το ξέπλυμαν μαύρου χρήματος.
 # text_orig = Τώρα, αν αυτό ήταν μίζα ή κάτι άλλο, δεν το ξέρω, αλλά κάπου θα βρούμε την άκρη, είτε εμείς είτε η Αρχή για το ξέπλυμα μαύρου χρήματος.
-# rules = den, tha, adv_tora, final_nu
+# rules = den, tha, adv_tora, final_nu, phonological_mwt
 1	Τωρά	τωρά	ADV	_	PronType=Dem	13	advmod	_	SpaceAfter=No
 2	,	,	PUNCT	_	_	3	punct	_	PunctType=Comm
 3	αν	αν	SCONJ	_	_	6	mark	_	_
@@ -4206,6 +4208,7 @@
 13	ξέρω	ξέρω	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
 14	,	,	PUNCT	_	_	18	punct	_	PunctType=Comm
 15	αλλά	αλλά	CCONJ	_	_	18	cc	_	_
+16-17	κάποννά	_	_	_	_	_	_	_	SpaceAfter
 16	κάπου	κάπου	ADV	_	PronType=Ind	18	advmod	_	_
 17	εννά	εννά	AUX	_	Tense=Fut	18	aux	_	_
 18	βρούμε	βρίσκω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|VerbForm=Fin|Voice=Act	13	conj	_	_
@@ -6516,9 +6519,9 @@
 12	.	.	PUNCT	_	_	8	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-366
-# text = Φαίνεται όμως ότι ο Σωτηρόπουλος είχε πειστεί, που πληροφορίες που εσυγκέντρωσε, ότι τα ναυάγια των πλοίων του Χαρδάκου εν επροήλθαν που ατυχήματα αλλά ήταν αποτέλεσμαν εκβιασμού.
+# text = Φαίνεται όμως ότι ο Σωτηρόπουλος είχε πειστεί, που πληροφορίες που εσυγκέντρωσε, ότι τα ναυάγια των πλοίων του Χαρδάκον επροήλθαν που ατυχήματα αλλά ήταν αποτέλεσμαν εκβιασμού.
 # text_orig = Φαίνεται όμως ότι ο Σωτηρόπουλος είχε πειστεί, από πληροφορίες που συγκέντρωσε, ότι τα ναυάγια των πλοίων του Χαρδάκου δεν προήλθαν από ατυχήματα αλλά ήταν αποτέλεσμα εκβιασμού.
-# rules = den, apo, syllabic_augment, final_nu
+# rules = den, apo, syllabic_augment, final_nu, phonological_mwt
 1	Φαίνεται	φαίνομαι	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
 2	όμως	όμως	CCONJ	_	_	1	cc	_	_
 3	ότι	ότι	SCONJ	_	_	7	mark	_	_
@@ -6538,6 +6541,7 @@
 17	των	ο	DET	_	Case=Gen|Definite=Def|Gender=Neut|Number=Plur|PronType=Art	18	det	_	_
 18	πλοίων	πλοίο	NOUN	_	Case=Gen|Gender=Neut|Number=Plur	16	nmod	_	_
 19	του	ο	DET	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	20	det	_	_
+20-21	Χαρδάκον	_	_	_	_	_	_	_	SpaceAfter
 20	Χαρδάκου	Χαρδάκος	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	18	nmod	_	_
 21	εν	εν	PART	_	Polarity=Neg	22	advmod	_	_
 22	επροήλθαν	προέρχομαι	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	7	ccomp	_	_
@@ -7287,11 +7291,12 @@
 8	.	.	PUNCT	_	_	2	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-405
-# text = Μιαν μέραν που εμαγείρευα πάλι τα υπόλοιπα, είπα:
+# text = Μιαν μέραν πομαγείρευα πάλι τα υπόλοιπα, είπα:
 # text_orig = Μια μέρα που μαγείρευα πάλι τα υπόλοιπα, είπα:
-# rules = syllabic_augment, final_nu, indefinite_articles_and_nums
+# rules = syllabic_augment, final_nu, indefinite_articles_and_nums, phonological_mwt
 1	Μιαν	ένας	DET	_	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	2	det	_	_
 2	μέραν	ημέρα	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	9	obl	_	_
+3-4	πομαγείρευα	_	_	_	_	_	_	_	SpaceAfter
 3	που	που	SCONJ	_	_	4	mark	_	_
 4	εμαγείρευα	μαγειρεύω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	9	advcl	_	_
 5	πάλι	πάλι	ADV	_	_	4	advmod	_	_
@@ -7906,12 +7911,13 @@
 8	.	.	PUNCT	_	_	5	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-441
-# text = «Έκανα λάθος που εμπήκα στην αστυνομίαν, αλλιώς εννά είχα θησαυρίσει» απαντάει του γελώντας ο κλειδαράς.
+# text = «Έκανα λάθος πομπήκα στην αστυνομίαν, αλλιώς εννά είχα θησαυρίσει» απαντάει του γελώντας ο κλειδαράς.
 # text_orig = «Έκανα λάθος που μπήκα στην αστυνομία, αλλιώς θα είχα θησαυρίσει» του απαντάει γελώντας ο κλειδαράς.
-# rules = tha, syllabic_augment, final_nu, clitics_after_verb
+# rules = tha, syllabic_augment, final_nu, clitics_after_verb, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Έκανα	κάνω	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	15	ccomp	_	_
 3	λάθος	λάθος	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	2	obj	_	_
+4-5	πομπήκα	_	_	_	_	_	_	_	SpaceAfter
 4	που	που	SCONJ	_	_	5	mark	_	_
 5	εμπήκα	μπαίνω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	3	acl	_	_
 6-7	στην	_	_	_	_	_	_	_	_
@@ -8527,9 +8533,9 @@
 15	.	.	PUNCT	_	_	6	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-476
-# text = «Όταν έφυγε επήρε τα δικά της, αλλά ήταν τόσο βίαιος ο χωρισμός, που εξέχασε να του ζητήσει το άλλο ζευγάριν».
+# text = «Όταν έφυγε επήρε τα δικά της, αλλά ήταν τόσο βίαιος ο χωρισμός, ποξέχασε να του ζητήσει το άλλο ζευγάριν».
 # text_orig = «Όταν έφυγε πήρε τα δικά της, αλλά ήταν τόσο βίαιος ο χωρισμός, που ξέχασε να του ζητήσει το άλλο ζευγάρι».
-# rules = syllabic_augment, final_nu
+# rules = syllabic_augment, final_nu, phonological_mwt
 1	«	«	PUNCT	_	_	4	punct	_	PunctType=Quot|SpaceAfter=No
 2	Όταν	όταν	SCONJ	_	_	3	mark	_	_
 3	έφυγε	φεύγω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	4	advcl	_	_
@@ -8545,6 +8551,7 @@
 13	ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	14	det	_	_
 14	χωρισμός	χωρισμός	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	12	nsubj	_	SpaceAfter=No
 15	,	,	PUNCT	_	_	17	punct	_	PunctType=Comm
+16-17	ποξέχασε	_	_	_	_	_	_	_	SpaceAfter
 16	που	που	SCONJ	_	_	17	mark	_	_
 17	εξέχασε	ξεχνώ	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	12	advcl	_	_
 18	να	να	SCONJ	_	_	20	mark	_	_
@@ -12149,9 +12156,9 @@
 5	:	:	PUNCT	_	_	1	punct	_	PunctType=Colo
 
 # sent_id = el_gud-ud-train-662
-# text = «Έτυχε να τον συναντήσετε ποτέ μόνο του, μετά που εχώρισε με την γυναίκαν του;»
+# text = «Έτυχε να τον συναντήσετε ποτέ μόνο του, μετά ποχώρισε με την γυναίκαν του;»
 # text_orig = «Έτυχε να τον συναντήσετε ποτέ μόνο του, μετά που χώρισε με τη γυναίκα του;»
-# rules = syllabic_augment, final_nu, definite_articles
+# rules = syllabic_augment, final_nu, definite_articles, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Έτυχε	τυχαίνω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
 3	να	να	SCONJ	_	_	5	mark	_	_
@@ -12162,6 +12169,7 @@
 8	του	εγώ	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	nmod	_	SpaceAfter=No
 9	,	,	PUNCT	_	_	5	punct	_	PunctType=Comm
 10	μετά	μετά	ADV	_	PronType=Dem	5	advmod	_	_
+11-12	ποχώρισε	_	_	_	_	_	_	_	SpaceAfter
 11	που	που	SCONJ	_	_	12	mark	_	_
 12	εχώρισε	χωρίζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	5	advcl	_	_
 13	με	με	ADP	_	_	15	case	_	_
@@ -13487,15 +13495,16 @@
 13	.	.	PUNCT	_	_	5	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-740
-# text = «Ξέρω τι σκέφτεστε: πως κάπου εννά πρέπει να γίνεται η αγοραπωλησία.
+# text = «Ξέρω τι σκέφτεστε: πως κάποννά πρέπει να γίνεται η αγοραπωλησία.
 # text_orig = «Ξέρω τι σκέφτεστε: πως κάπου θα πρέπει να γίνεται η αγοραπωλησία.
-# rules = tha
+# rules = tha, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Ξέρω	ξέρω	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 3	τι	τι	SCONJ	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Int	4	obj	_	_
 4	σκέφτεστε	σκέφτομαι	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass	2	ccomp	_	SpaceAfter=No
 5	:	:	PUNCT	_	_	4	punct	_	PunctType=Colo
 6	πως	πως	SCONJ	_	_	9	mark	_	_
+7-8	κάποννά	_	_	_	_	_	_	_	SpaceAfter
 7	κάπου	κάπου	ADV	_	PronType=Ind	9	advmod	_	_
 8	εννά	εννά	AUX	_	Tense=Fut	9	aux	_	_
 9	πρέπει	πρέπει	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	ccomp	_	_
@@ -13789,9 +13798,9 @@
 30	.	.	PUNCT	_	_	16	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-755
-# text = «Πότε στην Ερέτρια που γιοτ ή κότερον τζ̆αι πότε στα ανοιχτά, που εξωλέμβιαν».
+# text = «Πότε στην Ερέτρια που γιοτ ή κότερον τζ̆αι πότε στα ανοιχτά, ποξωλέμβιαν».
 # text_orig = «Πότε στην Ερέτρια από γιοτ ή κότερο και πότε στα ανοιχτά, από εξωλέμβια».
-# rules = kai, apo, final_nu
+# rules = kai, apo, final_nu, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Πότε	πότε	ADV	_	PronType=Int	5	advmod	_	_
 3-4	στην	_	_	_	_	_	_	_	_
@@ -13809,6 +13818,7 @@
 13	τα	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Plur|PronType=Art	14	det	_	_
 14	ανοιχτά	ανοιχτός	ADJ	_	Case=Acc|Gender=Neut|Number=Plur	7	conj	_	SpaceAfter=No
 15	,	,	PUNCT	_	_	17	punct	_	PunctType=Comm
+16-17	ποξωλέμβιαν	_	_	_	_	_	_	_	SpaceAfter=No
 16	που	που	ADP	_	_	17	case	_	_
 17	εξωλέμβιαν	εξωλέμβιος	ADJ	_	Case=Acc|Gender=Fem|Number=Sing	7	conj	_	SpaceAfter=No
 18	»	»	PUNCT	_	_	17	punct	_	PunctType=Quot|SpaceAfter=No
@@ -14939,9 +14949,9 @@
 26	»	»	PUNCT	_	_	7	punct	_	PunctType=Quot
 
 # sent_id = el_gud-ud-train-813
-# text = Που ' ό,τι ξέρω εν εζητήσατε ούτε που εμέναν, αλλά ούτε που τον διευθυντήν σας.
+# text = Που ' ό,τι ξέρω εν εζητήσατε ούτε πομέναν, αλλά ούτε που τον διευθυντήν σας.
 # text_orig = Απ ' ό,τι ξέρω δε ζητήσατε ούτε από εμένα, αλλά ούτε από τον διευθυντή σας.
-# rules = den, apo, syllabic_augment, final_nu, personal_pronouns
+# rules = den, apo, syllabic_augment, final_nu, personal_pronouns, phonological_mwt
 1	Που	που	ADP	_	_	3	case	_	_
 2	'	'	PUNCT	_	_	1	punct	_	_
 3	ό,τι	ό,τι	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	4	obl	_	_
@@ -14949,6 +14959,7 @@
 5	εν	εν	PART	_	Polarity=Neg	6	advmod	_	_
 6	εζητήσατε	ζητώ	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
 7	ούτε	ούτε	CCONJ	_	_	9	cc	_	_
+8-9	πομέναν	_	_	_	_	_	_	_	SpaceAfter=No
 8	που	που	ADP	_	_	9	case	_	_
 9	εμέναν	εγώ	PRON	_	Case=Acc|Number=Sing|Person=1|PronType=Prs	6	obl	_	SpaceAfter=No
 10	,	,	PUNCT	_	_	15	punct	_	PunctType=Comm
@@ -15192,9 +15203,9 @@
 16	»	»	PUNCT	_	_	6	punct	_	PunctType=Quot
 
 # sent_id = el_gud-ud-train-824
-# text = Τζ̆αι εδώ μπαίνει το ερώτημαν: τι κρύβεται πίσω που τα ναυάγια τζ̆αι την δολοφονίαν του Χαρδάκου, που εν πρέπει να αποκαλυφθεί;
+# text = Τζ̆αι εδώ μπαίνει το ερώτημαν: τι κρύβεται πίσω που τα ναυάγια τζ̆αι την δολοφονίαν του Χαρδάκου, πον πρέπει να αποκαλυφθεί;
 # text_orig = Και εδώ μπαίνει το ερώτημα: τι κρύβεται πίσω από τα ναυάγια και τη δολοφονία του Χαρδάκου, που δεν πρέπει να αποκαλυφθεί;
-# rules = kai, den, apo, final_nu, definite_articles
+# rules = kai, den, apo, final_nu, definite_articles, phonological_mwt
 1	Τζ̆αι	τζ̆αι	CCONJ	_	_	3	cc	_	_
 2	εδώ	εδώ	ADV	_	PronType=Dem	3	advmod	_	_
 3	μπαίνει	μπαίνω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
@@ -15213,6 +15224,7 @@
 16	του	ο	DET	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	17	det	_	_
 17	Χαρδάκου	Χαρδάκος	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	15	nmod	_	SpaceAfter=No
 18	,	,	PUNCT	_	_	8	punct	_	PunctType=Comm
+19-20	πον	_	_	_	_	_	_	_	SpaceAfter
 19	που	που	CCONJ	_	_	21	cc	_	_
 20	εν	εν	PART	_	Polarity=Neg	21	advmod	_	_
 21	πρέπει	πρέπει	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	8	conj	_	_
@@ -16501,9 +16513,9 @@
 60	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-892
-# text = Στεκόμαστε όρθιοι με τον Παπαδάκη τζ̆αι παρακολουθούμε τους, γιατί εν έχουμε τίποτα καλύτερον να κάνουμε, ώσπου εμφανίζονται ο Βλασόπουλος με τον Δερμιτζάκη.
+# text = Στεκόμαστε όρθιοι με τον Παπαδάκη τζ̆αι παρακολουθούμε τους, γιατί εν έχουμε τίποτα καλύτερον να κάνουμε, ώσπομφανίζονται ο Βλασόπουλος με τον Δερμιτζάκη.
 # text_orig = Στεκόμαστε όρθιοι με τον Παπαδάκη και τους παρακολουθούμε, γιατί δεν έχουμε τίποτα καλύτερο να κάνουμε, ώσπου εμφανίζονται ο Βλασόπουλος με τον Δερμιτζάκη.
-# rules = kai, den, final_nu, clitics_after_verb
+# rules = kai, den, final_nu, clitics_after_verb, phonological_mwt
 1	Στεκόμαστε	στέκομαι	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
 2	όρθιοι	όρθιος	ADJ	_	Case=Nom|Gender=Masc|Number=Plur	1	xcomp	_	_
 3	με	με	ADP	_	_	5	case	_	_
@@ -16521,6 +16533,7 @@
 15	να	να	SCONJ	_	_	16	mark	_	_
 16	κάνουμε	κάνω	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	13	acl:relcl	_	SpaceAfter=No
 17	,	,	PUNCT	_	_	19	punct	_	PunctType=Comm
+18-19	ώσπομφανίζονται	_	_	_	_	_	_	_	SpaceAfter
 18	ώσπου	ώσπου	SCONJ	_	_	19	mark	_	_
 19	εμφανίζονται	εμφανίζω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	12	advcl	_	_
 20	ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	21	det	_	_
@@ -18868,9 +18881,9 @@
 16	.	.	PUNCT	_	_	3	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1011
-# text = «Που τες ανακρίσεις μας για την δολοφονίαν του Σωτηρόπουλου εμάθαμε ότι ενδιαφερόταν για τα δύο ναυάγια των πλοίων σας στην Ταϊλάνδη τζ̆αι την Οδησσό» λέω του, όσο πιο ουδέτερα μπορώ.
+# text = «Που τες ανακρίσεις μας για την δολοφονίαν του Σωτηρόπουλομάθαμε ότι ενδιαφερόταν για τα δύο ναυάγια των πλοίων σας στην Ταϊλάνδη τζ̆αι την Οδησσό» λέω του, όσο πιο ουδέτερα μπορώ.
 # text_orig = «Από τις ανακρίσεις μας για τη δολοφονία του Σωτηρόπουλου μάθαμε ότι ενδιαφερόταν για τα δύο ναυάγια των πλοίων σας στην Ταϊλάνδη και την Οδησσό» του λέω, όσο πιο ουδέτερα μπορώ.
-# rules = kai, apo, syllabic_augment, final_nu, clitics_after_verb, definite_articles
+# rules = kai, apo, syllabic_augment, final_nu, clitics_after_verb, definite_articles, phonological_mwt
 1	«	«	PUNCT	_	_	28	punct	_	PunctType=Quot|SpaceAfter=No
 2	Που	που	ADP	_	_	4	case	_	_
 3	τες	ο	DET	_	Case=Acc|Definite=Def|Gender=Fem|Number=Plur|PronType=Art	4	det	_	_
@@ -18880,6 +18893,7 @@
 7	την	ο	DET	_	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	8	det	_	_
 8	δολοφονίαν	δολοφονία	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	4	nmod	_	_
 9	του	ο	DET	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	10	det	_	_
+10-11	Σωτηρόπουλομάθαμε	_	_	_	_	_	_	_	SpaceAfter
 10	Σωτηρόπουλου	Σωτηρόπουλος	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	8	nmod	_	_
 11	εμάθαμε	μαθαίνω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	28	ccomp	_	_
 12	ότι	ότι	SCONJ	_	_	13	mark	_	_
@@ -19081,9 +19095,9 @@
 17	.	.	PUNCT	_	_	13	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1022
-# text = Τόσον τζ̆αιρόν τρώνε κάθε βράδυν σ' εμάς τζ̆αι τωρά, που εφάνητζ̆ε λλίο φως στην άκρην του τούνελ, αυτοί επήραν το για ηλιοφάνειαν τζ̆αι θέλουν να μας κάνουν το τραπέζιν.
+# text = Τόσον τζ̆αιρόν τρώνε κάθε βράδυν σ' εμάς τζ̆αι τωρά, ποφάνητζ̆ε λλίο φως στην άκρην του τούνελ, αυτοί επήραν το για ηλιοφάνειαν τζ̆αι θέλουν να μας κάνουν το τραπέζιν.
 # text_orig = Τόσον καιρό τρώνε κάθε βράδυ σ' εμάς και τώρα, που φάνηκε λίγο φως στην άκρη του τούνελ, αυτοί το πήραν για ηλιοφάνεια και θέλουν να μας κάνουν το τραπέζι.
-# rules = kai, adv_tora, palatal_k, syllabic_augment, ligos_llios, final_nu, clitics_after_verb
+# rules = kai, adv_tora, palatal_k, syllabic_augment, ligos_llios, final_nu, clitics_after_verb, phonological_mwt
 1	Τόσον	τόσος	DET	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	2	det	_	_
 2	τζ̆αιρόν	τζ̆αιρός	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	3	obl	_	_
 3	τρώνε	τρώω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
@@ -19094,6 +19108,7 @@
 8	τζ̆αι	τζ̆αι	CCONJ	_	_	22	cc	_	_
 9	τωρά	τωρά	ADV	_	PronType=Dem	22	advmod	_	SpaceAfter=No
 10	,	,	PUNCT	_	_	12	punct	_	PunctType=Comm
+11-12	ποφάνητζ̆ε	_	_	_	_	_	_	_	SpaceAfter
 11	που	που	SCONJ	_	_	12	mark	_	_
 12	εφάνητζ̆ε	φαίνομαι	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	22	advcl	_	_
 13	λλίο	λλίος	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Ind	14	det	_	_
@@ -22120,9 +22135,9 @@
 28	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1184
-# text = Οι απαντήσεις έν' εξίσου τυπιτζ̆ές τζ̆αι επιτζ̆εντρώνονται στην ανάπτυξην, ώσπου εμφανίζεται μέσα που το μπουλούτζ̆ιν των δημοσιογράφων ο Σωτηρόπουλος.
+# text = Οι απαντήσεις έν' εξίσου τυπιτζ̆ές τζ̆αι επιτζ̆εντρώνονται στην ανάπτυξην, ώσπομφανίζεται μέσα που το μπουλούτζ̆ιν των δημοσιογράφων ο Σωτηρόπουλος.
 # text_orig = Οι απαντήσεις είναι εξίσου τυπικές και επικεντρώνονται στην ανάπτυξη, ώσπου εμφανίζεται μέσα από το μπουλούκι των δημοσιογράφων ο Σωτηρόπουλος.
-# rules = kai, apo, palatal_k, eimai, final_nu
+# rules = kai, apo, palatal_k, eimai, final_nu, phonological_mwt
 1	Οι	ο	DET	_	Case=Nom|Definite=Def|Gender=Fem|Number=Plur|PronType=Art	2	det	_	_
 2	απαντήσεις	απάντηση	NOUN	_	Case=Nom|Gender=Fem|Number=Plur	5	nsubj	_	_
 3	έν'	είμαι	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	5	cop	_	_
@@ -22135,6 +22150,7 @@
 9	την	ο	DET	_	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	10	det	_	_
 10	ανάπτυξην	ανάπτυξη	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	7	obl	_	SpaceAfter=No
 11	,	,	PUNCT	_	_	13	punct	_	PunctType=Comm
+12-13	ώσπομφανίζεται	_	_	_	_	_	_	_	SpaceAfter
 12	ώσπου	ώσπου	SCONJ	_	_	13	mark	_	_
 13	εμφανίζεται	εμφανίζω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	7	advcl	_	_
 14	μέσα	μέσα	ADV	_	_	13	advmod	_	_
@@ -22739,13 +22755,14 @@
 14	.	.	PUNCT	_	_	4	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1217
-# text = «Ευχαριστώ σε, που εξόδεψες τον χρόνον σου, για να διαφωτίσεις με» λέω στον Σπυριδάκη.
+# text = «Ευχαριστώ σε, ποξόδεψες τον χρόνον σου, για να διαφωτίσεις με» λέω στον Σπυριδάκη.
 # text_orig = «Σ' ευχαριστώ, που ξόδεψες το χρόνο σου, για να με διαφωτίσεις» λέω στον Σπυριδάκη.
-# rules = syllabic_augment, final_nu, clitics_after_verb, definite_articles
+# rules = syllabic_augment, final_nu, clitics_after_verb, definite_articles, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Ευχαριστώ	ευχαριστώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	16	ccomp	_	_
 3	σε	εγώ	PRON	_	Case=Acc|Number=Sing|Person=2|PronType=Prs	2	obj	_	SpaceAfter=No
 4	,	,	PUNCT	_	_	6	punct	_	PunctType=Comm
+5-6	ποξόδεψες	_	_	_	_	_	_	_	SpaceAfter
 5	που	που	SCONJ	_	_	6	mark	_	_
 6	εξόδεψες	ξοδεύω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act	2	advcl	_	_
 7	τον	ο	DET	_	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	det	_	_
@@ -23850,9 +23867,9 @@
 7	»	»	PUNCT	_	_	2	punct	_	PunctType=Quot
 
 # sent_id = el_gud-ud-train-1276
-# text = «Βαρβάρα, εν εννά μας τζ̆εράσεις σήμερα, που επήραμε αυξήσεις;»
+# text = «Βαρβάρα, εν εννά μας τζ̆εράσεις σήμερα, ποπήραμε αυξήσεις;»
 # text_orig = «Βαρβάρα, δε θα μας κεράσεις σήμερα, που πήραμε αυξήσεις;»
-# rules = den, tha, palatal_k, syllabic_augment
+# rules = den, tha, palatal_k, syllabic_augment, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Βαρβάρα	Βαρβάρα	PROPN	_	Case=Voc|Gender=Masc|Number=Sing	7	vocative	_	SpaceAfter=No
 3	,	,	PUNCT	_	_	2	punct	_	PunctType=Comm
@@ -23862,6 +23879,7 @@
 7	τζ̆εράσεις	τζ̆ερνώ	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=2|VerbForm=Fin|Voice=Act	0	root	_	_
 8	σήμερα	σήμερα	ADV	_	_	7	advmod	_	SpaceAfter=No
 9	,	,	PUNCT	_	_	11	punct	_	PunctType=Comm
+10-11	ποπήραμε	_	_	_	_	_	_	_	SpaceAfter
 10	που	που	SCONJ	_	_	11	mark	_	_
 11	επήραμε	παίρνω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	7	advcl	_	_
 12	αυξήσεις	αύξηση	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	11	obj	_	SpaceAfter=No
@@ -24010,9 +24028,9 @@
 12	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1286
-# text = «Εσκέφτηκα ότι η Μεγαλόχαρη εννά μου το αναγνώριζε που επαρέσυρα τζ̆αι τον άντραν μου στην οδόν της πίστης τζ̆αι της αρετής».
+# text = «Εσκέφτηκα ότι η Μεγαλόχαρη εννά μου το αναγνώριζε ποπαρέσυρα τζ̆αι τον άντραν μου στην οδόν της πίστης τζ̆αι της αρετής».
 # text_orig = «Σκέφτηκα ότι η Μεγαλόχαρη θα μου το αναγνώριζε που παρέσυρα και τον άντρα μου στην οδό της πίστης και της αρετής».
-# rules = kai, tha, syllabic_augment, final_nu
+# rules = kai, tha, syllabic_augment, final_nu, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Εσκέφτηκα	σκέπτομαι	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Pass	0	root	_	_
 3	ότι	ότι	SCONJ	_	_	9	mark	_	_
@@ -24022,6 +24040,7 @@
 7	μου	εγώ	PRON	_	Case=Gen|Number=Sing|Person=1|PronType=Prs	9	obl	_	_
 8	το	εγώ	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	9	expl	_	_
 9	αναγνώριζε	αναγνωρίζω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	2	ccomp	_	_
+10-11	ποπαρέσυρα	_	_	_	_	_	_	_	SpaceAfter
 10	που	που	SCONJ	_	_	11	mark	_	_
 11	επαρέσυρα	παρασέρνω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	9	ccomp	_	_
 12	τζ̆αι	τζ̆αι	CCONJ	_	_	14	cc	_	_
@@ -24984,9 +25003,9 @@
 7	.	.	PUNCT	_	_	3	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1336
-# text = Όλες αυτές οι σκέψεις βασανίζουν με που χτες το απόγευμαν, που εγύρισα στο σπίτιν τζ̆αι άνοιξα τον Δημητράκο.
+# text = Όλες αυτές οι σκέψεις βασανίζουν με που χτες το απόγευμαν, πογύρισα στο σπίτιν τζ̆αι άνοιξα τον Δημητράκο.
 # text_orig = Όλες αυτές οι σκέψεις με βασανίζουν από χτες το απόγευμα, που γύρισα στο σπίτι και άνοιξα τον Δημητράκο.
-# rules = kai, apo, syllabic_augment, final_nu, clitics_after_verb
+# rules = kai, apo, syllabic_augment, final_nu, clitics_after_verb, phonological_mwt
 1	Όλες	όλος	DET	_	Case=Nom|Gender=Fem|Number=Plur|PronType=Tot	4	det	_	_
 2	αυτές	αυτός	DET	_	Case=Nom|Gender=Fem|Number=Plur|PronType=Dem	4	det	_	_
 3	οι	ο	DET	_	Case=Nom|Definite=Def|Gender=Fem|Number=Plur|PronType=Art	4	det	_	_
@@ -24998,6 +25017,7 @@
 9	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	10	det	_	_
 10	απόγευμαν	απόγευμα	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	8	obl	_	SpaceAfter=No
 11	,	,	PUNCT	_	_	13	punct	_	PunctType=Comm
+12-13	πογύρισα	_	_	_	_	_	_	_	SpaceAfter
 12	που	που	SCONJ	_	_	13	obl	_	_
 13	εγύρισα	γυρίζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	10	acl:relcl	_	_
 14-15	στο	_	_	_	_	_	_	_	_
@@ -26274,10 +26294,11 @@
 13	.	.	PUNCT	_	_	3	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1401
-# text = Νά που εβγήκα αληθινός.
+# text = Νά ποβγήκα αληθινός.
 # text_orig = Νά που βγήκα αληθινός.
-# rules = syllabic_augment
+# rules = syllabic_augment, phonological_mwt
 1	Νά	νά	INTJ	_	ExtPos=INTJ	3	discourse	_	_
+2-3	ποβγήκα	_	_	_	_	_	_	_	SpaceAfter
 2	που	που	ADV	_	_	1	fixed	_	_
 3	εβγήκα	βγαίνω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
 4	αληθινός	αληθινός	ADJ	_	Case=Nom|Gender=Masc|Number=Sing	3	advcl	_	SpaceAfter=No
@@ -26497,9 +26518,9 @@
 9	.	.	PUNCT	_	_	4	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1414
-# text = Όσο για τον Γκίκα, ξέρω ότι έχει άκρες, αλλά εννά τες χρησιμοποιήσει ως ετζ̆εί που εν τζ̆ινδυνεύει ο ίδιος.
+# text = Όσο για τον Γκίκα, ξέρω ότι έχει άκρες, αλλά εννά τες χρησιμοποιήσει ως ετζ̆εί πον τζ̆ινδυνεύει ο ίδιος.
 # text_orig = Όσο για τον Γκίκα, ξέρω ότι έχει άκρες, αλλά θα τις χρησιμοποιήσει ως εκεί που δεν κινδυνεύει ο ίδιος.
-# rules = den, tha, palatal_k, personal_pronouns
+# rules = den, tha, palatal_k, personal_pronouns, phonological_mwt
 1	Όσο	όσο	ADV	_	ExtPos=ADP|PronType=Rel	4	case	_	_
 2	για	για	ADP	_	_	1	fixed	_	_
 3	τον	ο	DET	_	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_
@@ -26516,6 +26537,7 @@
 14	χρησιμοποιήσει	χρησιμοποιώ	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	6	conj	_	_
 15	ως	ως	ADP	_	_	16	case	_	_
 16	ετζ̆εί	ετζ̆εί	ADV	_	PronType=Dem	14	obl	_	_
+17-18	πον	_	_	_	_	_	_	_	SpaceAfter
 17	που	όπου	ADV	_	PronType=Ind	19	advmod	_	_
 18	εν	εν	PART	_	Polarity=Neg	19	advmod	_	_
 19	τζ̆ινδυνεύει	τζ̆ινδυνεύω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	16	advcl:relcl	_	_
@@ -27182,14 +27204,15 @@
 7	.	.	PUNCT	_	_	5	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1451
-# text = «Προφανώς η εκφόρτωση εγινόταν κάπου εδώ γύρω» λέει ο Βλασόπουλος.
+# text = «Προφανώς η εκφόρτωση εγινόταν κάποδώ γύρω» λέει ο Βλασόπουλος.
 # text_orig = «Προφανώς η εκφόρτωση γινόταν κάπου εδώ γύρω» λέει ο Βλασόπουλος.
-# rules = syllabic_augment
+# rules = syllabic_augment, phonological_mwt
 1	«	«	PUNCT	_	_	5	punct	_	PunctType=Quot|SpaceAfter=No
 2	Προφανώς	προφανώς	ADV	_	_	5	advmod	_	_
 3	η	ο	DET	_	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
 4	εκφόρτωση	εκφόρτωση	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	5	nsubj	_	_
 5	εγινόταν	γίνομαι	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	10	ccomp	_	_
+6-7	κάποδώ	_	_	_	_	_	_	_	SpaceAfter
 6	κάπου	κάπου	ADV	_	PronType=Ind	7	advmod	_	_
 7	εδώ	εδώ	ADV	_	PronType=Dem	5	advmod	_	_
 8	γύρω	γύρω	ADV	_	_	5	advmod	_	SpaceAfter=No
@@ -27662,9 +27685,9 @@
 18	.	.	PUNCT	_	_	8	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1479
-# text = Μετά δίνει μας οδηγίες, για να φτάσουμε στον χώρον όπου εργαζόταν ο ήρωας της τραγωδίας.
+# text = Μετά δίνει μας οδηγίες, για να φτάσουμε στον χώρον όποργαζόταν ο ήρωας της τραγωδίας.
 # text_orig = Μετά μας δίνει οδηγίες, για να φτάσουμε στο χώρο όπου εργαζόταν ο ήρωας της τραγωδίας.
-# rules = final_nu, clitics_after_verb, definite_articles
+# rules = final_nu, clitics_after_verb, definite_articles, phonological_mwt
 1	Μετά	μετά	ADV	_	PronType=Dem	2	advmod	_	_
 2	δίνει	δίνω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 3	μας	εγώ	PRON	_	Case=Gen|Number=Plur|Person=1|PronType=Prs	2	iobj	_	_
@@ -27677,6 +27700,7 @@
 9	σ	σε	ADP	_	_	11	case	_	_
 10	τον	ο	DET	_	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	11	det	_	_
 11	χώρον	χώρος	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	8	obl	_	_
+12-13	όποργαζόταν	_	_	_	_	_	_	_	SpaceAfter
 12	όπου	όπου	ADV	_	PronType=Ind	13	advmod	_	_
 13	εργαζόταν	εργάζομαι	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	11	acl:relcl	_	_
 14	ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	15	det	_	_
@@ -27686,9 +27710,9 @@
 18	.	.	PUNCT	_	_	2	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1480
-# text = «Εξηγούν επίσης ότι ο φόνος του Σωτηρόπουλου εν ήταν ληστεία».
+# text = «Εξηγούν επίσης ότι ο φόνος του Σωτηρόπουλον ήταν ληστεία».
 # text_orig = «Εξηγούν επίσης ότι ο φόνος του Σωτηρόπουλου δεν ήταν ληστεία».
-# rules = den
+# rules = den, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Εξηγούν	εξηγώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 3	επίσης	επίσης	ADV	_	_	2	advmod	_	_
@@ -27696,6 +27720,7 @@
 5	ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	6	det	_	_
 6	φόνος	φόνος	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	11	nsubj	_	_
 7	του	ο	DET	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	det	_	_
+8-9	Σωτηρόπουλον	_	_	_	_	_	_	_	SpaceAfter
 8	Σωτηρόπουλου	Σωτηρόπουλος	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	6	nmod	_	_
 9	εν	εν	PART	_	Polarity=Neg	11	advmod	_	_
 10	ήταν	είμαι	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	11	cop	_	_
@@ -27755,9 +27780,9 @@
 24	.	.	PUNCT	_	_	3	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1483
-# text = Με την τρίτην επαίρναμε το τζιπ, ώσπου εβουλιάξαμε.
+# text = Με την τρίτην επαίρναμε το τζιπ, ώσποβουλιάξαμε.
 # text_orig = Με την τρίτη παίρναμε το τζιπ, ώσπου βουλιάξαμε.
-# rules = syllabic_augment, final_nu
+# rules = syllabic_augment, final_nu, phonological_mwt
 1	Με	με	ADP	_	_	3	case	_	_
 2	την	ο	DET	_	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	det	_	_
 3	τρίτην	τρίτος	ADJ	_	Case=Acc|Gender=Fem|Number=Sing|NumType=Ord	4	obl	_	_
@@ -27765,6 +27790,7 @@
 5	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	6	det	_	_
 6	τζιπ	τζιπ	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	4	obj	_	SpaceAfter=No
 7	,	,	PUNCT	_	_	9	punct	_	PunctType=Comm
+8-9	ώσποβουλιάξαμε	_	_	_	_	_	_	_	SpaceAfter=No
 8	ώσπου	ώσπου	SCONJ	_	_	9	mark	_	_
 9	εβουλιάξαμε	βουλιάζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	4	advcl	_	SpaceAfter=No
 10	.	.	PUNCT	_	_	4	punct	_	PunctType=Peri
@@ -28371,9 +28397,9 @@
 15	.	.	PUNCT	_	_	6	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1519
-# text = «Είπα τζ̆αι εγώ, πως τωρά που επήρατε αύξησην εννά είσαστιν πιο γενναιόδωρος».
+# text = «Είπα τζ̆αι εγώ, πως τωρά ποπήρατε αύξησην εννά είσαστιν πιο γενναιόδωρος».
 # text_orig = «Είπα κι εγώ, πως τώρα που πήρατε αύξηση θα είστε πιο γενναιόδωρος».
-# rules = kai, tha, adv_tora, syllabic_augment, eimai, final_nu
+# rules = kai, tha, adv_tora, syllabic_augment, eimai, final_nu, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Είπα	λέω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
 3	τζ̆αι	τζ̆αι	CCONJ	_	_	4	cc	_	_
@@ -28381,6 +28407,7 @@
 5	,	,	PUNCT	_	_	2	punct	_	PunctType=Comm
 6	πως	πως	SCONJ	_	_	14	mark	_	_
 7	τωρά	τωρά	ADV	_	PronType=Dem	14	advmod	_	_
+8-9	ποπήρατε	_	_	_	_	_	_	_	SpaceAfter
 8	που	που	SCONJ	_	_	9	mark	_	_
 9	επήρατε	παίρνω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act	14	advcl	_	_
 10	αύξησην	αύξηση	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	9	obj	_	_
@@ -28450,9 +28477,9 @@
 12	.	.	PUNCT	_	_	10	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1523
-# text = Η Εγγλέζα με το παιδίν εν εξανάρθαν που τότε που εχώρισαν τζ̆αι το σπίτιν έν' κλειστόν που ό,τι βλέπω.
+# text = Η Εγγλέζα με το παιδίν εν εξανάρθαν που τότε ποχώρισαν τζ̆αι το σπίτιν έν' κλειστόν που ό,τι βλέπω.
 # text_orig = Η Εγγλέζα με το παιδί δεν ξανάρθαν από τότε που χώρισαν και το σπίτι είναι κλειστό απ' ό,τι βλέπω.
-# rules = kai, den, apo, syllabic_augment, eimai, final_nu
+# rules = kai, den, apo, syllabic_augment, eimai, final_nu, phonological_mwt
 1	Η	ο	DET	_	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	2	det	_	_
 2	Εγγλέζα	Εγγλέζος	ADJ	_	Case=Nom|Gender=Fem|Number=Sing	7	nsubj	_	_
 3	με	με	ADP	_	_	5	case	_	_
@@ -28462,6 +28489,7 @@
 7	εξανάρθαν	ξαναέρχομαι	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	0	root	_	_
 8	που	που	ADP	_	_	9	case	_	_
 9	τότε	τότε	ADV	_	PronType=Dem	7	obl	_	_
+10-11	ποχώρισαν	_	_	_	_	_	_	_	SpaceAfter
 10	που	που	SCONJ	_	_	11	mark	_	_
 11	εχώρισαν	χωρίζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	7	advcl	_	_
 12	τζ̆αι	τζ̆αι	CCONJ	_	_	16	cc	_	_
@@ -30380,9 +30408,9 @@
 13	.	.	PUNCT	_	_	2	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1629
-# text = Εν θέλω να μπλέξω μέσα στην τζ̆ίνησην του Πειραιά τζ̆αι διαλέγω την διαδρομήν που την λεωφόρον Αθηνών-Κορίνθου, για να μπω στο Σχιστό τζ̆αι που ετζ̆εί στην Γρηγορίου Λαμπράκη.
+# text = Εν θέλω να μπλέξω μέσα στην τζ̆ίνησην του Πειραιά τζ̆αι διαλέγω την διαδρομήν που την λεωφόρον Αθηνών-Κορίνθου, για να μπω στο Σχιστό τζ̆αι ποτζ̆εί στην Γρηγορίου Λαμπράκη.
 # text_orig = Δε θέλω να μπλέξω μέσα στην κίνηση του Πειραιά και διαλέγω τη διαδρομή από τη λεωφόρο Αθηνών-Κορίνθου, για να μπω στο Σχιστό και από εκεί στη Γρηγορίου Λαμπράκη.
-# rules = kai, den, apo, palatal_k, final_nu, definite_articles
+# rules = kai, den, apo, palatal_k, final_nu, definite_articles, phonological_mwt
 1	Εν	εν	PART	_	Polarity=Neg	2	advmod	_	_
 2	θέλω	θέλω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 3	να	να	SCONJ	_	_	4	mark	_	_
@@ -30413,6 +30441,7 @@
 26	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	27	det	_	_
 27	Σχιστό	Σχιστό	PROPN	_	Case=Acc|Gender=Neut|Number=Sing	24	obl	_	_
 28	τζ̆αι	τζ̆αι	CCONJ	_	_	33	cc	_	_
+29-30	ποτζ̆εί	_	_	_	_	_	_	_	SpaceAfter
 29	που	που	ADP	_	ExtPos=ADV	33	advmod	_	_
 30	ετζ̆εί	ετζ̆εί	ADV	_	PronType=Dem	29	fixed	_	_
 31-32	στην	_	_	_	_	_	_	_	_
@@ -31718,9 +31747,9 @@
 24	.	.	PUNCT	_	_	15	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1696
-# text = «Ποτέ εν έν' πολλά αργά για να συνεχίσεις που ετζ̆εί που εσταμάτησες ή να ξετζ̆ινήσεις που την αρχήν.
+# text = «Ποτέ εν έν' πολλά αργά για να συνεχίσεις ποτζ̆εί ποσταμάτησες ή να ξετζ̆ινήσεις που την αρχήν.
 # text_orig = «Ποτέ δεν είναι πολύ αργά για να συνεχίσεις από εκεί που σταμάτησες ή να ξεκινήσεις από την αρχή.
-# rules = den, apo, adv_poly, palatal_k, syllabic_augment, eimai, final_nu
+# rules = den, apo, adv_poly, palatal_k, syllabic_augment, eimai, final_nu, phonological_mwt
 1	«	«	PUNCT	_	_	6	punct	_	PunctType=Quot|SpaceAfter=No
 2	Ποτέ	ποτέ	ADV	_	PronType=Neg	6	advmod	_	_
 3	εν	εν	PART	_	Polarity=Neg	6	advmod	_	_
@@ -31730,8 +31759,10 @@
 7	για	για	ADP	_	ExtPos=SCONJ	9	mark	_	_
 8	να	να	SCONJ	_	_	7	fixed	_	_
 9	συνεχίσεις	συνεχίζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=2|VerbForm=Fin|Voice=Act	6	advcl	_	_
+10-11	ποτζ̆εί	_	_	_	_	_	_	_	SpaceAfter
 10	που	που	ADP	_	ExtPos=ADV	9	advmod	_	_
 11	ετζ̆εί	ετζ̆εί	ADV	_	PronType=Dem	10	fixed	_	_
+12-13	ποσταμάτησες	_	_	_	_	_	_	_	SpaceAfter
 12	που	όπου	ADV	_	PronType=Ind	13	advmod	_	_
 13	εσταμάτησες	σταματάω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act	10	advcl:relcl	_	_
 14	ή	ή	CCONJ	_	_	16	cc	_	_
@@ -31795,15 +31826,16 @@
 14	!	!	PUNCT	_	_	1	punct	_	PunctType=Excl
 
 # sent_id = el_gud-ud-train-1699
-# text = «Ειπώθηκαν πολλά που αρτζ̆ετούς εκτός που εμέναν, αργά ή γρήγορα εννά φανεί η αλήθεια»
+# text = «Ειπώθηκαν πολλά που αρτζ̆ετούς εκτός πομέναν, αργά ή γρήγορα εννά φανεί η αλήθεια»
 # text_orig = «Ειπώθηκαν πολλά από αρκετούς εκτός από εμένα, αργά ή γρήγορα θα φανεί η αλήθεια»
-# rules = tha, apo, palatal_k, personal_pronouns
+# rules = tha, apo, palatal_k, personal_pronouns, phonological_mwt
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Ειπώθηκαν	λέω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	0	root	_	_
 3	πολλά	πολύς	DET	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Ind	2	nsubj:pass	_	_
 4	που	που	ADP	_	_	5	case	_	_
 5	αρτζ̆ετούς	αρτζ̆ετός	DET	_	Case=Acc|Gender=Masc|Number=Plur|PronType=Ind	2	obl:agent	_	_
 6	εκτός	εκτός	ADV	_	ExtPos=ADP	8	case	_	_
+7-8	πομέναν	_	_	_	_	_	_	_	SpaceAfter=No
 7	που	που	ADP	_	_	6	fixed	_	_
 8	εμέναν	εγώ	PRON	_	Case=Acc|Number=Sing|Person=1|PronType=Prs	2	obl	_	SpaceAfter=No
 9	,	,	PUNCT	_	_	2	punct	_	PunctType=Comm
@@ -32220,13 +32252,14 @@
 19	.	.	PUNCT	_	_	5	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1715
-# text = Αποφάσισα το τελικά, που εδώ τζ̆αι πέρα εννά δυσπιστώ εκ πεποιθήσεως τζ̆αι απόλυτα συνειδητά σε ό,τι βλάπτει την ψυχιτζ̆ήν μου ηρεμίαν.
+# text = Αποφάσισα το τελικά, ποδώ τζ̆αι πέρα εννά δυσπιστώ εκ πεποιθήσεως τζ̆αι απόλυτα συνειδητά σε ό,τι βλάπτει την ψυχιτζ̆ήν μου ηρεμίαν.
 # text_orig = Το αποφάσισα τελικά, από εδώ και πέρα θα δυσπιστώ εκ πεποιθήσεως κι απόλυτα συνειδητά σε ό,τι βλάπτει την ψυχική μου ηρεμία.
-# rules = kai, tha, apo, palatal_k, final_nu, clitics_after_verb
+# rules = kai, tha, apo, palatal_k, final_nu, clitics_after_verb, phonological_mwt
 1	Αποφάσισα	αποφασίζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
 2	το	εγώ	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	1	expl	_	_
 3	τελικά	τελικά	ADV	_	_	1	advmod	_	SpaceAfter=No
 4	,	,	PUNCT	_	_	1	punct	_	PunctType=Comm
+5-6	ποδώ	_	_	_	_	_	_	_	SpaceAfter
 5	που	που	ADP	_	ExtPos=ADV	10	advmod	_	_
 6	εδώ	εδώ	ADV	_	PronType=Dem	5	fixed	_	_
 7	τζ̆αι	τζ̆αι	CCONJ	_	_	5	fixed	_	_
@@ -34684,12 +34717,13 @@
 18	.	.	PUNCT	_	_	16	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1817
-# text = Ο μόνος λόγος που εν μπορεί να συνταγογραφείται, έν' ότι εν πωλείται ή εν πάση περιπτώσει εν εννά έπρεπε να πωλείται.
+# text = Ο μόνος λόγος πον μπορεί να συνταγογραφείται, έν' ότι εν πωλείται ή εν πάση περιπτώσει εν εννά έπρεπε να πωλείται.
 # text_orig = Ο μόνος λόγος που δεν μπορεί να συνταγογραφείται, είναι ότι δεν πωλείται ή εν πάση περιπτώσει δεν θα έπρεπε να πωλείται.
-# rules = den, tha, eimai
+# rules = den, tha, eimai, phonological_mwt
 1	Ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_
 2	μόνος	μόνος	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Ind	3	det	_	_
 3	λόγος	λόγος	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	13	nsubj:outer	_	_
+4-5	πον	_	_	_	_	_	_	_	SpaceAfter
 4	που	που	ADV	_	PronType=Rel	6	obl	_	_
 5	εν	εν	PART	_	Polarity=Neg	6	advmod	_	_
 6	μπορεί	μπορώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	acl:relcl	_	_
@@ -35475,9 +35509,9 @@
 13	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1854
-# text = Επιφυλάχθητζ̆ε ο Τατάρ να απαντήσει, μετά που εννά συνεννοηθεί με την Άγκυρα.
+# text = Επιφυλάχθητζ̆ε ο Τατάρ να απαντήσει, μετά ποννά συνεννοηθεί με την Άγκυρα.
 # text_orig = Επιφυλάχθηκε ο Τατάρ να απαντήσει, μετά που θα συνεννοηθεί με την Άγκυρα.
-# rules = tha, palatal_k
+# rules = tha, palatal_k, phonological_mwt
 1	Επιφυλάχθητζ̆ε	επιφυλάσσω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	0	root	_	_
 2	ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_
 3	Τατάρ	Τατάρ	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	1	nsubj:pass	_	_
@@ -35485,6 +35519,7 @@
 5	απαντήσει	απαντώ	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	1	xcomp	_	SpaceAfter=No
 6	,	,	PUNCT	_	_	5	punct	_	PunctType=Comm
 7	μετά	μετά	ADV	_	PronType=Dem	5	advmod	_	_
+8-9	ποννά	_	_	_	_	_	_	_	SpaceAfter
 8	που	που	SCONJ	_	_	10	mark	_	_
 9	εννά	εννά	AUX	_	Tense=Fut	10	aux	_	_
 10	συνεννοηθεί	συνεννενοούμαι	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|VerbForm=Fin|Voice=Pass	5	advcl	_	_
@@ -37850,16 +37885,17 @@
 23	)	)	PUNCT	_	_	21	punct	_	_
 24	.	.	PUNCT	_	_	3	punct	_	SpaceAfter=No
 
-# text = Είμαστον εδώ για να διασφαλίσουμε ότι που ετζ̆εί τζ̆αι πάνω σε όλη την εφοδιαστιτζ̆ήν αλυσίδαν εν εννά υπάρξει ούτε ένας ο οποίος να προσπαθήσει να αισχροτζ̆ερδήσει εκμεταλλευόμενος μιαν πολλά δύσκολην κατάστασην για την ελληνιτζ̆ήν οικογένειαν.
+# text = Είμαστον εδώ για να διασφαλίσουμε ότι ποτζ̆εί τζ̆αι πάνω σε όλη την εφοδιαστιτζ̆ήν αλυσίδαν εν εννά υπάρξει ούτε ένας ο οποίος να προσπαθήσει να αισχροτζ̆ερδήσει εκμεταλλευόμενος μιαν πολλά δύσκολην κατάστασην για την ελληνιτζ̆ήν οικογένειαν.
 # sent_id = el_gud-ud-train-1942
 # text_orig = Είμαστε εδώ για να διασφαλίσουμε ότι από εκεί και πάνω σε όλη την εφοδιαστική αλυσίδα δεν θα υπάρξει ούτε ένας ο οποίος να προσπαθήσει να αισχροκερδήσει εκμεταλλευόμενος μία πολύ δύσκολη κατάσταση για την ελληνική οικογένεια.
-# rules = kai, den, tha, apo, adv_poly, palatal_k, eimai, final_nu, indefinite_articles_and_nums
+# rules = kai, den, tha, apo, adv_poly, palatal_k, eimai, final_nu, indefinite_articles_and_nums, phonological_mwt
 1	Είμαστον	είμαι	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	2	cop	_	_
 2	εδώ	εδώ	ADV	_	PronType=Dem	0	root	_	_
 3	για	για	ADP	_	ExtPos=SCONJ	5	mark	_	_
 4	να	να	SCONJ	_	_	3	fixed	_	_
 5	διασφαλίσουμε	διασφαλίζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|VerbForm=Fin|Voice=Act	2	advcl	_	_
 6	ότι	ότι	SCONJ	_	_	18	mark	_	_
+7-8	ποτζ̆εί	_	_	_	_	_	_	_	SpaceAfter
 7	που	που	ADP	_	ExtPos=ADV	18	advmod	_	_
 8	ετζ̆εί	ετζ̆εί	ADV	_	PronType=Dem	7	fixed	_	_
 9	τζ̆αι	τζ̆αι	CCONJ	_	_	7	fixed	_	_
@@ -37891,10 +37927,11 @@
 35	οικογένειαν	οικογένεια	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	31	nmod	_	SpaceAfter=No
 36	.	.	PUNCT	_	_	2	punct	_	SpaceAfter=No
 
-# text = Που ετζ̆εί τζ̆αι πάνω, η εθνιτζ̆ή σύνταξη εννά διαμορφωθεί στα 384 ευρώ με 20 χρόνια ασφάλισης.
+# text = Ποτζ̆εί τζ̆αι πάνω, η εθνιτζ̆ή σύνταξη εννά διαμορφωθεί στα 384 ευρώ με 20 χρόνια ασφάλισης.
 # sent_id = el_gud-ud-train-1943
 # text_orig = Από εκεί και πάνω, η εθνική σύνταξη θα διαμορφωθεί στα 384 ευρώ με 20 χρόνια ασφάλισης.
-# rules = kai, tha, apo, palatal_k
+# rules = kai, tha, apo, palatal_k, phonological_mwt
+1-2	Ποτζ̆εί	_	_	_	_	_	_	_	SpaceAfter
 1	Που	που	ADP	_	ExtPos=ADV	10	advmod	_	_
 2	ετζ̆εί	ετζ̆εί	ADV	_	PronType=Dem	1	fixed	_	_
 3	τζ̆αι	τζ̆αι	CCONJ	_	_	1	fixed	_	_
@@ -40279,9 +40316,9 @@
 # English_translation = be stood up
 # Gloss = be.PRS.1SG bottle.ACC.SG.F
 # MWE Token IDs = 13 14
-# text = Πως γίνεται οι γυναίτζ̆ες να έν' περισσότερες που εμάς τζ̆αι όμως να είμαστον μπουκάλα;
+# text = Πως γίνεται οι γυναίτζ̆ες να έν' περισσότερες πομάς τζ̆αι όμως να είμαστον μπουκάλα;
 # text_orig = Πως γίνεται οι γυναίκες να είναι περισσότερες από εμάς κι όμως να είμαστε μπουκάλα;
-# rules = kai, apo, palatal_k, eimai
+# rules = kai, apo, palatal_k, eimai, phonological_mwt
 1	Πως	πώς	ADV	_	PronType=Int	2	advmod	_	_
 2	γίνεται	γίνομαι	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
 3	οι	ο	DET	_	Case=Nom|Definite=Def|Gender=Fem|Number=Plur|PronType=Art	4	det	_	_
@@ -40289,6 +40326,7 @@
 5	να	να	SCONJ	_	_	7	mark	_	_
 6	έν'	είμαι	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	7	cop	_	_
 7	περισσότερες	περισσότερος	ADJ	_	Case=Nom|Gender=Fem|Number=Plur	2	csubj	_	_
+8-9	πομάς	_	_	_	_	_	_	_	SpaceAfter
 8	που	που	ADP	_	_	9	case	_	_
 9	εμάς	εγώ	PRON	_	Case=Acc|Number=Plur|Person=1|PronType=Prs	7	obl	_	_
 10	τζ̆αι	τζ̆αι	CCONJ	_	_	14	cc	_	_
@@ -41963,9 +42001,9 @@
 # English_translation = collapse unconscious
 # Gloss = fall.PRS.1SG out_cold.NOM.SG.M
 # MWE Token IDs = 5 7
-# text = Δάσκαλος του Tai Chi πέφτει «σέκος» που ερασιτέχνην πυγμάχον σε 30 δευτ.
+# text = Δάσκαλος του Tai Chi πέφτει «σέκος» πορασιτέχνην πυγμάχον σε 30 δευτ.
 # text_orig = Δάσκαλος του Tai Chi πέφτει «σέκος» από ερασιτέχνη πυγμάχο σε 30 δευτ.
-# rules = apo, final_nu
+# rules = apo, final_nu, phonological_mwt
 1	Δάσκαλος	δάσκαλος	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	5	nsubj	_	_
 2	του	ο	DET	_	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	3	det	_	_
 3	Tai	Tai	X	_	Foreign=Yes	1	nmod	_	_
@@ -41974,6 +42012,7 @@
 6	«	«	PUNCT	_	_	7	punct	_	PunctType=Quot|SpaceAfter=No
 7	σέκος	σέκος	ADJ	_	Case=Nom|Gender=Masc|Number=Sing	5	xcomp	_	ParsemeMWE=1|SpaceAfter=No
 8	»	»	PUNCT	_	_	7	punct	_	PunctType=Quot
+9-10	πορασιτέχνην	_	_	_	_	_	_	_	SpaceAfter
 9	που	που	ADP	_	_	11	case	_	_
 10	ερασιτέχνην	ερασιτέχνης	ADJ	_	Case=Acc|Gender=Masc|Number=Sing	11	amod	_	_
 11	πυγμάχον	πυγμάχος	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	5	obl	_	_
@@ -42118,12 +42157,13 @@
 # English_translation = recede into second place
 # Gloss = pass.PRS.1SG in second.ACC.SG.F rank.ACC.SG.F
 # MWE Token IDs = 25 27 28 29
-# text = Οι άνθρωποι της Ρόδου εννά προσπαθήσουν να κάνουν ότι μπορούν για να αλλάξουν τα δεδομένα τζ̆αι εύλογα το σημερινόν φιλικόν παιχνίδιν με την Λάρισα περνάει καθαρά σε δεύτερην μοίραν.
+# text = Οι άνθρωποι της Ρόδοννά προσπαθήσουν να κάνουν ότι μπορούν για να αλλάξουν τα δεδομένα τζ̆αι εύλογα το σημερινόν φιλικόν παιχνίδιν με την Λάρισα περνάει καθαρά σε δεύτερην μοίραν.
 # text_orig = Οι άνθρωποι της Ρόδου θα προσπαθήσουν να κάνουν ότι μπορούν για να αλλάξουν τα δεδομένα και εύλογα το σημερινό φιλικό παιχνίδι με τη Λάρισα περνάει καθαρά σε δεύτερη μοίρα.
-# rules = kai, tha, final_nu, definite_articles
+# rules = kai, tha, final_nu, definite_articles, phonological_mwt
 1	Οι	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Plur|PronType=Art	2	det	_	_
 2	άνθρωποι	άνθρωπος	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	6	nsubj	_	_
 3	της	ο	DET	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
+4-5	Ρόδοννά	_	_	_	_	_	_	_	SpaceAfter
 4	Ρόδου	Ρόδος	PROPN	_	Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_
 5	εννά	εννά	AUX	_	Tense=Fut	6	aux	_	_
 6	προσπαθήσουν	προσπαθώ	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|VerbForm=Fin|Voice=Act	0	root	_	_
@@ -44975,11 +45015,12 @@
 # English_translation = remain stunned
 # Gloss = remain.PRS.1SG railing.ACC.SG.N
 # MWE Token IDs = 2 6
-# text = Τζ̆αι έμεινα περίπου ενεός (κάγκελον, παγωτόν ή όπως αλλιώς θέλετε) διαβάζοντας τζ̆είνον το τμήμαν που αφορά το αδιανόητον γλείψιμον στον Σόιμπλε, που επιφύλασσε του ο Βαρουφάκης κάθε φοράν που εσυναντιόταν μαζί του.
+# text = Τζ̆αι έμεινα περίπονεός (κάγκελον, παγωτόν ή όπως αλλιώς θέλετε) διαβάζοντας τζ̆είνον το τμήμαν που αφορά το αδιανόητον γλείψιμον στον Σόιμπλε, που επιφύλασσε του ο Βαρουφάκης κάθε φοράν ποσυναντιόταν μαζί του.
 # text_orig = Και έμεινα περίπου ενεός (κάγκελο, παγωτό ή όπως αλλιώς θέλετε) διαβάζοντας εκείνο το τμήμα που αφορά το αδιανόητο γλείψιμο στον Σόιμπλε, που του επιφύλασσε ο Βαρουφάκης κάθε φορά που συναντιόταν μαζί του.
-# rules = kai, palatal_k, syllabic_augment, final_nu, clitics_after_verb, demonstrative_pronouns
+# rules = kai, palatal_k, syllabic_augment, final_nu, clitics_after_verb, demonstrative_pronouns, phonological_mwt
 1	Τζ̆αι	τζ̆αι	CCONJ	_	_	2	cc	_	_
 2	έμεινα	μένω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	ParsemeMWE=1,2:VID
+3-4	περίπονεός	_	_	_	_	_	_	_	SpaceAfter
 3	περίπου	περίπου	ADV	_	_	4	advmod	_	_
 4	ενεός	ενεός	ADJ	_	Case=Nom|Gender=Masc|Number=Sing	2	xcomp	_	ParsemeMWE=1
 5	(	(	PUNCT	_	_	4	punct	_	PunctType=Brck|SpaceAfter=No
@@ -45012,6 +45053,7 @@
 31	Βαρουφάκης	Βαρουφάκης	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	28	nsubj	_	_
 32	κάθε	κάθε	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Tot	33	det	_	_
 33	φοράν	φορά	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	28	obl	_	_
+34-35	ποσυναντιόταν	_	_	_	_	_	_	_	SpaceAfter
 34	που	που	SCONJ	_	_	35	mark	_	_
 35	εσυναντιόταν	συναντώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	28	advcl	_	_
 36	μαζί	μαζί	ADV	_	_	35	advmod	_	_
@@ -45997,13 +46039,14 @@
 7	Γιάννης	Γιάννης	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	5	nsubj	_	SpaceAfter=No
 8	.	.	PUNCT	_	_	5	punct	_	PunctType=Peri
 
-# text = Έτσι εννά μιλάμε που εδώ τζ̆αι πέρα.
+# text = Έτσι εννά μιλάμε ποδώ τζ̆αι πέρα.
 # sent_id = el_gud-ud-train-2226
 # text_orig = Έτσι θα μιλάμε από εδώ και πέρα.
-# rules = kai, tha, apo
+# rules = kai, tha, apo, phonological_mwt
 1	Έτσι	έτσι	ADV	_	_	3	advmod	_	_
 2	εννά	εννά	AUX	_	Tense=Fut	3	aux	_	_
 3	μιλάμε	μιλώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+4-5	ποδώ	_	_	_	_	_	_	_	SpaceAfter
 4	που	που	ADP	_	ExtPos=ADV	3	advmod	_	_
 5	εδώ	εδώ	ADV	_	PronType=Dem	4	fixed	_	_
 6	τζ̆αι	τζ̆αι	CCONJ	_	_	4	fixed	_	_
