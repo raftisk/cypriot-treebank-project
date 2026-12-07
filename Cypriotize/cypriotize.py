@@ -190,7 +190,7 @@ def inflect(t:Tok, new:str):
     t.form = keep_case(t.form, new)
 
 
-def no_elision(t:Tok) -> str:
+def no_elision(t:Tok|None) -> str|None:
     """
     Ensures that a token with an elision apostrophe is returned to its full form.
     DOES NOT COVER VERB FORMS, SUCH AS IN el_gud-ud-train-403:
@@ -199,6 +199,8 @@ def no_elision(t:Tok) -> str:
 
     Use clitics_after_verb.+\n.+' in editor to find examples
     """
+    if t is None:
+        return None
 
     if t.matches(form=R("(?i)έν'")): # exception = "είμαι" forms at the moment
         return t.form
@@ -328,8 +330,6 @@ KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      ### contexts where the cl
     dict(feats={'PronType': 'Int'})
 ]
 
-
-
 @rule
 def clitics_after_verb(s):
     # Newton p. 64-5
@@ -371,10 +371,6 @@ def clitics_after_verb(s):
         cluster[-1].form = no_elision(cluster[-1]) #never allow for apostrophe if one existed
 
 
-
-
-
-
 # ── template: glue words into an MWT (disabled).  εν + εν’ → έννεν’ as in the treebank ──
 # @rule
 # def neg_copula_mwt(s):
@@ -382,58 +378,47 @@ def clitics_after_verb(s):
 #         s.make_mwt([a, a.next], 'έννεν’')
 
 
-
 # the following two are restricted to DET, so they cannot affect relevant personal pronouns
 @rule
 def definite_articles(s):
     # 3rd person singular accusative, feminine: τη / την → την
     for t in s.find(upos='DET', feats={'PronType': 'Art', 'Definite': 'Def','Case': 'Acc',
-            'Number': 'Sing','Gender': 'Fem'},form=R(r'^(τη|την)$')):
+            'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:τη|την)$')):
         inflect(t, 'την')
 
     # 3rd person singular accusative, masculine: το / τον → τον
     for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
-            'Number': 'Sing','Gender': 'Masc'},form=R(r'^(το|τον)$')):
+            'Number': 'Sing','Gender': 'Masc'},form=R(r'^(?i:το|τον)$')):
         inflect(t, 'τον')
 
     # 3rd person plural accusative, feminine: τις → τες
     for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
-            'Number': 'Plur','Gender': 'Fem'},form='τις'):
+            'Number': 'Plur','Gender': 'Fem'},form=R(r'^(?i:τις)$')):
         inflect(t, 'τες')
 
 @rule
-def indefinite_articles(s):
+def indefinite_articles_and_nums(s):
     # Singular nominative, feminine: μία / μια → μια
-    for t in s.find(upos='DET', feats={'PronType': 'Art','Definite': 'Ind',
-            'Case': 'Nom', 'Number': 'Sing','Gender': 'Fem' }, form=R(r'^(μία|μια)$')):
+    for t in s.find(upos={'DET', 'NUM'}, feats={'Case': 'Nom', 'Number': 'Sing','Gender': 'Fem' }, form=R(r'^(?i:μία)$')):
         inflect(t, 'μια')
 
     # Singular nominative/accusative, neuter & singular accusative, masculine: ένα / έναν → έναν
-    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Ind','Case': 'Nom',
-            'Number': 'Sing', 'Gender': 'Neut'},form=R(r'^(ένα|έναν)$')):
+    for t in s.find(upos={'DET', 'NUM'},feats={'Case': 'Nom', 'Number': 'Sing', 'Gender': 'Neut'},form=R(r'^(?i:ένα)$')):
         inflect(t, 'έναν')
 
-    for t in s.find(upos='DET', feats={'PronType': 'Art','Definite': 'Ind',
-            'Case': 'Acc','Number': 'Sing', 'Gender': 'Neut' }, form=R(r'^(ένα|έναν)$')):
-        inflect(t, 'έναν')
-
-    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Ind',
-            'Case': 'Acc', 'Number': 'Sing', 'Gender': 'Masc' },form=R(r'^(ένα|έναν)$')):
+    for t in s.find(upos={'DET', 'NUM'}, feats={'Case': 'Acc','Number': 'Sing', 'Gender': {'Neut', 'Masc'} }, form=R(r'^(?i:ένα)$')):
         inflect(t, 'έναν')
 
     # Singular accusative, feminine: μία / μια → μιαν
-    for t in s.find( upos='DET', feats={'PronType': 'Art','Definite': 'Ind', 'Case': 'Acc',
-            'Number': 'Sing','Gender': 'Fem'},form=R(r'^(μία|μια)$')):
+    for t in s.find( upos={'DET', 'NUM'}, feats={'Case': 'Acc', 'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:μία|μια)$')):
         inflect(t, 'μιαν')
 
     # Singular genitive, feminine: μίας / μιας → μιας
-    for t in s.find(upos='DET',feats={ 'PronType': 'Art','Definite': 'Ind',
-            'Case': 'Gen','Number': 'Sing','Gender': 'Fem'},form=R(r'^(μίας|μιας)$')):
+    for t in s.find(upos={'DET', 'NUM'},feats={'Case': 'Gen', 'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:μίας)$')):
         inflect(t, 'μιας')
 
     # Singular genitive, masculine/neuter: ενός → ενιού
-    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Ind',
-            'Case': 'Gen', 'Number': 'Sing','Gender': {'Masc', 'Neut'}},form='ενός'):
+    for t in s.find(upos={'DET', 'NUM'},feats={'Case': 'Gen', 'Number': 'Sing','Gender': {'Masc', 'Neut'}},form=R(r'^(?i:ενός)$')):
         inflect(t, 'ενιού')
 
 @rule
@@ -444,19 +429,18 @@ def personal_pronouns(s):
 
     # 3rd person singular accusative, feminine, unstressed: τη / την → την
     for t in s.find(upos='PRON',
-        feats={'Person': '3','Number': 'Sing','Gender': 'Fem','Case': 'Acc' }, form=R(r'^(τη|την)$')):
+        feats={'Person': '3','Number': 'Sing','Gender': 'Fem','Case': 'Acc' }, form=R(r'^(?i:τη|την)$')):
         inflect(t, 'την')
 
     # 3rd person singular accusative, masculine, unstressed: το / τον → τον
     for t in s.find(upos='PRON',feats={'Person': '3',
-            'Number': 'Sing','Gender': 'Masc','Case': 'Acc' },form=R(r'^(το|τον)$')):
+            'Number': 'Sing','Gender': 'Masc','Case': 'Acc' },form=R(r'^(?i:το|τον)$')):
         inflect(t, 'τον')
 
     # 3rd person plural accusative, feminine, unstressed τις → τες
     for t in s.find(upos='PRON',feats={'Person': '3','Number': 'Plur',
-            'Gender': 'Fem','Case': 'Acc'},form='τις'):
+            'Gender': 'Fem','Case': 'Acc'},form=R(r'^(?i:τις)$')):
         inflect(t, 'τες')
-
 
 # All inflected forms of αυτός receive the Cypriot lemma τούτος
 @rule
@@ -466,75 +450,87 @@ def demonstrative_pronouns(s):
             'Gender': 'Masc','Case': 'Nom'}):
         t.form = keep_case(t.form, 'τούτος')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular nominative, feminine: αυτή → τούτη
     for t in s.find( upos='PRON',lemma='αυτός', feats={ 'Person': '3','Number': 'Sing','Gender': 'Fem','Case': 'Nom' }):
         t.form = keep_case(t.form, 'τούτη')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular nominative/accusative, neuter & Singular accusative, masculine: αυτό / αυτόν → τούτον
     for t in s.find(upos='PRON', lemma='αυτός',feats={'Person': '3',
             'Number': 'Sing','Gender': 'Neut','Case': {'Nom', 'Acc'}}):
         t.form = keep_case(t.form, 'τούτον')
         t.lemma = 'τούτος'
+        if t.prev: t.prev.form = no_elision(t.prev)  # repair previous word
 
     for t in s.find(upos='PRON', lemma='αυτός',feats={'Person': '3',
             'Number': 'Sing','Gender': 'Masc','Case': 'Acc'}):
         t.form = keep_case(t.form, 'τούτον')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular genitive, masculine/neuter: αυτού → τούτος
     for t in s.find(upos='PRON',lemma='αυτός', feats={'Person': '3',
             'Number': 'Sing','Gender': {'Masc', 'Neut'},'Case': 'Gen'}):
         t.form = keep_case(t.form, 'τούτος')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular genitive, feminine: αυτής → τούτης
     for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
             'Number': 'Sing','Gender': 'Fem','Case': 'Gen'}):
         t.form = keep_case(t.form, 'τούτης')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular accusative, feminine: αυτή(ν) → τούτην
     for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
             'Number': 'Sing', 'Gender': 'Fem','Case': 'Acc'}):
         t.form = keep_case(t.form, 'τούτην')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural nominative, masculine: αυτοί → τούτοι
     for t in s.find( upos='PRON',lemma='αυτός',feats={'Person': '3',
             'Number': 'Plur','Gender': 'Masc','Case': 'Nom'}):
         t.form = keep_case(t.form, 'τούτοι')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural nominative, feminine: αυτές → τούτες
     for t in s.find(upos='PRON', lemma='αυτός', feats={'Person': '3',
             'Number': 'Plur','Gender': 'Fem', 'Case': 'Nom'}):
         t.form = keep_case(t.form, 'τούτες')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural nominative/accusative, neuter: αυτά → τούτα
     for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
             'Number': 'Plur','Gender': 'Neut','Case': {'Nom', 'Acc'}}):
         t.form = keep_case(t.form, 'τούτα')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural genitive, all genders: αυτών → τούτων
     for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
             'Number': 'Plur', 'Gender': {'Masc', 'Fem', 'Neut'},'Case': 'Gen'}):
         t.form = keep_case(t.form, 'τούτων')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural accusative, masculine: αυτούς → τούτους
     for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3', 'Number': 'Plur',
             'Gender': 'Masc','Case': 'Acc'}):
         t.form = keep_case(t.form, 'τούτους')
         t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
-    for t in s.find(upos={'PRON', 'DET'}, form=R(r'^ε(?:κ|τζ̆)ε[ίι]ν'), feats={'PronType': 'Dem'}):
+    for t in s.find(upos={'PRON', 'DET'}, form=R(r'^(?i:ε(?:κ|τζ̆)ε[ίι]ν)'), feats={'PronType': 'Dem'}):
         remove_e = lambda x: x[1:] if x[0].lower() == 'ε' else x
         t.form = keep_case(t.form, remove_e(t.form))
-        t.prev.form = no_elision(t.prev) # repair previous word
+        if t.prev : t.prev.form = no_elision(t.prev) # repair previous word
         t.lemma = remove_e(t.lemma)
         if t.feats['Case'] == 'Acc':
             if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
