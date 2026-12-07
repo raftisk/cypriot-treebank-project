@@ -55,7 +55,7 @@ class Tok:
         while t.head is not None and d < 1000: t, d = t.head, d + 1
         return d
 
-    def matches(self, not_=None, where=None, **crit):
+    def matches(self, not_=None, where=None, any_=False, **crit):
         """Filter. Keys: any attribute (form, lemma, upos, xpos, deprel, deps, id, depth, mwt) or
         feats={..}/misc={..} (value None = key absent), head/prev/next={nested filter} (None = no such token),
         children={nested filter} (any child), not_={filter to exclude}, where=lambda tok: bool."""
@@ -64,7 +64,10 @@ class Tok:
                 t = getattr(self, key)
                 ok = (t is None) if m is None else (t is not None and t.matches(**m))
             elif key == 'children': ok = any(c.matches(**m) for c in self.children)
-            elif key in ('feats', 'misc'): ok = all(test(getattr(self, key).get(k), v) for k, v in m.items())
+            elif key in ('feats', 'misc'): ok = (
+                all(test(getattr(self, key).get(k), v) for k, v in m.items()) if not any_
+                else any(test(getattr(self, key).get(k), v) for k, v in m.items())
+            )
             elif key == 'mwt': ok = (self.mwt is not None) == m
             else: ok = test(getattr(self, key), m)
             if not ok: return False
