@@ -55,7 +55,7 @@ class Tok:
         while t.head is not None and d < 1000: t, d = t.head, d + 1
         return d
 
-    def matches(self, not_=None, where=None, **crit):
+    def matches(self, not_=None, where=None, any_=False, **crit):
         """Filter. Keys: any attribute (form, lemma, upos, xpos, deprel, deps, id, depth, mwt) or
         feats={..}/misc={..} (value None = key absent), head/prev/next={nested filter} (None = no such token),
         children={nested filter} (any child), not_={filter to exclude}, where=lambda tok: bool."""
@@ -64,7 +64,10 @@ class Tok:
                 t = getattr(self, key)
                 ok = (t is None) if m is None else (t is not None and t.matches(**m))
             elif key == 'children': ok = any(c.matches(**m) for c in self.children)
-            elif key in ('feats', 'misc'): ok = all(test(getattr(self, key).get(k), v) for k, v in m.items())
+            elif key in ('feats', 'misc'): ok = (
+                all(test(getattr(self, key).get(k), v) for k, v in m.items()) if not any_
+                else any(test(getattr(self, key).get(k), v) for k, v in m.items())
+            )
             elif key == 'mwt': ok = (self.mwt is not None) == m
             else: ok = test(getattr(self, key), m)
             if not ok: return False
@@ -170,18 +173,51 @@ def rule(f):
     RULES.append(f)
     return f          # rules run in the order they are defined, on every sentence
 
-def keep_case(old, new):
+def keep_case(old:str, new:str):
     return new[0].upper() + new[1:] if old[:1].isupper() else new
 
-def is_accented(t):
+def is_accented(_str:str):
     """True if the syllable carries a greek accent mark."""
-    return "\u0301" in unicodedata.normalize("NFD", t)
+    return "\u0301" in unicodedata.normalize("NFD", _str)
 
-def lex(s, old_lemma, new, **crit):
+def lex(s:Sentence, old_lemma:str, new:str, **crit):
     """Replace every token whose lemma is `old_lemma` by `new` (sets form AND lemma, keeps capitalisation)."""
     for t in s.find(lemma=old_lemma, **crit):
         t.form, t.lemma = keep_case(t.form, new), new
 
+def inflect(t:Tok, new:str):
+    """Changes the surface form while preserving the original lemma."""
+    t.form = keep_case(t.form, new)
+
+
+def no_elision(t:Tok|None) -> str|None:
+    """
+    Ensures that a token with an elision apostrophe is returned to its full form.
+    DOES NOT COVER VERB FORMS, SUCH AS IN el_gud-ud-train-403:
+    «'πε το τζ̆αι σ' εμέναν τζ̆αι σκέφτηκα μ' έναν σμπάρον δυο τριγώνια».
+    NEEDS FIX.
+
+    Use clitics_after_verb.+\n.+' in editor to find examples
+    """
+    if t is None:
+        return None
+
+    if t.matches(form=R("(?i)έν'")): # exception = "είμαι" forms at the moment
+        return t.form
+
+    det_pron_forms_dict = { # organized into (case, person)
+        'Acc': ['με', 'σε'],
+        'Gen': ['μου', 'σου']
+    }
+
+    elision = "'’"
+    if t.form[-1] in elision:
+        if t.matches(upos={"ADP", "SCONJ", "CCONJ"}):
+            t.form = t.lemma
+        elif t.matches(upos={"DET", "PRON"}):
+            t.form = det_pron_forms_dict[t.feats['Case']][int(t.feats['Person'])-1]
+
+    return t.form
 
 # ───────────────────────────── RULES SECTION ─────────────────────────────
 # CAPITALIZATION ?
@@ -211,8 +247,8 @@ def adv_tora(s): lex(s, 'τώρα', 'τωρά', upos='ADV')
 
 #@rule
 #def adv_poly(s): lex(s, 'πολύ', 'πολλά', upos='ADV')
-
-
+VOW = r'[αάεέιίϊΐοόυύΰηήωώ]'
+VOWELS = rf'(?i:{VOW})'
 FRONT = r'(?:[εέιίηήυύ]|[αεου][ιί])'                   # front vowels: ε ι η υ αι ει οι υι (accented or not)
 KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a front vowel; not in γκ, κκ, σκ  (ASSUMPTION: edit me)
 
@@ -227,6 +263,35 @@ def palatal_k(s):
         sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
         t.form, t.lemma = sub(t.form), sub(t.lemma)
 
+GREEK_CONSONANTS = R(r'^[βγδζθκλμνξπρστφχψ]', re.I)
+AUGMENT_PREFIX = R(r'^[εέ]', re.I)
+
+@rule
+def syllabic_augment(s):
+    """Preserve syllabic augment in past-tense verbs. See sent. 99, 148! """
+
+    for t in s.find(
+        upos='VERB',
+        feats={
+            'Tense': 'Past',
+            'Aspect': {'Perf', 'Imp'}
+        },
+        mwt=False
+    ):
+
+        # Only consonant-initial lemmas
+        if not GREEK_CONSONANTS.match(t.lemma):
+            continue
+
+        # Only consonant-initial forms
+        if not GREEK_CONSONANTS.match(t.form):
+            continue
+
+        # Add unstressed syllabic augment
+        t.form = keep_case(
+            t.form,
+            'ε' + t.form.lower()
+        )
 
 eimai_variant_forms = {
     "είναι": "ένι",
@@ -280,8 +345,9 @@ def final_nu(s):
             if t.lemma[-1] != 'ν': t.lemma += 'ν'
 
 
+
 # ── clitics go after the verb ───
-forms = "μου|σου|του|της|μας|σας|τους|με|σε|τον|την|τη|το|τα|τις|τες" ## we could filter by lemma ?
+forms = "μου|σου|του|της|μας|σας|τους|με|σε|τον|την|τη|το|τα|τις|τες|μ'|σ'" ## we could filter by lemma ?
 CLITIC = dict(upos='PRON', feats={'PronType': 'Prs', 'Poss': None},           # personal, not possessive
               form=R(rf'(?i)^({forms})$'), ## case-insensitive match
               deprel={'obj', 'iobj', 'obl', 'expl'}, mwt=False)
@@ -311,15 +377,27 @@ def clitics_after_verb(s):
             t = t.prev
         if not cluster:
             continue
-        sentence_initial = cluster[0].prev is None
+
+        no_previous_token = cluster[0].prev is None
+        punct_before_token = cluster[0].prev.matches(upos='PUNCT') if not no_previous_token else False
+        sentence_initial = no_previous_token or (punct_before_token and cluster[0].prev.prev is None)
+
+        flag = verb.misc.pop('SpaceAfter', None)  # checks whether verb was in front of punctuation
         anchor = verb
+
         for c in (reversed(cluster) if REVERSE_CLUSTER else cluster):
             s.move(c, after=anchor)
             anchor = c
+
+        if flag:
+            anchor.misc['SpaceAfter'] = flag
+
         if sentence_initial:                          # Μου το είπε → Είπε το μου
             for c in cluster:
                 c.form = c.form.lower()
             verb.form = verb.form[:1].upper() + verb.form[1:]
+
+        cluster[-1].form = no_elision(cluster[-1]) #never allow for apostrophe if one existed
 
 
 # ── template: glue words into an MWT (disabled).  εν + εν’ → έννεν’ as in the treebank ──
@@ -328,6 +406,163 @@ def clitics_after_verb(s):
 #     for a in s.find(feats={'Polarity': 'Neg'}, mwt=False, next=dict(upos='AUX', mwt=False)):
 #         s.make_mwt([a, a.next], 'έννεν’')
 
+
+# the following two are restricted to DET, so they cannot affect relevant personal pronouns
+@rule
+def definite_articles(s):
+    # 3rd person singular accusative, feminine: τη / την → την
+    for t in s.find(upos='DET', feats={'PronType': 'Art', 'Definite': 'Def','Case': 'Acc',
+            'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:τη|την)$')):
+        inflect(t, 'την')
+
+    # 3rd person singular accusative, masculine: το / τον → τον
+    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
+            'Number': 'Sing','Gender': 'Masc'},form=R(r'^(?i:το|τον)$')):
+        inflect(t, 'τον')
+
+    # 3rd person plural accusative, feminine: τις → τες
+    for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
+            'Number': 'Plur','Gender': 'Fem'},form=R(r'^(?i:τις)$')):
+        inflect(t, 'τες')
+
+@rule
+def indefinite_articles_and_nums(s):
+    # Singular nominative, feminine: μία / μια → μια
+    for t in s.find(upos={'DET', 'NUM'}, feats={'Case': 'Nom', 'Number': 'Sing','Gender': 'Fem' }, form=R(r'^(?i:μία)$')):
+        inflect(t, 'μια')
+
+    # Singular nominative/accusative, neuter & singular accusative, masculine: ένα / έναν → έναν
+    for t in s.find(upos={'DET', 'NUM'},feats={'Case': 'Nom', 'Number': 'Sing', 'Gender': 'Neut'},form=R(r'^(?i:ένα)$')):
+        inflect(t, 'έναν')
+
+    for t in s.find(upos={'DET', 'NUM'}, feats={'Case': 'Acc','Number': 'Sing', 'Gender': {'Neut', 'Masc'} }, form=R(r'^(?i:ένα)$')):
+        inflect(t, 'έναν')
+
+    # Singular accusative, feminine: μία / μια → μιαν
+    for t in s.find( upos={'DET', 'NUM'}, feats={'Case': 'Acc', 'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:μία|μια)$')):
+        inflect(t, 'μιαν')
+
+    # Singular genitive, feminine: μίας / μιας → μιας
+    for t in s.find(upos={'DET', 'NUM'},feats={'Case': 'Gen', 'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:μίας)$')):
+        inflect(t, 'μιας')
+
+    # Singular genitive, masculine/neuter: ενός → ενιού
+    for t in s.find(upos={'DET', 'NUM'},feats={'Case': 'Gen', 'Number': 'Sing','Gender': {'Masc', 'Neut'}},form=R(r'^(?i:ενός)$')):
+        inflect(t, 'ενιού')
+
+@rule
+def personal_pronouns(s):
+    # 1st and 2nd person singular accusative, stressed type: Forms ending in -α → -αν (e.g. εμένα → εμέναν, εσένα → εσέναν)
+    for t in s.find(upos='PRON',feats={'Person': {'1', '2'},'Number': 'Sing','Case': 'Acc'},form=R(r'α$')):
+        inflect(t, t.form + 'ν')
+
+    # 3rd person singular accusative, feminine, unstressed: τη / την → την
+    for t in s.find(upos='PRON',
+        feats={'Person': '3','Number': 'Sing','Gender': 'Fem','Case': 'Acc' }, form=R(r'^(?i:τη|την)$')):
+        inflect(t, 'την')
+
+    # 3rd person singular accusative, masculine, unstressed: το / τον → τον
+    for t in s.find(upos='PRON',feats={'Person': '3',
+            'Number': 'Sing','Gender': 'Masc','Case': 'Acc' },form=R(r'^(?i:το|τον)$')):
+        inflect(t, 'τον')
+
+    # 3rd person plural accusative, feminine, unstressed τις → τες
+    for t in s.find(upos='PRON',feats={'Person': '3','Number': 'Plur',
+            'Gender': 'Fem','Case': 'Acc'},form=R(r'^(?i:τις)$')):
+        inflect(t, 'τες')
+
+# All inflected forms of αυτός receive the Cypriot lemma τούτος
+@rule
+def demonstrative_pronouns(s):
+    # Singular nominative, masculine: αυτός → τούτος
+    for t in s.find( upos='PRON',lemma='αυτός', feats={ 'Person': '3','Number': 'Sing',
+            'Gender': 'Masc','Case': 'Nom'}):
+        t.form = keep_case(t.form, 'τούτος')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Singular nominative, feminine: αυτή → τούτη
+    for t in s.find( upos='PRON',lemma='αυτός', feats={ 'Person': '3','Number': 'Sing','Gender': 'Fem','Case': 'Nom' }):
+        t.form = keep_case(t.form, 'τούτη')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Singular nominative/accusative, neuter & Singular accusative, masculine: αυτό / αυτόν → τούτον
+    for t in s.find(upos='PRON', lemma='αυτός',feats={'Person': '3',
+            'Number': 'Sing','Gender': 'Neut','Case': {'Nom', 'Acc'}}):
+        t.form = keep_case(t.form, 'τούτον')
+        t.lemma = 'τούτος'
+        if t.prev: t.prev.form = no_elision(t.prev)  # repair previous word
+
+    for t in s.find(upos='PRON', lemma='αυτός',feats={'Person': '3',
+            'Number': 'Sing','Gender': 'Masc','Case': 'Acc'}):
+        t.form = keep_case(t.form, 'τούτον')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Singular genitive, masculine/neuter: αυτού → τούτος
+    for t in s.find(upos='PRON',lemma='αυτός', feats={'Person': '3',
+            'Number': 'Sing','Gender': {'Masc', 'Neut'},'Case': 'Gen'}):
+        t.form = keep_case(t.form, 'τούτος')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Singular genitive, feminine: αυτής → τούτης
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Sing','Gender': 'Fem','Case': 'Gen'}):
+        t.form = keep_case(t.form, 'τούτης')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Singular accusative, feminine: αυτή(ν) → τούτην
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Sing', 'Gender': 'Fem','Case': 'Acc'}):
+        t.form = keep_case(t.form, 'τούτην')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Plural nominative, masculine: αυτοί → τούτοι
+    for t in s.find( upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Plur','Gender': 'Masc','Case': 'Nom'}):
+        t.form = keep_case(t.form, 'τούτοι')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Plural nominative, feminine: αυτές → τούτες
+    for t in s.find(upos='PRON', lemma='αυτός', feats={'Person': '3',
+            'Number': 'Plur','Gender': 'Fem', 'Case': 'Nom'}):
+        t.form = keep_case(t.form, 'τούτες')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Plural nominative/accusative, neuter: αυτά → τούτα
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Plur','Gender': 'Neut','Case': {'Nom', 'Acc'}}):
+        t.form = keep_case(t.form, 'τούτα')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Plural genitive, all genders: αυτών → τούτων
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+            'Number': 'Plur', 'Gender': {'Masc', 'Fem', 'Neut'},'Case': 'Gen'}):
+        t.form = keep_case(t.form, 'τούτων')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    # Plural accusative, masculine: αυτούς → τούτους
+    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3', 'Number': 'Plur',
+            'Gender': 'Masc','Case': 'Acc'}):
+        t.form = keep_case(t.form, 'τούτους')
+        t.lemma = 'τούτος'
+        if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
+
+    for t in s.find(upos={'PRON', 'DET'}, form=R(r'^(?i:ε(?:κ|τζ̆)ε[ίι]ν)'), feats={'PronType': 'Dem'}):
+        remove_e = lambda x: x[1:] if x[0].lower() == 'ε' else x
+        t.form = keep_case(t.form, remove_e(t.form))
+        if t.prev : t.prev.form = no_elision(t.prev) # repair previous word
+        t.lemma = remove_e(t.lemma)
+        if t.feats['Case'] == 'Acc':
+            if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
 
 # ───────────────────────────── command line ─────────────────────────────
 def convert(s, rules):
