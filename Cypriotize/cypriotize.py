@@ -79,7 +79,22 @@ class Tok:
 
 class Mwt:
     """Multiword token line (e.g. 10-11 στην). Holds references to its word Toks, so it survives reordering."""
-    def __init__(self, toks, form, misc=None): self.toks, self.form, self.misc = toks, form, misc or {}
+    def __init__(self, toks, form, misc=None):
+        self.toks, self.form, self.misc = toks, form, misc or {}
+        self._orig_last = toks[-1].form  # what the last word looked like when the file was read
+
+    @property
+    def form(self):
+        if callable(self._form):  # computed MWTs (e.g. the phonological ones)
+            return self._form(self.toks)
+        now, then = self.toks[-1].form, self._orig_last
+        if now == then or not self._form.lower().endswith(then.lower()):
+            return self._form
+        return self._form[:len(self._form) - len(then)] + now  # swap the suffix, keep the front part
+
+    @form.setter
+    def form(self, v):
+        self._form = v
 
 
 class Sentence:
@@ -247,8 +262,9 @@ def adv_tora(s): lex(s, 'τώρα', 'τωρά', upos='ADV')
 
 #@rule
 #def adv_poly(s): lex(s, 'πολύ', 'πολλά', upos='ADV')
+DIPHTHONGS = r'[εαου][ίι]|[εαο][υύ]'
 VOW = r'[αάεέιίϊΐοόυύΰηήωώ]'
-VOWELS = rf'(?i:{VOW})'
+VOWELS = rf'(?i:{DIPHTHONGS}|{VOW})'
 FRONT = r'(?:[εέιίηήυύ]|[αεου][ιί])'                   # front vowels: ε ι η υ αι ει οι υι (accented or not)
 KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a front vowel; not in γκ, κκ, σκ  (ASSUMPTION: edit me)
 
@@ -257,7 +273,7 @@ STOP = r''
 
 @rule
 def palatal_k(s):
-    ## 77 Newton + 51!
+    ## 77 Newton + 51! + 111!!!
     ## Should not apply at final c of verb stem, such as in πλέκει. Might become easier to implement once we make the verb rules.
     for t in s.find(not_=dict(upos='PROPN'), mwt=False):   # names untouched; words inside MWTs untouched (exceptions live here)
         sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
@@ -398,13 +414,6 @@ def clitics_after_verb(s):
             verb.form = verb.form[:1].upper() + verb.form[1:]
 
         cluster[-1].form = no_elision(cluster[-1]) #never allow for apostrophe if one existed
-
-
-# ── template: glue words into an MWT (disabled).  εν + εν’ → έννεν’ as in the treebank ──
-# @rule
-# def neg_copula_mwt(s):
-#     for a in s.find(feats={'Polarity': 'Neg'}, mwt=False, next=dict(upos='AUX', mwt=False)):
-#         s.make_mwt([a, a.next], 'έννεν’')
 
 
 # the following two are restricted to DET, so they cannot affect relevant personal pronouns
@@ -564,6 +573,40 @@ def demonstrative_pronouns(s):
         if t.feats['Case'] == 'Acc':
             if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
 
+@rule
+def phonological_mwt(s):
+    """This must fire after eimai."""
+    for t in s.find(not_=dict(upos={"DET", "PRON", "NOUN", "VERB"}),
+                    form=R(r'(?i:ο[υύ])$'), mwt=False, # ε not followed by ι
+                    ):
+
+        if not t.next or not t.next.matches(form=R(r'^[εέ](?![ϊΐιίυύΰϋ])'),
+                                            not_=dict(upos={"NOUN"}),  mwt=False):
+            continue
+
+        assert isinstance(t.form, str) == True
+
+        prev_hits:list[str] = re.findall(R(VOWELS), t.form[:-2])
+        last = prev_hits[-1] if prev_hits else None
+        my_prev_syll_is_accented = is_accented(last) if last is not None else False
+
+        after_hits:list[str] = re.findall(R(VOWELS), t.next.form[1:])
+        first = after_hits[0] if after_hits else None
+        the_next_syll_is_accented = is_accented(first) if first is not None else False
+
+        my_segment_is_accented = is_accented(t.form[-2:]) or is_accented(t.next.form[0])
+
+        if not my_segment_is_accented:
+            continue
+
+        if my_segment_is_accented and (my_prev_syll_is_accented or the_next_syll_is_accented):
+            continue
+
+        s.make_mwt([t, t.next], f'{t.form[:-2]}{"ό" if my_segment_is_accented else "ο"}{t.next.form[1:]}',
+                   SpaceAfter="No" if "SpaceAfter" in t.next.misc else None)
+
+
+
 # ───────────────────────────── command line ─────────────────────────────
 def convert(s, rules):
     """Apply rules in order; returns the names of the rules that changed the sentence."""
@@ -588,9 +631,6 @@ def main():
     ap.add_argument('--only', help='comma-separated rule names to run (default: all)')
     args = ap.parse_args()
 
-    Path('differences.txt').unlink(missing_ok=True)
-    Path('before_and_after.txt').unlink(missing_ok=True)
-
     rules = [r for r in RULES if not args.only or r.__name__ in args.only.split(',')]
     sents, changed, bad = read(args.input), 0, 0
     for s in sents:
@@ -600,12 +640,14 @@ def main():
             print(f"[{s.meta.get('sent_id')}] {s.meta['rules']}")
             print(f"- {s.meta.get('text_orig', s.meta.get('text'))}\n+ {s.meta.get('text')}")
             if args.diff == 'conllu':
+                Path('differences.conllu').unlink(missing_ok=True)
                 diffs = '\n'.join(difflib.unified_diff(s.before.splitlines(), str(s).splitlines(), lineterm='', n=0))
                 timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                 log_entry = f"[{timestamp}]\n{diffs}\n"
-                with open('differences.txt', 'a', encoding='utf-8') as f:
+                with open('differences.conllu', 'a', encoding='utf-8') as f:
                     f.write(log_entry)
             print()
+            Path('before_and_after.txt').unlink(missing_ok=True)
             with open('before_and_after.txt', 'a', encoding='utf-8') as f:
                 f.write(f"[{s.meta.get('sent_id')}] {s.meta['rules']}\n- {s.meta.get('text_orig', s.meta.get('text'))}\n+ {s.meta.get('text')}\n\n")
         problems = validate(s)
