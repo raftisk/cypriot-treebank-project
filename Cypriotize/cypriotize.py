@@ -257,7 +257,7 @@ STOP = r''
 
 @rule
 def palatal_k(s):
-    ## 77 Newton
+    ## 77 Newton + 51!
     ## Should not apply at final c of verb stem, such as in πλέκει. Might become easier to implement once we make the verb rules.
     for t in s.find(not_=dict(upos='PROPN'), mwt=False):   # names untouched; words inside MWTs untouched (exceptions live here)
         sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
