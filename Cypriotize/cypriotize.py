@@ -575,7 +575,7 @@ def demonstrative_pronouns(s):
 
 @rule
 def phonological_mwt(s):
-    """This must fire after eimai."""
+    """This must fire after all rules."""
     for t in s.find(not_=dict(upos={"DET", "PRON", "NOUN", "VERB"}),
                     form=R(r'(?i:ο[υύ])$'), mwt=False, # ε not followed by ι
                     ):
