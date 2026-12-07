@@ -263,6 +263,35 @@ def palatal_k(s):
         sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
         t.form, t.lemma = sub(t.form), sub(t.lemma)
 
+GREEK_CONSONANTS = R(r'^[βγδζθκλμνξπρστφχψ]', re.I)
+AUGMENT_PREFIX = R(r'^[εέ]', re.I)
+
+@rule
+def syllabic_augment(s):
+    """Preserve syllabic augment in past-tense verbs. See sent. 99, 148! """
+
+    for t in s.find(
+        upos='VERB',
+        feats={
+            'Tense': 'Past',
+            'Aspect': {'Perf', 'Imp'}
+        },
+        mwt=False
+    ):
+
+        # Only consonant-initial lemmas
+        if not GREEK_CONSONANTS.match(t.lemma):
+            continue
+
+        # Only consonant-initial forms
+        if not GREEK_CONSONANTS.match(t.form):
+            continue
+
+        # Add unstressed syllabic augment
+        t.form = keep_case(
+            t.form,
+            'ε' + t.form.lower()
+        )
 
 eimai_variant_forms = {
     "είναι": "ένι",
