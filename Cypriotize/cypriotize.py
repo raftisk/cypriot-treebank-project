@@ -315,15 +315,27 @@ def clitics_after_verb(s):
             t = t.prev
         if not cluster:
             continue
-        sentence_initial = cluster[0].prev is None
+
+        no_previous_token = cluster[0].prev is None
+        punct_before_token = cluster[0].prev.matches(upos='PUNCT') if not no_previous_token else False
+        sentence_initial = no_previous_token or (punct_before_token and cluster[0].prev.prev is None)
+
+        flag = verb.misc.pop('SpaceAfter', None)  # checks whether verb was in front of punctuation
         anchor = verb
+
         for c in (reversed(cluster) if REVERSE_CLUSTER else cluster):
             s.move(c, after=anchor)
             anchor = c
+
+        if flag:
+            anchor.misc['SpaceAfter'] = flag
+
         if sentence_initial:                          # Μου το είπε → Είπε το μου
             for c in cluster:
                 c.form = c.form.lower()
             verb.form = verb.form[:1].upper() + verb.form[1:]
+
+
 
 
 # ── template: glue words into an MWT (disabled).  εν + εν’ → έννεν’ as in the treebank ──
