@@ -531,6 +531,14 @@ def demonstrative_pronouns(s):
         t.form = keep_case(t.form, 'τούτους')
         t.lemma = 'τούτος'
 
+    for t in s.find(upos={'PRON', 'DET'}, form=R(r'^ε(?:κ|τζ̆)ε[ίι]ν'), feats={'PronType': 'Dem'}):
+        remove_e = lambda x: x[1:] if x[0].lower() == 'ε' else x
+        t.form = keep_case(t.form, remove_e(t.form))
+        t.prev.form = no_elision(t.prev) # repair previous word
+        t.lemma = remove_e(t.lemma)
+        if t.feats['Case'] == 'Acc':
+            if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
+
 # ───────────────────────────── command line ─────────────────────────────
 def convert(s, rules):
     """Apply rules in order; returns the names of the rules that changed the sentence."""
