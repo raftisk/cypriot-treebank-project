@@ -764,16 +764,18 @@ def demonstrative_pronouns_and_det(s):
             if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
 
 @rule
-def tountos_mwt(s):
+def tountos_tzeintos_mwt(s):
     for t in s.find(upos={"DET", "PRON"},
-                    form=R(r'^(?i:τούτ)'), mwt=False, # ε not followed by ι
+                    form=R(r'^(?i:τούτ)|^(?i:τζ̆ε[ιί])'), mwt=False, # ε not followed by ι
                     ):
         #, feats = {'Polarity': 'Neg'}, any_ = True
         if not t.next or not t.next.matches(feats={'PronType': 'Art'},
                                             mwt=False):
             continue
 
-        final_form = f'{t.form[:3]}ν{t.next.form}'
+        match_length = re.search(R(r'^(?i:τούτ)|^(?i:τζ̆ε[ιί])'), t.form).end()
+
+        final_form = f'{t.form[:match_length]}ν{t.next.form}'
 
         if "SpaceAfter" in t.next.misc:
             s.make_mwt([t, t.next], final_form,
