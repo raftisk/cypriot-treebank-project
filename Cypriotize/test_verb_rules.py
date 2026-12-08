@@ -113,6 +113,40 @@ class ContractAndPassiveTest(VerbCase):
                          ('σκέφτουμαι', 'σκέφτουμαι'))
 
 
+PRESENT_3PL = PRESENT.replace('Number=Sing', 'Number=Plur')
+PAST_3PL = PAST.replace('Number=Sing', 'Number=Plur')
+PAST_1PL = PAST_3PL.replace('Person=3', 'Person=1')
+
+
+class EndingTest(VerbCase):
+    def test_third_plural(self):
+        self.check(['verb_3pl'], [
+            ('παίζουν', 'παίζω', PRESENT_3PL, 'παίζουσιν'),
+            ('πάνε', 'πηαίννω', PRESENT_3PL, 'πάσιν'),
+            ('παν', 'πηαίννω', PRESENT_3PL, 'πάσιν'),
+            ('έπαιξαν', 'παίζω', PAST_3PL, 'επαίξασιν'),
+            ('Έπαιξαν', 'παίζω', PAST_3PL, 'Επαίξασιν'),
+            ('εχάθηκαν', 'χάννω', PAST_3PL, 'εχαθήκασιν'),
+            ('γράφουνταν', 'γράφω', PAST_3PL, 'γράφουνταν'),
+        ])
+
+    def test_final_nu(self):
+        self.check(['verb_final_nu'], [
+            ('έπαιξε', 'παίζω', PAST, 'έπαιξεν'),
+            ('εγράψαμε', 'γράφω', PAST_1PL, 'εγράψαμεν'),
+            ('γράφε', 'γράφω', 'Aspect=Imp|Mood=Imp|Number=Sing|Person=2|VerbForm=Fin', 'γράφε'),
+        ])
+
+    def test_all_rules_together(self):
+        self.check(None, [
+            ('έλεγαν', 'λέω', PAST_3PL.replace('Aspect=Perf', 'Aspect=Imp'), 'ελαλούσασιν'),
+            ('ερχόταν', 'έρχομαι', PASSIVE_IMPERFECT, 'έρκετουν'),
+            ('δουλεύομαι', 'δουλεύομαι', PASSIVE, 'δουλεύκουμαι'),
+            ('μιλάνε', 'μιλώ', PRESENT_3PL, 'μιλούσιν'),
+            ('πήγαμε', 'πηγαίνω', PAST_1PL, 'επήαμεν'),
+        ])
+
+
 class EimaiTest(unittest.TestCase):
     def test_plural_forms(self):
         for smg, cypriot in [('είμαστε', 'είμαστεν'), ('ήμασταν', 'ήμαστεν')]:

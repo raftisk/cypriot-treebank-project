@@ -447,6 +447,33 @@ def verb_passive(s):
         if t.lemma.endswith('ομαι'):
             t.lemma = t.lemma[:-4] + 'ουμαι'
 
+THIRD_PLURAL = {'Person': '3', 'Number': 'Plur'}
+NON_PAST_3PL = R('(ο[υύ]|[αά])νε?$')                           # έχουν, πάνε
+PAST_3PL = R('(?<!ντ)([αά])νε?$')                              # έπαιξαν, but not passive γράφουνταν
+
+@rule
+def verb_3pl(s):
+    for t in s.find(**VERBAL, feats={**FINITE_INDICATIVE, **THIRD_PLURAL}):
+        pattern = PAST_3PL if t.matches(feats=PAST_TENSE) else NON_PAST_3PL
+        form, count = pattern.subn(r'\1σιν', t.form)
+        if not count:
+            continue
+        position = stress_position(form)
+        if position is None:
+            form = place_stress(form, 2)
+        elif position > 3:                                     # the new syllable pushed the accent too far back
+            form = place_stress(form, 3)
+        t.form = form
+
+@rule
+def verb_final_nu(s):
+    for t in s.find(**VERBAL, feats=FINITE_INDICATIVE):
+        is_first_plural = t.matches(feats={'Person': '1', 'Number': 'Plur'}) and t.form.endswith('με')
+        is_past_third_singular = (t.matches(feats={**PAST_TENSE, 'Person': '3', 'Number': 'Sing'})
+                                  and t.form.endswith('ε'))
+        if is_first_plural or is_past_third_singular:
+            t.form += 'ν'
+
 eimai_variant_forms = {
     "είναι": "ένι",
     "είμαστε": "είμαστεν",
