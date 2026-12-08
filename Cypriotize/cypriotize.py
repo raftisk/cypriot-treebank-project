@@ -283,7 +283,49 @@ KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a fro
 
 FRICATIVE = r''
 STOP = r''
+DIMINUTIVE_EXCEPTIONS = {
+            'κοπελίτσα': 'κοπελλούα',
+        }
 
+DIMINUTIVE_NEUT = R(r'άκι$', re.I)
+DIMINUTIVE_FEM = R(r'(ίτσα|ούλα)$', re.I)
+
+@rule
+def diminutives(s):
+    """Convert Standard Greek diminutives to Cypriot."""
+
+    for t in s.find(
+            upos='NOUN',
+            feats={'Number': 'Sing','Degree': 'Dim'},
+            mwt=False
+
+    ):
+
+        gender = t.feats.get('Gender')
+        case = t.feats.get('Case')
+
+        # Restrict to nominative, accusative and vocative
+        if case not in {'Nom', 'Acc', 'Voc'}:
+            continue
+
+        # Lexical exceptions
+        if t.lemma.lower() in DIMINUTIVE_EXCEPTIONS:
+            new = DIMINUTIVE_EXCEPTIONS[t.lemma.lower()]
+            t.form = keep_case(t.form, new)
+            t.lemma = new
+            continue
+
+        # Neuter diminutives
+        if gender == 'Neut':
+            if DIMINUTIVE_NEUT.search(t.lemma):
+                t.form = DIMINUTIVE_NEUT.sub('ούι', t.form)
+                t.lemma = DIMINUTIVE_NEUT.sub('ούι', t.lemma)
+
+        # Feminine diminutives
+        elif gender == 'Fem':
+            if DIMINUTIVE_FEM.search(t.lemma):
+                t.form = DIMINUTIVE_FEM.sub('ούα', t.form)
+                t.lemma = DIMINUTIVE_FEM.sub('ούα', t.lemma)
 @rule
 def palatal_k(s):
     ## 77 Newton + 51! + 111!!!
