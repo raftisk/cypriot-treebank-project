@@ -101,6 +101,23 @@ def final_nu(s):
 | `palatal_k` | `κ` before a front vowel (ε ι η υ αι ει οι υι) → `τζ̆`. Skips PROPN and words inside MWTs |
 | `clitics_after_verb` | personal clitics before their verb move after it: `μου το είπε` → `είπε το μου` |
 
+### Verb rules
+
+They run after `palatal_k`, in this order, on `VERB` and `AUX` outside multiword tokens (`είμαι` has its own rule).
+
+| rule | what it does |
+|---|---|
+| `verb_lexical` | `λέω`, `βλέπω`, `μένω`, `δίνω`, `έρχομαι`, `βάζω`, `βγάζω`, `πηγαίνω`, `φεύγω`. `κάνω` is pending |
+| `verb_eyko` | `-εύω`, `-αύω` → `-εύκω`, `-αύκω` (imperfective stem) |
+| `verb_nu_doubling` | `-ώνω`, `-αίνω` etc. → `-ώννω`, `-αίννω` (imperfective stem, no exception list yet) |
+| `syllabic_augment` | adds `ε-` to consonant-initial past forms |
+| `verb_contract` | `μιλάω` → `μιλώ`, `-άει` → `-ά`, `-άμε` → `-ούμεν`, `-άνε` → `-ούσιν` |
+| `verb_passive` | `-ομαι` → `-ουμαι`, `-όταν` → `-ετουν`, `-όμουν` → `-ουμουν` etc. |
+| `verb_3pl` | non-past `-ουν` → `-ουσιν`, past `-αν` → `-ασιν` |
+| `verb_final_nu` | 1pl `-με` → `-μεν`, past 3sg `-ε` → `-εν` |
+
+Tests: `python3 -B -m unittest discover -s Cypriotize -p 'test_*.py' -v`
+
 `τζ̆` is τζ + U+0306 (combining breve), the same characters as in your treebank.
 
 ### Editing the clitic rule
