@@ -300,6 +300,16 @@ def palatal_k(s):
         is_verb = t.upos in ('VERB', 'AUX')
         t.form, t.lemma = palatalize(t.form, is_verb), palatalize(t.lemma, is_verb)
 
+CHI = R(rf'(?<![γκσΓΚΣ])[χΧ](?={FRONT})')
+@rule
+def x_to_deep_s(s):
+    ## 77 Newton + 51! + 111!!!
+    ## Can apply at end of stem! However, only on colloquial or very common words...
+    for t in s.find(not_=dict(upos='PROPN'), mwt=False):   # names untouched; words inside MWTs untouched (exceptions live here)
+        if t.lemma == 'τύχη': continue # apparently this is an exception according to Newton
+        sub = lambda x: CHI.sub(lambda m: keep_case(m.group(), 'σ̆'), x)
+        t.form, t.lemma = sub(t.form), sub(t.lemma)
+
 # ── verbs ──
 # Order matters: lexical, stem, augment, endings. All of them run after palatal_k, which would otherwise
 # turn the κ they insert (δουλεύκει) into τζ̆.
