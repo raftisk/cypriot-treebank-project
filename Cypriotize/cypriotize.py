@@ -484,8 +484,9 @@ def verb_final_nu(s):
 
 eimai_variant_forms = {
     "είναι": "ένι",
-    "είμαστε": "είμαστεν",
-    "ήμασταν": "ήμαστεν",
+    "είμαστε": "είμαστεν", #-ιν
+    "ήμασταν": "ήμαστεν", #-ον
+    "ήταν": "ήτουν", # ήτον
     "είστε": "είσαστιν",
     "είσαστε": "είσαστιν",
 }
@@ -600,12 +601,12 @@ def clitics_after_verb(s):
 def definite_articles(s):
     # 3rd person singular accusative, feminine: τη / την → την
     for t in s.find(upos='DET', feats={'PronType': 'Art', 'Definite': 'Def','Case': 'Acc',
-            'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:τη|την)$')):
+            'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:τη)$')):
         inflect(t, 'την')
 
     # 3rd person singular accusative, masculine: το / τον → τον
     for t in s.find(upos='DET',feats={'PronType': 'Art','Definite': 'Def','Case': 'Acc',
-            'Number': 'Sing','Gender': 'Masc'},form=R(r'^(?i:το|τον)$')):
+            'Number': 'Sing','Gender': 'Masc'},form=R(r'^(?i:το)$')):
         inflect(t, 'τον')
 
     # 3rd person plural accusative, feminine: τις → τες
@@ -661,84 +662,84 @@ def personal_pronouns(s):
 
 # All inflected forms of αυτός receive the Cypriot lemma τούτος
 @rule
-def demonstrative_pronouns(s):
+def demonstrative_pronouns_and_det(s):
     # Singular nominative, masculine: αυτός → τούτος
-    for t in s.find( upos='PRON',lemma='αυτός', feats={ 'Person': '3','Number': 'Sing',
+    for t in s.find( upos={'PRON', 'DET'},lemma='αυτός', feats={'Number': 'Sing',
             'Gender': 'Masc','Case': 'Nom'}):
         t.form = keep_case(t.form, 'τούτος')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular nominative, feminine: αυτή → τούτη
-    for t in s.find( upos='PRON',lemma='αυτός', feats={ 'Person': '3','Number': 'Sing','Gender': 'Fem','Case': 'Nom' }):
+    for t in s.find( upos={'PRON', 'DET'},lemma='αυτός', feats={'Number': 'Sing','Gender': 'Fem','Case': 'Nom' }):
         t.form = keep_case(t.form, 'τούτη')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular nominative/accusative, neuter & Singular accusative, masculine: αυτό / αυτόν → τούτον
-    for t in s.find(upos='PRON', lemma='αυτός',feats={'Person': '3',
+    for t in s.find(upos={'PRON', 'DET'}, lemma='αυτός',feats={
             'Number': 'Sing','Gender': 'Neut','Case': {'Nom', 'Acc'}}):
         t.form = keep_case(t.form, 'τούτον')
         t.lemma = 'τούτος'
         if t.prev: t.prev.form = no_elision(t.prev)  # repair previous word
 
-    for t in s.find(upos='PRON', lemma='αυτός',feats={'Person': '3',
+    for t in s.find(upos={'PRON', 'DET'}, lemma='αυτός',feats={
             'Number': 'Sing','Gender': 'Masc','Case': 'Acc'}):
         t.form = keep_case(t.form, 'τούτον')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular genitive, masculine/neuter: αυτού → τούτος
-    for t in s.find(upos='PRON',lemma='αυτός', feats={'Person': '3',
+    for t in s.find(upos={'PRON', 'DET'},lemma='αυτός', feats={
             'Number': 'Sing','Gender': {'Masc', 'Neut'},'Case': 'Gen'}):
         t.form = keep_case(t.form, 'τούτος')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular genitive, feminine: αυτής → τούτης
-    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+    for t in s.find(upos={'PRON', 'DET'},lemma='αυτός',feats={
             'Number': 'Sing','Gender': 'Fem','Case': 'Gen'}):
         t.form = keep_case(t.form, 'τούτης')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Singular accusative, feminine: αυτή(ν) → τούτην
-    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+    for t in s.find(upos={'PRON', 'DET'},lemma='αυτός',feats={
             'Number': 'Sing', 'Gender': 'Fem','Case': 'Acc'}):
         t.form = keep_case(t.form, 'τούτην')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural nominative, masculine: αυτοί → τούτοι
-    for t in s.find( upos='PRON',lemma='αυτός',feats={'Person': '3',
+    for t in s.find( upos={'PRON', 'DET'},lemma='αυτός',feats={
             'Number': 'Plur','Gender': 'Masc','Case': 'Nom'}):
         t.form = keep_case(t.form, 'τούτοι')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural nominative, feminine: αυτές → τούτες
-    for t in s.find(upos='PRON', lemma='αυτός', feats={'Person': '3',
+    for t in s.find(upos={'PRON', 'DET'}, lemma='αυτός', feats={
             'Number': 'Plur','Gender': 'Fem', 'Case': 'Nom'}):
         t.form = keep_case(t.form, 'τούτες')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural nominative/accusative, neuter: αυτά → τούτα
-    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+    for t in s.find(upos={'PRON', 'DET'},lemma='αυτός',feats={
             'Number': 'Plur','Gender': 'Neut','Case': {'Nom', 'Acc'}}):
         t.form = keep_case(t.form, 'τούτα')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural genitive, all genders: αυτών → τούτων
-    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3',
+    for t in s.find(upos={'PRON', 'DET'},lemma='αυτός',feats={
             'Number': 'Plur', 'Gender': {'Masc', 'Fem', 'Neut'},'Case': 'Gen'}):
         t.form = keep_case(t.form, 'τούτων')
         t.lemma = 'τούτος'
         if t.prev : t.prev.form = no_elision(t.prev)  # repair previous word
 
     # Plural accusative, masculine: αυτούς → τούτους
-    for t in s.find(upos='PRON',lemma='αυτός',feats={'Person': '3', 'Number': 'Plur',
+    for t in s.find(upos={'PRON', 'DET'},lemma='αυτός',feats={'Number': 'Plur',
             'Gender': 'Masc','Case': 'Acc'}):
         t.form = keep_case(t.form, 'τούτους')
         t.lemma = 'τούτος'
@@ -751,6 +752,45 @@ def demonstrative_pronouns(s):
         t.lemma = remove_e(t.lemma)
         if t.feats['Case'] == 'Acc':
             if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
+
+@rule
+def tountos_mwt(s):
+    for t in s.find(upos={"DET", "PRON"},
+                    form=R(r'^(?i:τούτ)'), mwt=False, # ε not followed by ι
+                    ):
+        #, feats = {'Polarity': 'Neg'}, any_ = True
+        if not t.next or not t.next.matches(feats={'PronType': 'Art'},
+                                            mwt=False):
+            continue
+
+        final_form = f'{t.form[:3]}ν{t.next.form}'
+
+        if "SpaceAfter" in t.next.misc:
+            s.make_mwt([t, t.next], final_form,
+                       SpaceAfter="No")
+
+        else:
+            s.make_mwt([t, t.next], final_form)
+
+
+@rule
+def ennen_mwt(s):
+    for t in s.find(feats={'Polarity': 'Neg'},
+                    form=R(r'^(?i:εν)$'), mwt=False,  # ε not followed by ι
+                    ):
+        # , feats = {'Polarity': 'Neg'}, any_ = True
+        if not t.next or not t.next.matches(form=R(r"^(?i:έν')$"),
+                                            mwt=False):
+            continue
+
+        final_form = keep_case(t.form, f"έννεν'")
+
+        if "SpaceAfter" in t.next.misc:
+            s.make_mwt([t, t.next], final_form,
+                       SpaceAfter="No")
+
+        else:
+            s.make_mwt([t, t.next], final_form)
 
 @rule
 def phonological_mwt(s):
@@ -785,8 +825,11 @@ def phonological_mwt(s):
         if my_segment_is_accented and (my_prev_syll_is_accented or the_next_syll_is_accented):
             continue
 
-        s.make_mwt([t, t.next], f'{t.form[:-2]}{"ό" if my_segment_is_accented else "ο"}{t.next.form[1:]}',
-                   SpaceAfter="No" if "SpaceAfter" in t.next.misc else None)
+        if "SpaceAfter" in t.next.misc:
+            s.make_mwt([t, t.next], f'{t.form[:-2]}{"ό" if my_segment_is_accented else "ο"}{t.next.form[1:]}',
+                       SpaceAfter="No")
+        else:
+            s.make_mwt([t, t.next], f'{t.form[:-2]}{"ό" if my_segment_is_accented else "ο"}{t.next.form[1:]}')
 
 
 
