@@ -311,13 +311,13 @@ def syllabic_augment(s):
 
 eimai_variant_forms = {
     "είναι": "ένι",
-    "είμαστε": "είμαστον",
-    "ήμασταν": "ήμαστον",
+    "είμαστε": "είμαστεν",
+    "ήμασταν": "ήμαστεν",
     "είστε": "είσαστιν",
     "είσαστε": "είσαστιν",
 }
 
-EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and (not x.next.matches(upos={"PUNCT", "INTJ"}))
+EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and x.next is not None and (not x.next.matches(upos={"PUNCT", "INTJ"}))
 
 @rule
 def eimai(s):
