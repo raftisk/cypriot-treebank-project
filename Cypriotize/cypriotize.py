@@ -195,6 +195,19 @@ def is_accented(_str:str):
     """True if the syllable carries a greek accent mark."""
     return "\u0301" in unicodedata.normalize("NFD", _str)
 
+def stress_position(word:str) -> int|None:
+    """Accented syllable counted from the end (1 = last), or None."""
+    nuclei = re.findall(VOWELS, word)
+    return next((i for i, nucleus in enumerate(reversed(nuclei), 1) if is_accented(nucleus)), None)
+
+def place_stress(word:str, syllables_from_end:int) -> str:
+    """Move the accent to the given syllable (1 = last). Shorter words get it on their first syllable."""
+    nuclei = list(re.finditer(VOWELS, word))
+    target = nuclei[max(len(nuclei) - syllables_from_end, 0)].end() - 1   # a diphthong takes it on its 2nd letter
+    bare = unicodedata.normalize('NFC', unicodedata.normalize('NFD', word).replace('\u0301', ''))
+    accented = unicodedata.normalize('NFC', bare[target] + '\u0301')
+    return bare[:target] + accented + bare[target + 1:]
+
 def lex(s:Sentence, old_lemma:str, new:str, **crit):
     """Replace every token whose lemma is `old_lemma` by `new` (sets form AND lemma, keeps capitalisation)."""
     for t in s.find(lemma=old_lemma, **crit):

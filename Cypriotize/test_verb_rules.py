@@ -29,5 +29,15 @@ class EimaiTest(unittest.TestCase):
         self.assertEqual(apply_rules('είναι', 'είμαι', PRESENT, ['eimai'], 'AUX')[0], 'ένι')
 
 
+class StressTest(unittest.TestCase):
+    def test_place_stress(self):
+        self.assertEqual(cypriotize.place_stress('έπαιξασιν', 3), 'επαίξασιν')
+        self.assertEqual(cypriotize.place_stress('πασιν', 2), 'πάσιν')
+
+    def test_stress_position(self):
+        self.assertEqual(cypriotize.stress_position('έπαιξασιν'), 4)
+        self.assertIsNone(cypriotize.stress_position('παν'))
+
+
 if __name__ == '__main__':
     unittest.main()
