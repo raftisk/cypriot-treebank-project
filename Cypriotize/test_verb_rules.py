@@ -20,6 +20,40 @@ def apply_rules(form, lemma, feats, rule_names=None, upos='VERB'):
 PRESENT = 'Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin'
 
 
+PAST = 'Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act'
+
+
+class VerbCase(unittest.TestCase):
+    def check(self, rule_names, cases):
+        """cases: (form, lemma, feats, expected form)"""
+        for form, lemma, feats, expected in cases:
+            with self.subTest(form=form):
+                self.assertEqual(apply_rules(form, lemma, feats, rule_names)[0], expected)
+
+
+class LexicalTest(VerbCase):
+    def test_substitutions(self):
+        self.check(['verb_lexical'], [
+            ('λέει', 'λέω', PRESENT, 'λαλεί'),
+            ('βλέπω', 'βλέπω', PRESENT, 'θωρώ'),
+            ('Ήρθε', 'έρχομαι', PAST, 'Ήρτε'),
+            ('έρχεται', 'έρχομαι', PRESENT, 'έρκεται'),
+            ('βάζει', 'βάζω', PRESENT, 'βάλλει'),
+            ('έβγαλα', 'βγάζω', PAST, 'έφκαλα'),
+            ('πήγα', 'πηγαίνω', PAST, 'πήα'),
+            ('πήγαινα', 'πηγαίνω', PAST, 'πήαιννα'),
+            ('φεύγει', 'φεύγω', PRESENT, 'φεύκει'),
+            ('δίνει', 'δίνω', PRESENT, 'διά'),
+            ('έμενε', 'μένω', PAST, 'μείνισκε'),
+        ])
+
+    def test_suppletive_perfective_keeps_lemma(self):
+        self.assertEqual(apply_rules('είπα', 'λέω', PAST, ['verb_lexical']), ('είπα', 'λέω'))
+
+    def test_kano_is_pending(self):
+        self.assertEqual(apply_rules('κάνει', 'κάνω', PRESENT, ['verb_lexical']), ('κάνει', 'κάνω'))
+
+
 class EimaiTest(unittest.TestCase):
     def test_plural_forms(self):
         for smg, cypriot in [('είμαστε', 'είμαστεν'), ('ήμασταν', 'ήμαστεν')]:

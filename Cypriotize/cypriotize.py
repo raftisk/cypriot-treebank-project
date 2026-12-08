@@ -292,6 +292,58 @@ def palatal_k(s):
         sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
         t.form, t.lemma = sub(t.form), sub(t.lemma)
 
+# ── verbs ──
+# Order matters: lexical, stem, augment, endings. All of them run after palatal_k, which would otherwise
+# turn the κ they insert (δουλεύκει) into τζ̆.
+VERBAL = dict(upos={'VERB', 'AUX'}, mwt=False, not_=dict(lemma='είμαι'))
+
+def word_table(smg_forms:str, cypriot_forms:str) -> dict[str, str]:
+    return dict(zip(smg_forms.split(), cypriot_forms.split(), strict=True))
+
+# Verbs that change by stem: SMG lemma -> (Cypriot lemma, substitutions applied in order to the form)
+STEM_VERBS = {
+    'έρχομαι': ('έρκουμαι', [(R('ρχ'), 'ρκ'), (R('ρθ'), 'ρτ')]),
+    'βάζω':    ('βάλλω',    [(R('β([αά])ζ'), r'β\1λλ')]),
+    'βγάζω':   ('φκάλλω',   [(R('βγ'), 'φκ'), (R('φκ([αά])ζ'), r'φκ\1λλ')]),
+    'πηγαίνω': ('πηαίννω',  [(R('(π[ηή])γα([ιί])ν'), r'\1α\2νν'), (R('(π[ηή])γ'), r'\1')]),
+    'φεύγω':   ('φεύκω',    [(R('φε([υύ])γ'), r'φε\1κ')]),     # perfective stems (έφυγα) do not match
+}
+
+# Suppletive verbs: SMG lemma -> (Cypriot lemma, {SMG form: Cypriot form}). Other forms (είπα, είδα) stay.
+# Past forms carry no augment here: syllabic_augment adds it.
+TABLE_VERBS = {
+    'λέω': ('λαλώ', word_table(
+        'λέω λες λέει λέμε λέτε λένε λεν έλεγα έλεγες έλεγε λέγαμε λέγατε έλεγαν',
+        'λαλώ λαλείς λαλεί λαλούμε λαλείτε λαλούν λαλούν λαλούσα λαλούσες λαλούσε λαλούσαμε λαλούσατε λαλούσαν')),
+    'βλέπω': ('θωρώ', word_table(
+        'βλέπω βλέπεις βλέπει βλέπουμε βλέπετε βλέπουν έβλεπα έβλεπες έβλεπε βλέπαμε βλέπατε έβλεπαν',
+        'θωρώ θωρείς θωρεί θωρούμε θωρείτε θωρούν θωρούσα θωρούσες θωρούσε θωρούσαμε θωρούσατε θωρούσαν')),
+    'μένω': ('μεινίσκω', word_table(
+        'μένω μένεις μένει μένουμε μένετε μένουν έμενα έμενες έμενε μέναμε μένατε έμεναν',
+        'μεινίσκω μεινίσκεις μεινίσκει μεινίσκουμε μεινίσκετε μεινίσκουν μείνισκα μείνισκες μείνισκε μεινίσκαμε μεινίσκατε μείνισκαν')),
+    'δίνω': ('διώ', word_table(
+        'δίνω δίνεις δίνει δίνουμε δίνετε δίνουν έδωσα έδωσες έδωσε δώσαμε δώσατε έδωσαν',
+        'διώ διάς διά διούμε διάτε διούν έδωκα έδωκες έδωκε δώκαμε δώκατε έδωκαν')),
+}
+
+@rule
+def verb_lexical(s):
+    # κάνω -> κάμνω is pending: the treebank gives it no Aspect, which the stem choice needs
+    for t in s.find(**VERBAL):
+        form = t.form.lower()
+        if t.lemma in STEM_VERBS:
+            new_lemma, substitutions = STEM_VERBS[t.lemma]
+            for pattern, replacement in substitutions:
+                form = pattern.sub(replacement, form)
+        elif t.lemma in TABLE_VERBS and form in TABLE_VERBS[t.lemma][1]:
+            new_lemma, forms = TABLE_VERBS[t.lemma]
+            form = forms[form]
+        else:
+            continue
+        if form != t.form.lower():
+            inflect(t, form)
+        t.lemma = new_lemma
+
 GREEK_CONSONANTS = R(r'^[βγδζθκλμνξπρστφχψ]', re.I)
 AUGMENT_PREFIX = R(r'^[εέ]', re.I)
 
