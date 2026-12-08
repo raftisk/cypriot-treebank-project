@@ -79,7 +79,22 @@ class Tok:
 
 class Mwt:
     """Multiword token line (e.g. 10-11 στην). Holds references to its word Toks, so it survives reordering."""
-    def __init__(self, toks, form, misc=None): self.toks, self.form, self.misc = toks, form, misc or {}
+    def __init__(self, toks, form, misc=None):
+        self.toks, self.form, self.misc = toks, form, misc or {}
+        self._orig_last = toks[-1].form  # what the last word looked like when the file was read
+
+    @property
+    def form(self):
+        if callable(self._form):  # computed MWTs (e.g. the phonological ones)
+            return self._form(self.toks)
+        now, then = self.toks[-1].form, self._orig_last
+        if now == then or not self._form.lower().endswith(then.lower()):
+            return self._form
+        return self._form[:len(self._form) - len(then)] + now  # swap the suffix, keep the front part
+
+    @form.setter
+    def form(self, v):
+        self._form = v
 
 
 class Sentence:
@@ -180,6 +195,19 @@ def is_accented(_str:str):
     """True if the syllable carries a greek accent mark."""
     return "\u0301" in unicodedata.normalize("NFD", _str)
 
+def stress_position(word:str) -> int|None:
+    """Accented syllable counted from the end (1 = last), or None."""
+    nuclei = re.findall(VOWELS, word)
+    return next((i for i, nucleus in enumerate(reversed(nuclei), 1) if is_accented(nucleus)), None)
+
+def place_stress(word:str, syllables_from_end:int) -> str:
+    """Move the accent to the given syllable (1 = last). Shorter words get it on their first syllable."""
+    nuclei = list(re.finditer(VOWELS, word))
+    target = nuclei[max(len(nuclei) - syllables_from_end, 0)].end() - 1   # a diphthong takes it on its 2nd letter
+    bare = unicodedata.normalize('NFC', unicodedata.normalize('NFD', word).replace('\u0301', ''))
+    accented = unicodedata.normalize('NFC', bare[target] + '\u0301')
+    return bare[:target] + accented + bare[target + 1:]
+
 def lex(s:Sentence, old_lemma:str, new:str, **crit):
     """Replace every token whose lemma is `old_lemma` by `new` (sets form AND lemma, keeps capitalisation)."""
     for t in s.find(lemma=old_lemma, **crit):
@@ -247,8 +275,9 @@ def adv_tora(s): lex(s, 'τώρα', 'τωρά', upos='ADV')
 
 #@rule
 #def adv_poly(s): lex(s, 'πολύ', 'πολλά', upos='ADV')
+DIPHTHONGS = r'[εαου][ίι]|[εαο][υύ]'
 VOW = r'[αάεέιίϊΐοόυύΰηήωώ]'
-VOWELS = rf'(?i:{VOW})'
+VOWELS = rf'(?i:{DIPHTHONGS}|{VOW})'
 FRONT = r'(?:[εέιίηήυύ]|[αεου][ιί])'                   # front vowels: ε ι η υ αι ει οι υι (accented or not)
 KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a front vowel; not in γκ, κκ, σκ  (ASSUMPTION: edit me)
 
@@ -257,11 +286,86 @@ STOP = r''
 
 @rule
 def palatal_k(s):
-    ## 77 Newton + 51!
+    ## 77 Newton + 51! + 111!!!
     ## Should not apply at final c of verb stem, such as in πλέκει. Might become easier to implement once we make the verb rules.
     for t in s.find(not_=dict(upos='PROPN'), mwt=False):   # names untouched; words inside MWTs untouched (exceptions live here)
         sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
         t.form, t.lemma = sub(t.form), sub(t.lemma)
+
+# ── verbs ──
+# Order matters: lexical, stem, augment, endings. All of them run after palatal_k, which would otherwise
+# turn the κ they insert (δουλεύκει) into τζ̆.
+VERBAL = dict(upos={'VERB', 'AUX'}, mwt=False, not_=dict(lemma='είμαι'))
+
+def word_table(smg_forms:str, cypriot_forms:str) -> dict[str, str]:
+    return dict(zip(smg_forms.split(), cypriot_forms.split(), strict=True))
+
+# Verbs that change by stem: SMG lemma -> (Cypriot lemma, substitutions applied in order to the form)
+STEM_VERBS = {
+    'έρχομαι': ('έρκουμαι', [(R('ρχ'), 'ρκ'), (R('ρθ'), 'ρτ')]),
+    'βάζω':    ('βάλλω',    [(R('β([αά])ζ'), r'β\1λλ')]),
+    'βγάζω':   ('φκάλλω',   [(R('βγ'), 'φκ'), (R('φκ([αά])ζ'), r'φκ\1λλ')]),
+    'πηγαίνω': ('πηαίννω',  [(R('(π[ηή])γα([ιί])ν'), r'\1α\2νν'), (R('(π[ηή])γ'), r'\1')]),
+    'φεύγω':   ('φεύκω',    [(R('φε([υύ])γ'), r'φε\1κ')]),     # perfective stems (έφυγα) do not match
+}
+
+# Suppletive verbs: SMG lemma -> (Cypriot lemma, {SMG form: Cypriot form}). Other forms (είπα, είδα) stay.
+# Past forms carry no augment here: syllabic_augment adds it.
+TABLE_VERBS = {
+    'λέω': ('λαλώ', word_table(
+        'λέω λες λέει λέμε λέτε λένε λεν έλεγα έλεγες έλεγε λέγαμε λέγατε έλεγαν',
+        'λαλώ λαλείς λαλεί λαλούμε λαλείτε λαλούν λαλούν λαλούσα λαλούσες λαλούσε λαλούσαμε λαλούσατε λαλούσαν')),
+    'βλέπω': ('θωρώ', word_table(
+        'βλέπω βλέπεις βλέπει βλέπουμε βλέπετε βλέπουν έβλεπα έβλεπες έβλεπε βλέπαμε βλέπατε έβλεπαν',
+        'θωρώ θωρείς θωρεί θωρούμε θωρείτε θωρούν θωρούσα θωρούσες θωρούσε θωρούσαμε θωρούσατε θωρούσαν')),
+    'μένω': ('μεινίσκω', word_table(
+        'μένω μένεις μένει μένουμε μένετε μένουν έμενα έμενες έμενε μέναμε μένατε έμεναν',
+        'μεινίσκω μεινίσκεις μεινίσκει μεινίσκουμε μεινίσκετε μεινίσκουν μείνισκα μείνισκες μείνισκε μεινίσκαμε μεινίσκατε μείνισκαν')),
+    'δίνω': ('διώ', word_table(
+        'δίνω δίνεις δίνει δίνουμε δίνετε δίνουν έδωσα έδωσες έδωσε δώσαμε δώσατε έδωσαν',
+        'διώ διάς διά διούμε διάτε διούν έδωκα έδωκες έδωκε δώκαμε δώκατε έδωκαν')),
+}
+
+@rule
+def verb_lexical(s):
+    # κάνω -> κάμνω is pending: the treebank gives it no Aspect, which the stem choice needs
+    for t in s.find(**VERBAL):
+        form = t.form.lower()
+        if t.lemma in STEM_VERBS:
+            new_lemma, substitutions = STEM_VERBS[t.lemma]
+            for pattern, replacement in substitutions:
+                form = pattern.sub(replacement, form)
+        elif t.lemma in TABLE_VERBS and form in TABLE_VERBS[t.lemma][1]:
+            new_lemma, forms = TABLE_VERBS[t.lemma]
+            form = forms[form]
+        else:
+            continue
+        if form != t.form.lower():
+            inflect(t, form)
+        t.lemma = new_lemma
+
+# Stem rules change the lemma of every form, and the form only outside the perfective stem.
+IMPERFECTIVE_STEM = dict(feats={'Aspect': lambda v: v != 'Perf', 'VerbForm': lambda v: v != 'Part'})
+EYKO_LEMMA = R('([εα][υύ])(ω|ομαι)$')
+EYKO_STEM = R(rf'(?i)^(.*[εα][υύ])(?={VOW})')                  # last ευ/αυ before a vowel
+NU_LEMMA = R('([ώύάέίή])ν(ω)$')                                # a single ν; covers αίνω and είνω through ί
+NU_STEM = R(rf'(?i)^(.*)(?<!ν)ν(?={VOW})')                     # last single ν before a vowel
+NU_DOUBLING_SKIPPED = R('κάνω$|^δίνω$|^μένω$')                 # κάνω is pending, the other two are lexical
+
+@rule
+def verb_eyko(s):
+    for t in s.find(**VERBAL, lemma=EYKO_LEMMA):
+        t.lemma = EYKO_LEMMA.sub(r'\1κ\2', t.lemma)
+        if t.matches(**IMPERFECTIVE_STEM):
+            t.form = EYKO_STEM.sub(r'\1κ', t.form)
+
+@rule
+def verb_nu_doubling(s):
+    # No exception list yet, so e.g. σημαίνω is doubled too
+    for t in s.find(**VERBAL, where=lambda t: NU_LEMMA.search(t.lemma) and not NU_DOUBLING_SKIPPED.search(t.lemma)):
+        t.lemma = NU_LEMMA.sub(r'\1νν\2', t.lemma)
+        if t.matches(**IMPERFECTIVE_STEM):
+            t.form = NU_STEM.sub(r'\1νν', t.form)
 
 GREEK_CONSONANTS = R(r'^[βγδζθκλμνξπρστφχψ]', re.I)
 AUGMENT_PREFIX = R(r'^[εέ]', re.I)
@@ -274,7 +378,7 @@ def syllabic_augment(s):
         upos='VERB',
         feats={
             'Tense': 'Past',
-            'Aspect': {'Perf', 'Imp'}
+            'Mood': 'Ind'
         },
         mwt=False
     ):
@@ -293,15 +397,95 @@ def syllabic_augment(s):
             'ε' + t.form.lower()
         )
 
+FINITE_INDICATIVE = {'VerbForm': 'Fin', 'Mood': 'Ind'}
+NON_PAST = {**FINITE_INDICATIVE, 'Tense': lambda v: v != 'Past'}
+PAST_TENSE = {**FINITE_INDICATIVE, 'Tense': 'Past'}
+
+def swap_suffix(form:str, suffixes:dict[str, str]) -> tuple[str, str|None]:
+    """Apply the first suffix that matches. Returns (form, matched suffix or None)."""
+    for old, new in suffixes.items():
+        if form.endswith(old):
+            return form[:-len(old)] + new, old
+    return form, None
+
+CONTRACT_ENDINGS = {'άω': 'ώ', 'άει': 'ά', 'άμε': 'ούμεν', 'άνε': 'ούσιν', 'άν': 'ούσιν'}
+MIN_SYLLABLES_AAO = 3                                          # keeps σπάω and σκάω out
+
+def is_contract_lemma(lemma:str) -> bool:
+    if lemma.endswith('ώ'):
+        return True
+    return (lemma.endswith('άω') and not lemma.endswith('πάω')
+            and len(re.findall(VOWELS, lemma)) >= MIN_SYLLABLES_AAO)
+
+@rule
+def verb_contract(s):
+    for t in s.find(**VERBAL, where=lambda t: is_contract_lemma(t.lemma)):
+        if t.matches(feats=NON_PAST, not_=dict(feats={'Voice': 'Pass'})):
+            t.form = swap_suffix(t.form, CONTRACT_ENDINGS)[0]
+        if t.lemma.endswith('άω'):
+            t.lemma = t.lemma[:-2] + 'ώ'
+
+PASSIVE_PRESENT = {'όμαστε': 'ούμαστεν', 'ομαι': 'ουμαι', 'εστε': 'εστεν', 'ονται': 'ουνται'}
+PASSIVE_IMPERFECT = {                                          # longer suffixes first
+    'όντουσαν': 'ουνταν', 'όμασταν': 'ούμαστεν', 'όσασταν': 'ούσαστεν', 'όμαστε': 'ούμαστεν',
+    'όσαστε': 'ούσαστεν', 'ονταν': 'ουνταν', 'όμουνα': 'ουμουν', 'όμουν': 'ουμουν',
+    'όσουνα': 'ουσουν', 'όσουν': 'ουσουν', 'ότανε': 'ετουν', 'όταν': 'ετουν',
+}
+ANTEPENULT_STRESSED = {'όντουσαν', 'όμουνα', 'όμουν', 'όσουνα', 'όσουν', 'ότανε', 'όταν'}
+DEPONENT_LEMMA = R('(ομαι|ουμαι)$')
+
+@rule
+def verb_passive(s):
+    for t in s.find(**VERBAL):
+        if not (t.matches(feats={'Voice': 'Pass'}) or t.matches(lemma=DEPONENT_LEMMA)):
+            continue
+        if t.matches(feats=NON_PAST):
+            t.form = swap_suffix(t.form, PASSIVE_PRESENT)[0]
+        elif t.matches(feats={**PAST_TENSE, 'Aspect': lambda v: v != 'Perf'}):
+            form, suffix = swap_suffix(t.form, PASSIVE_IMPERFECT)
+            t.form = place_stress(form, 3) if suffix in ANTEPENULT_STRESSED else form
+        if t.lemma.endswith('ομαι'):
+            t.lemma = t.lemma[:-4] + 'ουμαι'
+
+THIRD_PLURAL = {'Person': '3', 'Number': 'Plur'}
+NON_PAST_3PL = R('(ο[υύ]|[αά])νε?$')                           # έχουν, πάνε
+PAST_3PL = R('(?<!ντ)([αά])νε?$')                              # έπαιξαν, but not passive γράφουνταν
+
+@rule
+def verb_3pl(s):
+    for t in s.find(**VERBAL, feats={**FINITE_INDICATIVE, **THIRD_PLURAL}):
+        pattern = PAST_3PL if t.matches(feats=PAST_TENSE) else NON_PAST_3PL
+        form, count = pattern.subn(r'\1σιν', t.form)
+        if not count:
+            continue
+        position = stress_position(form)
+        if position is None:
+            form = place_stress(form, 2)
+        elif position > 3:                                     # the new syllable pushed the accent too far back
+            form = place_stress(form, 3)
+        t.form = form
+
+@rule
+def verb_final_nu(s):
+    for t in s.find(**VERBAL, feats=FINITE_INDICATIVE):
+        is_first_plural = t.matches(feats={'Person': '1', 'Number': 'Plur'}) and t.form.endswith('με')
+        is_past_third_singular = (t.matches(feats={**PAST_TENSE, 'Person': '3', 'Number': 'Sing'})
+                                  and t.form.endswith('ε'))
+        if is_first_plural or is_past_third_singular:
+            t.form += 'ν'
+
 eimai_variant_forms = {
     "είναι": "ένι",
-    "είμαστε": "είμαστον",
-    "ήμασταν": "ήμαστον",
+    "είμαστε": "είμαστεν",
+    "ήμασταν": "ήμαστεν",
     "είστε": "είσαστιν",
     "είσαστε": "είσαστιν",
 }
 
-EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and (not x.next.matches(upos={"PUNCT", "INTJ"}))
+eimai_variant_forms.update({"'"+k.lstrip("είή"): v for k, v in eimai_variant_forms.items()})
+print(f"\n\n\n\n{eimai_variant_forms}\n\n\n\n")
+
+EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() in ('είναι', "'ναι")) and x.next is not None and (not x.next.matches(upos={"PUNCT", "INTJ"}))
 
 @rule
 def eimai(s):
@@ -324,6 +508,8 @@ def ligos_llios(s):
     sub = lambda old: LIGO.sub(new_maintain_case_and_accent, old)
     for t in s.find(lemma={"λίγος", "λίγο"}, upos={'DET', "ADV"}):
         t.form, t.lemma = sub(t.form), sub(t.lemma)
+        if t.form.lower()[-1] in ("ο","η") and (t.matches(feats={"Case": 'Acc', "Gender": "Neut"}, any_=True) or t.matches(upos="ADV")):
+            t.form += 'ν'
 
 NU_LEMMA_EXCEPTIONS = ['κάθε', 'κάτι']
 
@@ -398,13 +584,6 @@ def clitics_after_verb(s):
             verb.form = verb.form[:1].upper() + verb.form[1:]
 
         cluster[-1].form = no_elision(cluster[-1]) #never allow for apostrophe if one existed
-
-
-# ── template: glue words into an MWT (disabled).  εν + εν’ → έννεν’ as in the treebank ──
-# @rule
-# def neg_copula_mwt(s):
-#     for a in s.find(feats={'Polarity': 'Neg'}, mwt=False, next=dict(upos='AUX', mwt=False)):
-#         s.make_mwt([a, a.next], 'έννεν’')
 
 
 # the following two are restricted to DET, so they cannot affect relevant personal pronouns
@@ -564,6 +743,44 @@ def demonstrative_pronouns(s):
         if t.feats['Case'] == 'Acc':
             if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
 
+@rule
+def phonological_mwt(s):
+    """This must fire after all rules."""
+    for t in s.find(not_=dict(upos={"DET", "PRON", "NOUN", "VERB"}),
+                    form=R(r'(?i:ο[υύ])$'), mwt=False, # ε not followed by ι
+                    ):
+        #, feats = {'Polarity': 'Neg'}, any_ = True
+        if not t.next or not t.next.matches(form=R(r'^[εέ](?![ϊΐιίυύΰϋ])'),
+                                            not_=dict(upos={"NOUN"}),  mwt=False):
+            continue
+
+        assert isinstance(t.form, str) == True
+
+        prev_hits:list[str] = re.findall(R(VOWELS), t.form[:-2])
+        last = prev_hits[-1] if prev_hits else None
+        my_prev_syll_is_accented = is_accented(last) if last is not None else False
+
+        after_hits:list[str] = re.findall(R(VOWELS), t.next.form[1:])
+        first = after_hits[0] if after_hits else None
+        the_next_syll_is_accented = is_accented(first) if first is not None else False
+
+        my_segment_is_accented = is_accented(t.form[-2:]) or is_accented(t.next.form[0])
+
+        if not my_segment_is_accented:
+            # Skips for now, because the rule might over apply, enabling cases like που εν -> πον
+            # ... but also που ξαναγύρισαν -> ποξαναγύρισαν. I am allowing verbs as the second
+            # component of the multiword to enable cases such as που έχεις -> πόχεις. If we want to
+            # exclude function words and only allow cases like που εννά -> πόννα
+            continue
+
+        if my_segment_is_accented and (my_prev_syll_is_accented or the_next_syll_is_accented):
+            continue
+
+        s.make_mwt([t, t.next], f'{t.form[:-2]}{"ό" if my_segment_is_accented else "ο"}{t.next.form[1:]}',
+                   SpaceAfter="No" if "SpaceAfter" in t.next.misc else None)
+
+
+
 # ───────────────────────────── command line ─────────────────────────────
 def convert(s, rules):
     """Apply rules in order; returns the names of the rules that changed the sentence."""
@@ -588,11 +805,10 @@ def main():
     ap.add_argument('--only', help='comma-separated rule names to run (default: all)')
     args = ap.parse_args()
 
-    Path('differences.txt').unlink(missing_ok=True)
-    Path('before_and_after.txt').unlink(missing_ok=True)
-
     rules = [r for r in RULES if not args.only or r.__name__ in args.only.split(',')]
     sents, changed, bad = read(args.input), 0, 0
+    if args.diff: Path('differences.conllu').unlink(missing_ok=True)
+    if args.diff: Path('before_and_after.txt').unlink(missing_ok=True)
     for s in sents:
         fired = convert(s, rules)
         changed += bool(fired)
@@ -603,9 +819,10 @@ def main():
                 diffs = '\n'.join(difflib.unified_diff(s.before.splitlines(), str(s).splitlines(), lineterm='', n=0))
                 timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                 log_entry = f"[{timestamp}]\n{diffs}\n"
-                with open('differences.txt', 'a', encoding='utf-8') as f:
+                with open('differences.conllu', 'a', encoding='utf-8') as f:
                     f.write(log_entry)
             print()
+
             with open('before_and_after.txt', 'a', encoding='utf-8') as f:
                 f.write(f"[{s.meta.get('sent_id')}] {s.meta['rules']}\n- {s.meta.get('text_orig', s.meta.get('text'))}\n+ {s.meta.get('text')}\n\n")
         problems = validate(s)
