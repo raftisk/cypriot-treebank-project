@@ -344,6 +344,29 @@ def verb_lexical(s):
             inflect(t, form)
         t.lemma = new_lemma
 
+# Stem rules change the lemma of every form, and the form only outside the perfective stem.
+IMPERFECTIVE_STEM = dict(feats={'Aspect': lambda v: v != 'Perf', 'VerbForm': lambda v: v != 'Part'})
+EYKO_LEMMA = R('([εα][υύ])(ω|ομαι)$')
+EYKO_STEM = R(rf'(?i)^(.*[εα][υύ])(?={VOW})')                  # last ευ/αυ before a vowel
+NU_LEMMA = R('([ώύάέίή])ν(ω)$')                                # a single ν; covers αίνω and είνω through ί
+NU_STEM = R(rf'(?i)^(.*)(?<!ν)ν(?={VOW})')                     # last single ν before a vowel
+NU_DOUBLING_SKIPPED = R('κάνω$|^δίνω$|^μένω$')                 # κάνω is pending, the other two are lexical
+
+@rule
+def verb_eyko(s):
+    for t in s.find(**VERBAL, lemma=EYKO_LEMMA):
+        t.lemma = EYKO_LEMMA.sub(r'\1κ\2', t.lemma)
+        if t.matches(**IMPERFECTIVE_STEM):
+            t.form = EYKO_STEM.sub(r'\1κ', t.form)
+
+@rule
+def verb_nu_doubling(s):
+    # No exception list yet, so e.g. σημαίνω is doubled too
+    for t in s.find(**VERBAL, where=lambda t: NU_LEMMA.search(t.lemma) and not NU_DOUBLING_SKIPPED.search(t.lemma)):
+        t.lemma = NU_LEMMA.sub(r'\1νν\2', t.lemma)
+        if t.matches(**IMPERFECTIVE_STEM):
+            t.form = NU_STEM.sub(r'\1νν', t.form)
+
 GREEK_CONSONANTS = R(r'^[βγδζθκλμνξπρστφχψ]', re.I)
 AUGMENT_PREFIX = R(r'^[εέ]', re.I)
 
@@ -355,7 +378,7 @@ def syllabic_augment(s):
         upos='VERB',
         feats={
             'Tense': 'Past',
-            'Aspect': {'Perf', 'Imp'}
+            'Mood': 'Ind'
         },
         mwt=False
     ):

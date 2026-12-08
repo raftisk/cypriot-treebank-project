@@ -54,6 +54,36 @@ class LexicalTest(VerbCase):
         self.assertEqual(apply_rules('κάνει', 'κάνω', PRESENT, ['verb_lexical']), ('κάνει', 'κάνω'))
 
 
+IMPERFECT = PAST.replace('Aspect=Perf', 'Aspect=Imp')
+ASPECTLESS_PAST = PAST.replace('Aspect=Perf|', '')
+
+
+class StemTest(VerbCase):
+    def test_eyko(self):
+        self.check(['verb_eyko'], [
+            ('δουλεύεις', 'δουλεύω', PRESENT, 'δουλεύκεις'),
+            ('δούλευα', 'δουλεύω', IMPERFECT, 'δούλευκα'),
+            ('δούλεψα', 'δουλεύω', PAST, 'δούλεψα'),
+        ])
+        self.assertEqual(apply_rules('δούλεψα', 'δουλεύω', PAST, ['verb_eyko'])[1], 'δουλεύκω')
+
+    def test_nu_doubling(self):
+        self.check(['verb_nu_doubling'], [
+            ('πληρώνω', 'πληρώνω', PRESENT, 'πληρώννω'),
+            ('μαθαίνουν', 'μαθαίνω', PRESENT, 'μαθαίννουν'),
+            ('έχασα', 'χάνω', PAST, 'έχασα'),
+            ('χαμένος', 'χάνω', 'VerbForm=Part|Voice=Pass', 'χαμένος'),
+            ('κάνει', 'κάνω', PRESENT, 'κάνει'),
+        ])
+        self.assertEqual(apply_rules('έχασα', 'χάνω', PAST, ['verb_nu_doubling'])[1], 'χάννω')
+
+    def test_inserted_kappa_is_not_palatalised(self):
+        self.assertEqual(apply_rules('δουλεύεις', 'δουλεύω', PRESENT)[0], 'δουλεύκεις')
+
+    def test_augment_without_aspect(self):
+        self.check(['syllabic_augment'], [('χάθηκα', 'χάνω', ASPECTLESS_PAST, 'εχάθηκα')])
+
+
 class EimaiTest(unittest.TestCase):
     def test_plural_forms(self):
         for smg, cypriot in [('είμαστε', 'είμαστεν'), ('ήμασταν', 'ήμαστεν')]:
