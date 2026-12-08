@@ -482,7 +482,10 @@ eimai_variant_forms = {
     "είσαστε": "είσαστιν",
 }
 
-EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and x.next is not None and (not x.next.matches(upos={"PUNCT", "INTJ"}))
+eimai_variant_forms.update({"'"+k.lstrip("είή"): v for k, v in eimai_variant_forms.items()})
+print(f"\n\n\n\n{eimai_variant_forms}\n\n\n\n")
+
+EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() in ('είναι', "'ναι")) and x.next is not None and (not x.next.matches(upos={"PUNCT", "INTJ"}))
 
 @rule
 def eimai(s):
@@ -505,6 +508,8 @@ def ligos_llios(s):
     sub = lambda old: LIGO.sub(new_maintain_case_and_accent, old)
     for t in s.find(lemma={"λίγος", "λίγο"}, upos={'DET', "ADV"}):
         t.form, t.lemma = sub(t.form), sub(t.lemma)
+        if t.form.lower()[-1] in ("ο","η") and (t.matches(feats={"Case": 'Acc', "Gender": "Neut"}, any_=True) or t.matches(upos="ADV")):
+            t.form += 'ν'
 
 NU_LEMMA_EXCEPTIONS = ['κάθε', 'κάτι']
 
