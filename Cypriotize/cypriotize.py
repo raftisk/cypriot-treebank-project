@@ -517,7 +517,7 @@ NU_LEMMA_EXCEPTIONS = ['κάθε', 'κάτι']
 def final_nu(s):
     ## This one can become a bit complicated with ADV and DET / PRON
     # I have also omitted verbs from this rule, it might be best to handle verbs separately.
-    for t in s.find(upos={'NOUN', 'ADJ'},
+    for t in s.find(upos={'NOUN', 'ADJ', 'VERB'},
                     form=R(r'[ιίοόαάεέηήυύ]$'),
                     not_=dict(feats={'PronType': 'Art'}),
                     mwt=False):
@@ -525,10 +525,12 @@ def final_nu(s):
                  {'Case': 'Nom', 'Number': 'Sing', 'Gender': 'Neut'},
                  ]
         if t.matches(feats=feats[0]):
-            t.form += 'ν'
+            if t.form[-2:] != "ού":
+                t.form += 'ν'
         elif t.matches(feats=feats[1]):
-            t.form += 'ν'
-            if t.lemma[-1] != 'ν': t.lemma += 'ν'
+            if t.form[-2:] != "ού":
+                t.form += 'ν'
+                if t.lemma[-1] != 'ν': t.lemma += 'ν'
 
 
 
@@ -584,7 +586,6 @@ def clitics_after_verb(s):
             verb.form = verb.form[:1].upper() + verb.form[1:]
 
         cluster[-1].form = no_elision(cluster[-1]) #never allow for apostrophe if one existed
-
 
 # the following two are restricted to DET, so they cannot affect relevant personal pronouns
 @rule
