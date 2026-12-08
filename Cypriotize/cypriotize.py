@@ -317,7 +317,10 @@ eimai_variant_forms = {
     "είσαστε": "είσαστιν",
 }
 
-EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() == 'είναι') and (not x.next.matches(upos={"PUNCT", "INTJ"}))
+eimai_variant_forms.update({"'"+k.lstrip("είή"): v for k, v in eimai_variant_forms.items()})
+print(f"\n\n\n\n{eimai_variant_forms}\n\n\n\n")
+
+EIMAI_APOSTROPHE_CONDITION = lambda x : (x.form.lower() in ('είναι', "'ναι")) and (not x.next.matches(upos={"PUNCT", "INTJ"}))
 
 @rule
 def eimai(s):
