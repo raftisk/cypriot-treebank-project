@@ -340,6 +340,8 @@ def ligos_llios(s):
     sub = lambda old: LIGO.sub(new_maintain_case_and_accent, old)
     for t in s.find(lemma={"λίγος", "λίγο"}, upos={'DET', "ADV"}):
         t.form, t.lemma = sub(t.form), sub(t.lemma)
+        if t.form.lower()[-1] in ("ο","η") and (t.matches(feats={"Case": 'Acc', "Gender": "Neut"}, any_=True) or t.matches(upos="ADV")):
+            t.form += 'ν'
 
 NU_LEMMA_EXCEPTIONS = ['κάθε', 'κάτι']
 
