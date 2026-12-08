@@ -98,7 +98,7 @@ def final_nu(s):
 | `kai` | lemma `και` → `τζ̆αι` (form and lemma) |
 | `den` | lemma `δεν` (PART) → `εν` |
 | `tha` | lemma `θα` → `εννά` |
-| `palatal_k` | `κ` before a front vowel (ε ι η υ αι ει οι υι) → `τζ̆`. Skips PROPN and words inside MWTs |
+| `palatal_k` | `κ` before a front vowel (ε ι η υ αι ει οι υι) → `τζ̆`. Skips PROPN and words inside MWTs. Verbs keep a `κ` right before the ending (`εγεννήθηκε`, `πλέκει`) |
 | `clitics_after_verb` | personal clitics before their verb move after it: `μου το είπε` → `είπε το μου` |
 
 ### Verb rules

@@ -31,6 +31,24 @@ class VerbCase(unittest.TestCase):
                 self.assertEqual(apply_rules(form, lemma, feats, rule_names)[0], expected)
 
 
+class PalatalKappaTest(VerbCase):
+    def test_verb_final_kappa_is_kept(self):
+        self.check(['palatal_k'], [
+            ('γεννήθηκε', 'γεννώ', PAST, 'γεννήθηκε'),
+            ('σκέφτηκες', 'σκέφτομαι', PAST, 'σκέφτηκες'),
+            ('μπήκε', 'μπαίνω', PAST, 'μπήκε'),
+            ('ανήκει', 'ανήκω', PRESENT, 'ανήκει'),
+            ('πλέκει', 'πλέκω', PRESENT, 'πλέκει'),
+            ('στέκεται', 'στέκομαι', PRESENT, 'στέκεται'),
+            ('αρκεί', 'αρκώ', PRESENT, 'αρκεί'),
+            ('Βρήκε', 'βρίσκω', PAST, 'Βρήκε'),
+        ])
+
+    def test_other_kappa_is_palatalised(self):
+        self.check(['palatal_k'], [('κερνούσαμε', 'κερνώ', PAST, 'τζ̆ερνούσαμε')])
+        self.assertEqual(apply_rules('γυναίκες', 'γυναίκα', '_', ['palatal_k'], 'NOUN')[0], 'γυναίτζ̆ες')
+
+
 class LexicalTest(VerbCase):
     def test_substitutions(self):
         self.check(['verb_lexical'], [
