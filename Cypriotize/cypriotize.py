@@ -812,7 +812,7 @@ def phonological_mwt(s):
                     ):
         #, feats = {'Polarity': 'Neg'}, any_ = True
         if not t.next or not t.next.matches(form=R(r'^[εέ](?![ϊΐιίυύΰϋ])'),
-                                            not_=dict(upos={"NOUN"}),  mwt=False):
+                                            not_=dict(upos={"NOUN"}),  mwt=False) or len(t.next.form) > 5:
             continue
 
         assert isinstance(t.form, str) == True
