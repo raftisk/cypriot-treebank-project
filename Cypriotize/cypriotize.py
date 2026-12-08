@@ -397,6 +397,56 @@ def syllabic_augment(s):
             'ε' + t.form.lower()
         )
 
+FINITE_INDICATIVE = {'VerbForm': 'Fin', 'Mood': 'Ind'}
+NON_PAST = {**FINITE_INDICATIVE, 'Tense': lambda v: v != 'Past'}
+PAST_TENSE = {**FINITE_INDICATIVE, 'Tense': 'Past'}
+
+def swap_suffix(form:str, suffixes:dict[str, str]) -> tuple[str, str|None]:
+    """Apply the first suffix that matches. Returns (form, matched suffix or None)."""
+    for old, new in suffixes.items():
+        if form.endswith(old):
+            return form[:-len(old)] + new, old
+    return form, None
+
+CONTRACT_ENDINGS = {'άω': 'ώ', 'άει': 'ά', 'άμε': 'ούμεν', 'άνε': 'ούσιν', 'άν': 'ούσιν'}
+MIN_SYLLABLES_AAO = 3                                          # keeps σπάω and σκάω out
+
+def is_contract_lemma(lemma:str) -> bool:
+    if lemma.endswith('ώ'):
+        return True
+    return (lemma.endswith('άω') and not lemma.endswith('πάω')
+            and len(re.findall(VOWELS, lemma)) >= MIN_SYLLABLES_AAO)
+
+@rule
+def verb_contract(s):
+    for t in s.find(**VERBAL, where=lambda t: is_contract_lemma(t.lemma)):
+        if t.matches(feats=NON_PAST, not_=dict(feats={'Voice': 'Pass'})):
+            t.form = swap_suffix(t.form, CONTRACT_ENDINGS)[0]
+        if t.lemma.endswith('άω'):
+            t.lemma = t.lemma[:-2] + 'ώ'
+
+PASSIVE_PRESENT = {'όμαστε': 'ούμαστεν', 'ομαι': 'ουμαι', 'εστε': 'εστεν', 'ονται': 'ουνται'}
+PASSIVE_IMPERFECT = {                                          # longer suffixes first
+    'όντουσαν': 'ουνταν', 'όμασταν': 'ούμαστεν', 'όσασταν': 'ούσαστεν', 'όμαστε': 'ούμαστεν',
+    'όσαστε': 'ούσαστεν', 'ονταν': 'ουνταν', 'όμουνα': 'ουμουν', 'όμουν': 'ουμουν',
+    'όσουνα': 'ουσουν', 'όσουν': 'ουσουν', 'ότανε': 'ετουν', 'όταν': 'ετουν',
+}
+ANTEPENULT_STRESSED = {'όντουσαν', 'όμουνα', 'όμουν', 'όσουνα', 'όσουν', 'ότανε', 'όταν'}
+DEPONENT_LEMMA = R('(ομαι|ουμαι)$')
+
+@rule
+def verb_passive(s):
+    for t in s.find(**VERBAL):
+        if not (t.matches(feats={'Voice': 'Pass'}) or t.matches(lemma=DEPONENT_LEMMA)):
+            continue
+        if t.matches(feats=NON_PAST):
+            t.form = swap_suffix(t.form, PASSIVE_PRESENT)[0]
+        elif t.matches(feats={**PAST_TENSE, 'Aspect': lambda v: v != 'Perf'}):
+            form, suffix = swap_suffix(t.form, PASSIVE_IMPERFECT)
+            t.form = place_stress(form, 3) if suffix in ANTEPENULT_STRESSED else form
+        if t.lemma.endswith('ομαι'):
+            t.lemma = t.lemma[:-4] + 'ουμαι'
+
 eimai_variant_forms = {
     "είναι": "ένι",
     "είμαστε": "είμαστεν",

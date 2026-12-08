@@ -84,6 +84,35 @@ class StemTest(VerbCase):
         self.check(['syllabic_augment'], [('χάθηκα', 'χάνω', ASPECTLESS_PAST, 'εχάθηκα')])
 
 
+PASSIVE = PRESENT + '|Voice=Pass'
+PASSIVE_IMPERFECT = IMPERFECT.replace('Voice=Act', 'Voice=Pass')
+
+
+class ContractAndPassiveTest(VerbCase):
+    def test_contract(self):
+        self.check(['verb_contract'], [
+            ('μιλάω', 'μιλώ', PRESENT, 'μιλώ'),
+            ('περνάει', 'περνάω', PRESENT, 'περνά'),
+            ('μιλάμε', 'μιλώ', PRESENT, 'μιλούμεν'),
+            ('μιλάνε', 'μιλώ', PRESENT, 'μιλούσιν'),
+            ('πάει', 'πάω', PRESENT, 'πάει'),
+            ('σπάει', 'σπάω', PRESENT, 'σπάει'),
+        ])
+
+    def test_passive(self):
+        self.check(['verb_passive'], [
+            ('γράφομαι', 'γράφω', PASSIVE, 'γράφουμαι'),
+            ('γραφόμαστε', 'γράφω', PASSIVE, 'γραφούμαστεν'),
+            ('γράφονται', 'γράφω', PASSIVE, 'γράφουνται'),
+            ('εγραφόμουν', 'γράφω', PASSIVE_IMPERFECT, 'εγράφουμουν'),
+            ('Εγραφόταν', 'γράφω', PASSIVE_IMPERFECT, 'Εγράφετουν'),
+            ('γράφονταν', 'γράφω', PASSIVE_IMPERFECT, 'γράφουνταν'),
+            ('ερκόντουσαν', 'έρκουμαι', PASSIVE_IMPERFECT, 'έρκουνταν'),
+        ])
+        self.assertEqual(apply_rules('σκέφτομαι', 'σκέφτομαι', PASSIVE, ['verb_passive']),
+                         ('σκέφτουμαι', 'σκέφτουμαι'))
+
+
 class EimaiTest(unittest.TestCase):
     def test_plural_forms(self):
         for smg, cypriot in [('είμαστε', 'είμαστεν'), ('ήμασταν', 'ήμαστεν')]:
