@@ -281,16 +281,24 @@ VOWELS = rf'(?i:{DIPHTHONGS}|{VOW})'
 FRONT = r'(?:[εέιίηήυύ]|[αεου][ιί])'                   # front vowels: ε ι η υ αι ει οι υι (accented or not)
 KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a front vowel; not in γκ, κκ, σκ  (ASSUMPTION: edit me)
 
+# The κ of -ηκε or πλέκ-ει: only an inflectional ending follows it. Verbs keep this one.
+VERB_FINAL_KAPPA = R(r'[κΚ](?=(?:ε|έ|ες|ετε|ει|εί|εις|είς|είτε|εται|εσαι|εστε)$)')
+
+def palatalize(word:str, is_verb:bool) -> str:
+    kept = VERB_FINAL_KAPPA.search(word) if is_verb else None
+    kept_at = kept.start() if kept else None
+    return KAPPA.sub(lambda m: m.group() if m.start() == kept_at else keep_case(m.group(), 'τζ̆'), word)
+
 FRICATIVE = r''
 STOP = r''
 
 @rule
 def palatal_k(s):
     ## 77 Newton + 51! + 111!!!
-    ## Should not apply at final c of verb stem, such as in πλέκει. Might become easier to implement once we make the verb rules.
+    ## Verbs keep a κ that stands right before the ending (εγεννήθηκε, πλέκει).
     for t in s.find(not_=dict(upos='PROPN'), mwt=False):   # names untouched; words inside MWTs untouched (exceptions live here)
-        sub = lambda x: KAPPA.sub(lambda m: keep_case(m.group(), 'τζ̆'), x)
-        t.form, t.lemma = sub(t.form), sub(t.lemma)
+        is_verb = t.upos in ('VERB', 'AUX')
+        t.form, t.lemma = palatalize(t.form, is_verb), palatalize(t.lemma, is_verb)
 
 # ── verbs ──
 # Order matters: lexical, stem, augment, endings. All of them run after palatal_k, which would otherwise
