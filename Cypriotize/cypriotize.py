@@ -569,7 +569,6 @@ KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      ### contexts where the cl
 @rule
 def clitics_after_verb(s):
     # Newton p. 64-5
-    ## BUG : "Σας ευχαριστουμε" --> "ευχαριστούμεΣας" --> Because of "" marks and lack of space marker!!!!!!!
     if not s.find(**CLITIC):
         logging.info('No valid clitics')
         return
@@ -773,7 +772,7 @@ def tountos_tzeintos_mwt(s):
                                             mwt=False):
             continue
 
-        match_length = re.search(R(r'^(?i:τούτ)|^(?i:τζ̆ε[ιί])'), t.form).end()
+        match_length = re.search(R(r'^(?i:τού)|^(?i:τζ̆ε[ιί])'), t.form).end()
 
         final_form = f'{t.form[:match_length]}ν{t.next.form}'
 
