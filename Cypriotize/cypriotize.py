@@ -597,7 +597,7 @@ def clitics_after_verb(s):
 
 # the following two are restricted to DET, so they cannot affect relevant personal pronouns
 @rule
-def definite_articles(s):
+def definite_articles(s):                 #SOURCE: Newton's grammar
     # 3rd person singular accusative, feminine: τη / την → την
     for t in s.find(upos='DET', feats={'PronType': 'Art', 'Definite': 'Def','Case': 'Acc',
             'Number': 'Sing','Gender': 'Fem'},form=R(r'^(?i:τη|την)$')):
@@ -614,7 +614,7 @@ def definite_articles(s):
         inflect(t, 'τες')
 
 @rule
-def indefinite_articles_and_nums(s):
+def indefinite_articles_and_nums(s):           #SOURCE: Newton's grammar & Andreou's grammar
     # Singular nominative, feminine: μία / μια → μια
     for t in s.find(upos={'DET', 'NUM'}, feats={'Case': 'Nom', 'Number': 'Sing','Gender': 'Fem' }, form=R(r'^(?i:μία)$')):
         inflect(t, 'μια')
@@ -639,7 +639,7 @@ def indefinite_articles_and_nums(s):
         inflect(t, 'ενιού')
 
 @rule
-def personal_pronouns(s):
+def personal_pronouns(s):                #SOURCE: Newton's grammar
     # 1st and 2nd person singular accusative, stressed type: Forms ending in -α → -αν (e.g. εμένα → εμέναν, εσένα → εσέναν)
     for t in s.find(upos='PRON',feats={'Person': {'1', '2'},'Number': 'Sing','Case': 'Acc'},form=R(r'α$')):
         inflect(t, t.form + 'ν')
@@ -659,9 +659,11 @@ def personal_pronouns(s):
             'Gender': 'Fem','Case': 'Acc'},form=R(r'^(?i:τις)$')):
         inflect(t, 'τες')
 
+
+
 # All inflected forms of αυτός receive the Cypriot lemma τούτος
 @rule
-def demonstrative_pronouns(s):
+def demonstrative_pronouns(s):                                           #SOURCE: Newton's grammar & Andreou's grammar
     # Singular nominative, masculine: αυτός → τούτος
     for t in s.find( upos='PRON',lemma='αυτός', feats={ 'Person': '3','Number': 'Sing',
             'Gender': 'Masc','Case': 'Nom'}):
@@ -751,6 +753,18 @@ def demonstrative_pronouns(s):
         t.lemma = remove_e(t.lemma)
         if t.feats['Case'] == 'Acc':
             if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
+
+
+    #Demonstrative 'τέτοιος'--> 'τέθκοιος' (SOURCE: Andreou's grammar)
+    for t in s.find(upos={'PRON', 'DET'}, lemma='τέτοιος'):
+        t.form = keep_case(t.form, t.form[:2] + 'θκ' + t.form[3:])
+        t.lemma = 'τέθκοιος'
+        if t.prev: t.prev.form = no_elision(t.prev)
+
+        # Add final -ν to singular accusative forms ending in a vowel
+        if t.feats.get('Number') == 'Sing' and t.feats.get('Case') == 'Acc':
+            if VOWELS.find(t.form[-1]) > -1:
+                t.form += 'ν'
 
 @rule
 def phonological_mwt(s):
