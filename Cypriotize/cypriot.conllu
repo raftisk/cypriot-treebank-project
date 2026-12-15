@@ -2705,9 +2705,9 @@
 23	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-153
-# text = Μετά σκύβει, φκάλλει που μέσα έναν σακουλάτζ̆ιν με άσπρην σκόνην τζ̆αι επιδεικνύει το σε όλους μας.
+# text = Μετά σκύβει, φκάλλει που μέσα έναν σακουλούιν με άσπρην σκόνην τζ̆αι επιδεικνύει το σε όλους μας.
 # text_orig = Μετά σκύβει, βγάζει από μέσα ένα σακουλάκι με άσπρη σκόνη και το επιδεικνύει σε όλους μας.
-# rules = kai, apo, palatal_k, verb_lexical, final_nu, clitics_after_verb, indefinite_articles_and_nums
+# rules = kai, apo, diminutives, verb_lexical, final_nu, clitics_after_verb, indefinite_articles_and_nums
 1	Μετά	μετά	ADV	_	PronType=Dem	2	advmod	_	_
 2	σκύβει	σκύβω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
 3	,	,	PUNCT	_	_	4	punct	_	PunctType=Comm
@@ -2715,7 +2715,7 @@
 5	που	που	ADP	_	_	6	case	_	_
 6	μέσα	μέσα	ADV	_	_	4	obl	_	_
 7	έναν	ένας	DET	_	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	8	det	_	_
-8	σακουλάτζ̆ιν	σακούλα	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	4	obj	_	_
+8	σακουλούιν	σακούλα	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	4	obj	_	_
 9	με	με	ADP	_	_	11	case	_	_
 10	άσπρην	άσπρος	ADJ	_	Case=Acc|Gender=Fem|Number=Sing	11	amod	_	_
 11	σκόνην	σκόνη	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	8	nmod	_	_
@@ -2740,15 +2740,15 @@
 7	.	.	PUNCT	_	_	3	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-155
-# text = Η πόρτα του τζ̆ήπου έν' παιχνιδάτζ̆ιν για τον κλειδαράν τζ̆αι ανοίγει την αμέσως.
+# text = Η πόρτα του τζ̆ήπου έν' παιχνιδούιν για τον κλειδαράν τζ̆αι ανοίγει την αμέσως.
 # text_orig = Η πόρτα του κήπου είναι παιχνιδάκι για τον κλειδαρά και την ανοίγει αμέσως.
-# rules = kai, palatal_k, eimai, final_nu, clitics_after_verb
+# rules = kai, diminutives, palatal_k, eimai, final_nu, clitics_after_verb
 1	Η	ο	DET	_	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	2	det	_	_
 2	πόρτα	πόρτα	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	6	nsubj	_	_
 3	του	ο	DET	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_
 4	τζ̆ήπου	τζ̆ήπος	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
 5	έν'	είμαι	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	cop	_	_
-6	παιχνιδάτζ̆ιν	παιχνίδιν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	0	root	_	_
+6	παιχνιδούιν	παιχνίδιν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	0	root	_	_
 7	για	για	ADP	_	_	9	case	_	_
 8	τον	ο	DET	_	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	9	det	_	_
 9	κλειδαράν	κλειδαράς	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	6	obl	_	_
@@ -3512,12 +3512,12 @@
 8	.	.	PUNCT	_	_	6	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-198
-# text = Θωρεί το λαμπάτζ̆ιν που σβήννει στην συσκευήν τζ̆αι λαλεί μου:
+# text = Θωρεί το λαμπούιν που σβήννει στην συσκευήν τζ̆αι λαλεί μου:
 # text_orig = Βλέπει το λαμπάκι που σβήνει στη συσκευή και μου λέει:
-# rules = kai, palatal_k, verb_lexical, verb_nu_doubling, final_nu, clitics_after_verb, definite_articles
+# rules = kai, diminutives, verb_lexical, verb_nu_doubling, final_nu, clitics_after_verb, definite_articles
 1	Θωρεί	θωρώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 2	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	3	det	_	_
-3	λαμπάτζ̆ιν	λάμπα	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	1	obj	_	_
+3	λαμπούιν	λάμπα	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	1	obj	_	_
 4	που	που	PRON	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Rel	5	nsubj	_	_
 5	σβήννει	σβήννω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	acl:relcl	_	_
 6-7	στην	_	_	_	_	_	_	_	_
@@ -3786,11 +3786,11 @@
 11	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-211
-# text = Το βανάτζ̆ιν της σήμανσης φτάννει λλίον μετά που μας, αλλά περιμέννουμεν τζ̆αι το όχημαν της ιατροδικαστιτζ̆ής.
+# text = Το βανούιν της σήμανσης φτάννει λλίον μετά που μας, αλλά περιμέννουμεν τζ̆αι το όχημαν της ιατροδικαστιτζ̆ής.
 # text_orig = Το βανάκι της σήμανσης φτάνει λίγο μετά από μας, αλλά περιμένουμε και το όχημα της ιατροδικαστικής.
-# rules = kai, apo, palatal_k, verb_nu_doubling, verb_final_nu, ligos_llios, final_nu
+# rules = kai, apo, diminutives, palatal_k, verb_nu_doubling, verb_final_nu, ligos_llios, final_nu
 1	Το	ο	DET	_	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	2	det	_	_
-2	βανάτζ̆ιν	βαν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	5	nsubj	_	_
+2	βανούιν	βαν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	5	nsubj	_	_
 3	της	ο	DET	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
 4	σήμανσης	σήμανση	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_
 5	φτάννει	φθάννω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
@@ -6081,9 +6081,9 @@
 9	.	.	PUNCT	_	_	4	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-337
-# text = Όταν το φκάλλει, κρατά μιαν δέσμην που πενηντάρικα ευρώπουλα, τυλιγμένα με λαστιχάτζ̆ιν.
+# text = Όταν το φκάλλει, κρατά μιαν δέσμην που πενηντάρικα ευρώπουλα, τυλιγμένα με λαστιχούιν.
 # text_orig = Όταν το βγάζει, κρατάει μια δέσμη από πενηντάρικα ευρώπουλα, τυλιγμένα με λαστιχάκι.
-# rules = apo, palatal_k, verb_lexical, verb_contract, final_nu, indefinite_articles_and_nums
+# rules = apo, diminutives, verb_lexical, verb_contract, final_nu, indefinite_articles_and_nums
 1	Όταν	όταν	SCONJ	_	_	3	mark	_	_
 2	το	εγώ	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	3	obj	_	_
 3	φκάλλει	φκάλλω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	5	advcl	_	SpaceAfter=No
@@ -6097,7 +6097,7 @@
 11	,	,	PUNCT	_	_	12	punct	_	PunctType=Comm
 12	τυλιγμένα	τυλιγμένος	VERB	_	Case=Acc|Gender=Neut|Number=Plur|VerbForm=Part|Voice=Pass	10	amod	_	_
 13	με	με	ADP	_	_	14	case	_	_
-14	λαστιχάτζ̆ιν	λάστιχο	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	12	obl	_	SpaceAfter=No
+14	λαστιχούιν	λάστιχο	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	12	obl	_	SpaceAfter=No
 15	.	.	PUNCT	_	_	5	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-338
@@ -6148,9 +6148,9 @@
 11	.	.	PUNCT	_	_	2	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-341
-# text = Το υπόλοιπον καθιστικόν αποτελείται που δύο πολυθρόνες, στες δυο άκρες του παραθύρου που τζ̆οιτάζει στον δρόμον, τζ̆αι έναν χαμηλόν τραπεζάτζ̆ιν ανάμεσά τους.
+# text = Το υπόλοιπον καθιστικόν αποτελείται που δύο πολυθρόνες, στες δυο άκρες του παραθύρου που τζ̆οιτάζει στον δρόμον, τζ̆αι έναν χαμηλόν τραπεζούιν ανάμεσά τους.
 # text_orig = Το υπόλοιπο καθιστικό αποτελείται από δύο πολυθρόνες, στις δυο άκρες του παραθύρου που κοιτάζει στο δρόμο, και ένα χαμηλό τραπεζάκι ανάμεσά τους.
-# rules = kai, apo, palatal_k, final_nu, definite_articles, indefinite_articles_and_nums
+# rules = kai, apo, diminutives, palatal_k, final_nu, definite_articles, indefinite_articles_and_nums
 1	Το	ο	DET	_	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	3	det	_	_
 2	υπόλοιπον	υπόλοιποςν	ADJ	_	Case=Nom|Gender=Neut|Number=Sing	3	amod	_	_
 3	καθιστικόν	καθιστικόν	NOUN	_	Case=Nom|Gender=Neut|Number=Sing	4	nsubj	_	_
@@ -6176,7 +6176,7 @@
 21	τζ̆αι	τζ̆αι	CCONJ	_	_	24	cc	_	_
 22	έναν	ένας	DET	_	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	24	det	_	_
 23	χαμηλόν	χαμηλός	ADJ	_	Case=Acc|Gender=Neut|Number=Sing	24	amod	_	_
-24	τραπεζάτζ̆ιν	τραπέζι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	12	conj	_	_
+24	τραπεζούιν	τραπέζι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	12	conj	_	_
 25	ανάμεσά	ανάμεσα	ADV	_	_	24	advmod	_	_
 26	τους	εγώ	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	25	obl	_	SpaceAfter=No
 27	.	.	PUNCT	_	_	4	punct	_	PunctType=Peri
@@ -6783,11 +6783,11 @@
 24	.	.	PUNCT	_	_	21	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-374
-# text = Το τραπεζάτζ̆ιν ανάμεσά τους έν' τζ̆αι αυτό εξοχικόν, με έναν άδειον βάζον για λουλούδια πάνω του.
+# text = Το τραπεζούιν ανάμεσά τους έν' τζ̆αι αυτό εξοχικόν, με έναν άδειον βάζον για λουλούδια πάνω του.
 # text_orig = Το τραπεζάκι ανάμεσά τους είναι κι αυτό εξοχικό, με ένα άδειο βάζο για λουλούδια πάνω του.
-# rules = kai, palatal_k, eimai, final_nu, indefinite_articles_and_nums
+# rules = kai, diminutives, eimai, final_nu, indefinite_articles_and_nums
 1	Το	ο	DET	_	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	2	det	_	_
-2	τραπεζάτζ̆ιν	τραπέζιν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	8	nsubj	_	_
+2	τραπεζούιν	τραπέζιν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	8	nsubj	_	_
 3	ανάμεσά	ανάμεσα	ADV	_	_	2	advmod	_	_
 4	τους	εγώ	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	3	nmod	_	_
 5	έν'	είμαι	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	8	cop	_	_
@@ -8479,9 +8479,9 @@
 21	:	:	PUNCT	_	_	5	punct	_	PunctType=Colo
 
 # sent_id = el_gud-ud-train-471
-# text = Πρώτος εμφανίζεται ένας ευθυτενής εξηντάρης με άσπρα μαλλιά, σκούρον κοστούμιν, διανθισμένον με γραβάταν τζ̆αι μαντίλιν στο τσεπάτζ̆ιν του σακατζ̆ιού.
+# text = Πρώτος εμφανίζεται ένας ευθυτενής εξηντάρης με άσπρα μαλλιά, σκούρον κοστούμιν, διανθισμένον με γραβάταν τζ̆αι μαντίλιν στο τσεπούιν του σακατζ̆ιού.
 # text_orig = Πρώτος εμφανίζεται ένας ευθυτενής εξηντάρης με άσπρα μαλλιά, σκούρο κοστούμι, διανθισμένο με γραβάτα και μαντίλι στο τσεπάκι του σακακιού.
-# rules = kai, palatal_k, final_nu
+# rules = kai, diminutives, palatal_k, final_nu
 1	Πρώτος	πρώτος	ADJ	_	Case=Nom|Gender=Masc|Number=Sing|NumType=Ord	2	xcomp	_	_
 2	εμφανίζεται	εμφανίζω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
 3	ένας	ένας	DET	_	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	5	det	_	_
@@ -8502,7 +8502,7 @@
 18-19	στο	_	_	_	_	_	_	_	_
 18	σ	σε	ADP	_	_	20	case	_	_
 19	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	20	det	_	_
-20	τσεπάτζ̆ιν	τσέπη	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	17	nmod	_	_
+20	τσεπούιν	τσέπη	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	17	nmod	_	_
 21	του	ο	DET	_	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	22	det	_	_
 22	σακατζ̆ιού	σακάτζ̆ι	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	20	nmod	_	SpaceAfter=No
 23	.	.	PUNCT	_	_	2	punct	_	PunctType=Peri
@@ -13947,9 +13947,9 @@
 6	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-759
-# text = Ο μπαμπάς του είχεν έναν περιβόλιν τζ̆αι εφύτευκεν κρεμμυδάτζ̆ια τζ̆αι μαρούλια.
+# text = Ο μπαμπάς του είχεν έναν περιβόλιν τζ̆αι εφύτευκεν κρεμμυδούθτζ̆ια τζ̆αι μαρούλια.
 # text_orig = Ο μπαμπάς του είχε ένα περιβόλι και φύτευε κρεμμυδάκια και μαρούλια.
-# rules = kai, palatal_k, verb_eyko, syllabic_augment, verb_final_nu, final_nu, indefinite_articles_and_nums
+# rules = kai, diminutives, palatal_k, verb_eyko, syllabic_augment, verb_final_nu, final_nu, indefinite_articles_and_nums
 1	Ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	2	det	_	_
 2	μπαμπάς	μπαμπάς	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	4	nsubj	_	_
 3	του	εγώ	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	2	nmod	_	_
@@ -13958,7 +13958,7 @@
 6	περιβόλιν	περιβόλι	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	4	obj	_	_
 7	τζ̆αι	τζ̆αι	CCONJ	_	_	8	cc	_	_
 8	εφύτευκεν	φυτεύκω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	4	conj	_	_
-9	κρεμμυδάτζ̆ια	κρεμμύδι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Plur	8	obj	_	_
+9	κρεμμυδούθτζ̆ια	κρεμμύδι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Plur	8	obj	_	_
 10	τζ̆αι	τζ̆αι	CCONJ	_	_	11	cc	_	_
 11	μαρούλια	μαρούλι	NOUN	_	Case=Acc|Gender=Neut|Number=Plur	9	conj	_	SpaceAfter=No
 12	.	.	PUNCT	_	_	4	punct	_	PunctType=Peri
@@ -18805,9 +18805,9 @@
 5	...	...	PUNCT	_	_	1	punct	_	PunctType=Elip
 
 # sent_id = el_gud-ud-train-1003
-# text = Επιτέλους, έναν βράδυν που επέρασα το ήσυχα τζ̆αι μιαν νύχταν που ετζ̆οιμήθηκα σαν πουλάτζ̆ιν.
+# text = Επιτέλους, έναν βράδυν που επέρασα το ήσυχα τζ̆αι μιαν νύχταν που ετζ̆οιμήθηκα σαν πουλούιν.
 # text_orig = Επιτέλους, ένα βράδυ που το πέρασα ήσυχα και μια νύχτα που κοιμήθηκα σαν πουλάκι.
-# rules = kai, palatal_k, syllabic_augment, final_nu, clitics_after_verb, indefinite_articles_and_nums
+# rules = kai, diminutives, palatal_k, syllabic_augment, final_nu, clitics_after_verb, indefinite_articles_and_nums
 1	Επιτέλους	επιτέλους	ADV	_	_	4	advmod	_	SpaceAfter=No
 2	,	,	PUNCT	_	_	1	punct	_	PunctType=Comm
 3	έναν	ένας	DET	_	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	4	det	_	_
@@ -18822,7 +18822,7 @@
 12	που	που	PRON	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Rel	13	obj	_	_
 13	ετζ̆οιμήθηκα	τζ̆οιμάμαι	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Pass	11	acl:relcl	_	_
 14	σαν	σαν	ADP	_	_	15	case	_	_
-15	πουλάτζ̆ιν	πουλί	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	13	obl	_	SpaceAfter=No
+15	πουλούιν	πουλί	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	13	obl	_	SpaceAfter=No
 16	.	.	PUNCT	_	_	4	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1004
@@ -23174,9 +23174,9 @@
 8	.	.	PUNCT	_	_	5	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1233
-# text = Ρωτά την το παλικάριν με το μακόν μπλουζάτζ̆ιν.
+# text = Ρωτά την το παλικάριν με το μακόν μπλουζούιν.
 # text_orig = τη ρωτάει το παλικάρι με το μακό μπλουζάκι.
-# rules = palatal_k, verb_contract, final_nu, clitics_after_verb, personal_pronouns
+# rules = diminutives, verb_contract, final_nu, clitics_after_verb, personal_pronouns
 1	Ρωτά	ρωτώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 2	την	εγώ	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	1	obj	_	_
 3	το	ο	DET	_	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	4	det	_	_
@@ -23184,7 +23184,7 @@
 5	με	με	ADP	_	_	8	case	_	_
 6	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	8	det	_	_
 7	μακόν	μακό	ADJ	_	Case=Acc|Gender=Neut|Number=Sing	8	amod	_	_
-8	μπλουζάτζ̆ιν	μπλούζα	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	1	obl	_	SpaceAfter=No
+8	μπλουζούιν	μπλούζα	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	1	obl	_	SpaceAfter=No
 9	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1234
@@ -23213,9 +23213,9 @@
 19	.	.	PUNCT	_	_	6	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1235
-# text = Εν θωρώ ποιον άλλο λόγον εννά είχεν αυτό το ανθρωπάτζ̆ιν για να σκοτώσει τον Σωτηρόπουλο, εκτός που το να τον ληστέψει.
+# text = Εν θωρώ ποιον άλλο λόγον εννά είχεν αυτό το ανθρωπούιν για να σκοτώσει τον Σωτηρόπουλο, εκτός που το να τον ληστέψει.
 # text_orig = Δε βλέπω ποιον άλλο λόγο θα είχε αυτό το ανθρωπάκι για να σκοτώσει τον Σωτηρόπουλο, εκτός από το να τον ληστέψει.
-# rules = den, tha, apo, palatal_k, verb_lexical, verb_eyko, verb_nu_doubling, verb_final_nu, final_nu
+# rules = den, tha, apo, diminutives, verb_lexical, verb_eyko, verb_nu_doubling, verb_final_nu, final_nu
 1	Εν	εν	PART	_	Polarity=Neg	2	advmod	_	_
 2	θωρώ	θωρώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 3	ποιον	ποιος	DET	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Int	5	det	_	_
@@ -23225,7 +23225,7 @@
 7	είχεν	έχω	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	2	ccomp	_	_
 8	αυτό	αυτός	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	10	det	_	_
 9	το	ο	DET	_	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	10	det	_	_
-10	ανθρωπάτζ̆ιν	άνθρωποςν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	7	nsubj	_	_
+10	ανθρωπούιν	άνθρωποςν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	7	nsubj	_	_
 11	για	για	ADP	_	ExtPos=SCONJ	13	mark	_	_
 12	να	να	SCONJ	_	_	11	fixed	_	_
 13	σκοτώσει	σκοτώννω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	7	advcl	_	_
@@ -23482,9 +23482,9 @@
 5	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1250
-# text = Παίρνω τον τζ̆αι καθούμαστεν σε έναν απόμερον τραπεζάτζ̆ιν στο τζ̆υλιτζ̆είον.
+# text = Παίρνω τον τζ̆αι καθούμαστεν σε έναν απόμερον τραπεζούιν στο τζ̆υλιτζ̆είον.
 # text_orig = Τον παίρνω και καθόμαστε σε ένα απόμερο τραπεζάκι στο κυλικείο.
-# rules = kai, palatal_k, verb_passive, final_nu, clitics_after_verb, indefinite_articles_and_nums
+# rules = kai, diminutives, palatal_k, verb_passive, final_nu, clitics_after_verb, indefinite_articles_and_nums
 1	Παίρνω	παίρνω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 2	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	1	obj	_	_
 3	τζ̆αι	τζ̆αι	CCONJ	_	_	4	cc	_	_
@@ -23492,7 +23492,7 @@
 5	σε	σε	ADP	_	_	8	case	_	_
 6	έναν	ένας	DET	_	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	8	det	_	_
 7	απόμερον	απόμερος	ADJ	_	Case=Acc|Gender=Neut|Number=Sing	8	amod	_	_
-8	τραπεζάτζ̆ιν	τραπέζι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	4	obl	_	_
+8	τραπεζούιν	τραπέζι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	4	obl	_	_
 9-10	στο	_	_	_	_	_	_	_	_
 9	σ	σε	ADP	_	_	11	case	_	_
 10	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	11	det	_	_
@@ -26468,9 +26468,9 @@
 38	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1403
-# text = Μόλις ακούω το «γνωστός δημοσιογράφος», αρχίζουσιν να βαρούσιν όλα τα καμπανάτζ̆ια που έχω συγκεντρωμένα στο τζ̆εφάλιν μου.
+# text = Μόλις ακούω το «γνωστός δημοσιογράφος», αρχίζουσιν να βαρούσιν όλα τα καμπανούθτζ̆ια που έχω συγκεντρωμένα στο τζ̆εφάλιν μου.
 # text_orig = Μόλις ακούω το «γνωστός δημοσιογράφος», αρχίζουν να βαράνε όλα τα καμπανάκια που έχω συγκεντρωμένα στο κεφάλι μου.
-# rules = palatal_k, verb_contract, verb_3pl, final_nu
+# rules = diminutives, palatal_k, verb_contract, verb_3pl, final_nu
 1	Μόλις	μόλις	SCONJ	_	_	2	mark	_	_
 2	ακούω	ακούω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	9	advcl	_	_
 3	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	6	det	_	_
@@ -26484,7 +26484,7 @@
 11	βαρούσιν	βαρώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	9	xcomp	_	_
 12	όλα	όλος	DET	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Tot	14	det	_	_
 13	τα	ο	DET	_	Case=Nom|Definite=Def|Gender=Neut|Number=Plur|PronType=Art	14	det	_	_
-14	καμπανάτζ̆ια	καμπάνα	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Plur	11	nsubj	_	_
+14	καμπανούθτζ̆ια	καμπάνα	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Plur	11	nsubj	_	_
 15	που	που	PRON	_	Case=Acc|Gender=Neut|Number=Plur|PronType=Rel	17	obj	_	_
 16	έχω	έχω	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	17	aux	_	_
 17	συγκεντρωμένα	συγκεντρωμένος	VERB	_	Case=Nom|Gender=Neut|Number=Plur|VerbForm=Part|Voice=Pass	14	acl:relcl	_	_
@@ -27199,15 +27199,15 @@
 12	.	.	PUNCT	_	_	2	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1444
-# text = Ο Ασιάτης έν' έναν αδύνατον ανθρωπάτζ̆ιν, γύρω στα πενήντα.
+# text = Ο Ασιάτης έν' έναν αδύνατον ανθρωπούιν, γύρω στα πενήντα.
 # text_orig = Ο Ασιάτης είναι ένα αδύνατο ανθρωπάκι, γύρω στα πενήντα.
-# rules = palatal_k, eimai, final_nu, indefinite_articles_and_nums
+# rules = diminutives, eimai, final_nu, indefinite_articles_and_nums
 1	Ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	2	det	_	_
 2	Ασιάτης	Ασιάτης	ADJ	_	Case=Nom|Gender=Masc|Number=Sing	6	nsubj	_	_
 3	έν'	είμαι	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	cop	_	_
 4	έναν	ένας	DET	_	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	6	det	_	_
 5	αδύνατον	αδύνατοςν	ADJ	_	Case=Nom|Gender=Neut|Number=Sing	6	amod	_	_
-6	ανθρωπάτζ̆ιν	άνθρωποςν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	0	root	_	SpaceAfter=No
+6	ανθρωπούιν	άνθρωποςν	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Sing	0	root	_	SpaceAfter=No
 7	,	,	PUNCT	_	_	6	punct	_	PunctType=Comm
 8	γύρω	γύρω	ADV	_	_	6	advmod	_	_
 9-10	στα	_	_	_	_	_	_	_	_
@@ -27352,14 +27352,14 @@
 6	»	»	PUNCT	_	_	4	punct	_	PunctType=Quot
 
 # sent_id = el_gud-ud-train-1453
-# text = Στραβόξυλον τζ̆αι γραφειοκράτης πάσιν σετάτζ̆ιν, λαλώ μέσα μου.
+# text = Στραβόξυλον τζ̆αι γραφειοκράτης πάσιν σετούιν, λαλώ μέσα μου.
 # text_orig = Στραβόξυλο και γραφειοκράτης πάνε σετάκι, λέω μέσα μου.
-# rules = kai, palatal_k, verb_lexical, verb_3pl, final_nu
+# rules = kai, diminutives, verb_lexical, verb_3pl, final_nu
 1	Στραβόξυλον	στραβόξυλον	NOUN	_	Case=Nom|Gender=Neut|Number=Sing	4	nsubj	_	_
 2	τζ̆αι	τζ̆αι	CCONJ	_	_	3	cc	_	_
 3	γραφειοκράτης	γραφειοκράτης	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	1	conj	_	_
 4	πάσιν	πηαίννω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
-5	σετάτζ̆ιν	σετ	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	4	obj	_	SpaceAfter=No
+5	σετούιν	σετ	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	4	obj	_	SpaceAfter=No
 6	,	,	PUNCT	_	_	7	punct	_	PunctType=Comm
 7	λαλώ	λαλώ	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	4	conj	_	_
 8	μέσα	μέσα	ADV	_	_	7	advmod	_	_
@@ -27867,9 +27867,9 @@
 14	.	.	PUNCT	_	_	9	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1482
-# text = Ο Δημητρίου μπαίννει στο παιδικόν δωμάτιον τζ̆αι πηαίννει κατευθείαν στο κρεβατάτζ̆ιν, που το έχουσιν ξεστρώσει, τζ̆αι αναποδογυρίζει το στρώμαν.
+# text = Ο Δημητρίου μπαίννει στο παιδικόν δωμάτιον τζ̆αι πηαίννει κατευθείαν στο κρεβατούιν, που το έχουσιν ξεστρώσει, τζ̆αι αναποδογυρίζει το στρώμαν.
 # text_orig = Ο Δημητρίου μπαίνει στο παιδικό δωμάτιο και πηγαίνει κατευθείαν στο κρεβατάκι, που το έχουν ξεστρώσει, και αναποδογυρίζει το στρώμα.
-# rules = kai, palatal_k, verb_lexical, verb_nu_doubling, verb_3pl, final_nu
+# rules = kai, diminutives, verb_lexical, verb_nu_doubling, verb_3pl, final_nu
 1	Ο	ο	DET	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	2	det	_	_
 2	Δημητρίου	Δημητρίου	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	3	nsubj	_	_
 3	μπαίννει	μπαίννω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
@@ -27884,7 +27884,7 @@
 11-12	στο	_	_	_	_	_	_	_	_
 11	σ	σε	ADP	_	_	13	case	_	_
 12	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	13	det	_	_
-13	κρεβατάτζ̆ιν	κρεβάτι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	9	obl	_	SpaceAfter=No
+13	κρεβατούιν	κρεβάτι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	9	obl	_	SpaceAfter=No
 14	,	,	PUNCT	_	_	18	punct	_	PunctType=Comm
 15	που	που	PRON	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Rel	18	obj	_	_
 16	το	εγώ	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	18	expl	_	_
@@ -31035,9 +31035,9 @@
 4	.	.	PUNCT	_	_	1	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1657
-# text = «Πες το λοιπόν να τελειώννουμεν» επιμέννω, γιατί εν έχω όρεξην για κόγξες τζ̆αι τσαλιμάτζ̆ια.
+# text = «Πες το λοιπόν να τελειώννουμεν» επιμέννω, γιατί εν έχω όρεξην για κόγξες τζ̆αι τσαλιμούθτζ̆ια.
 # text_orig = «Πες το λοιπόν να τελειώνουμε» επιμένω, γιατί δεν έχω όρεξη για κόγξες και τσαλιμάκια.
-# rules = kai, den, palatal_k, verb_nu_doubling, verb_final_nu, final_nu
+# rules = kai, den, diminutives, palatal_k, verb_nu_doubling, verb_final_nu, final_nu
 1	«	«	PUNCT	_	_	2	punct	_	PunctType=Quot|SpaceAfter=No
 2	Πες	λέω	VERB	_	Aspect=Perf|Mood=Imp|Number=Sing|Person=2|VerbForm=Fin|Voice=Act	8	ccomp	_	_
 3	το	εγώ	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	2	obj	_	_
@@ -31054,7 +31054,7 @@
 14	για	για	ADP	_	_	15	case	_	_
 15	κόγξες	κόγξη	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	13	nmod	_	_
 16	τζ̆αι	τζ̆αι	CCONJ	_	_	17	cc	_	_
-17	τσαλιμάτζ̆ια	τσαλίμι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Plur	15	conj	_	SpaceAfter=No
+17	τσαλιμούθτζ̆ια	τσαλίμι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Plur	15	conj	_	SpaceAfter=No
 18	.	.	PUNCT	_	_	8	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1658
@@ -31241,9 +31241,9 @@
 29	.	.	PUNCT	_	_	6	punct	_	PunctType=Peri
 
 # sent_id = el_gud-ud-train-1666
-# text = Πλοίαρχοι ή μηχανιτζ̆οί, που εμετακομίσασιν σε άλλη εταιρείαν τζ̆αι πιστεύκουσιν ότι εννά φκάλουσιν κανένα δωράτζ̆ιν διά της απειλής.
+# text = Πλοίαρχοι ή μηχανιτζ̆οί, που εμετακομίσασιν σε άλλη εταιρείαν τζ̆αι πιστεύκουσιν ότι εννά φκάλουσιν κανένα δωρούιν διά της απειλής.
 # text_orig = Πλοίαρχοι ή μηχανικοί, που μετακόμισαν σε άλλη εταιρεία και πιστεύουν ότι θα βγάλουν κανένα δωράκι διά της απειλής.
-# rules = kai, tha, palatal_k, verb_lexical, verb_eyko, syllabic_augment, verb_3pl, final_nu
+# rules = kai, tha, diminutives, palatal_k, verb_lexical, verb_eyko, syllabic_augment, verb_3pl, final_nu
 1	Πλοίαρχοι	πλοίαρχος	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	0	root	_	_
 2	ή	ή	CCONJ	_	_	3	cc	_	_
 3	μηχανιτζ̆οί	μηχανικός	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	1	conj	_	SpaceAfter=No
@@ -31259,7 +31259,7 @@
 13	εννά	εννά	AUX	_	Tense=Fut	14	aux	_	_
 14	φκάλουσιν	φκάλλω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|VerbForm=Fin|Voice=Act	11	ccomp	_	_
 15	κανένα	κανένας	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Neg	16	det	_	_
-16	δωράτζ̆ιν	δώρο	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	14	obj	_	_
+16	δωρούιν	δώρο	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	14	obj	_	_
 17	διά	δια	ADP	_	_	19	case	_	_
 18	της	ο	DET	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	19	det	_	_
 19	απειλής	απειλή	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	14	obl	_	SpaceAfter=No
@@ -39338,12 +39338,12 @@
 # English_translation = leave someone sidelined
 # Gloss = leave.PRS.1SG in=DEF.ACC.SG.F corner.ACC.SG.F
 # MWE Token IDs = 19 20 21 22
-# text = Πήαιννε λοιπόν παιδάτζ̆ι μου να διαβάσεις καλά τουλάχιστο την φυλλάδαν σας τζ̆αι έλα μετά να κάνεις διάλογον τζ̆αι άσε στην γωνίαν τα περί ανωνυμίας.
+# text = Πήαιννε λοιπόν παιδούι μου να διαβάσεις καλά τουλάχιστο την φυλλάδαν σας τζ̆αι έλα μετά να κάνεις διάλογον τζ̆αι άσε στην γωνίαν τα περί ανωνυμίας.
 # text_orig = Πήγαινε λοιπόν παιδάκι μου να διαβάσεις καλά τουλάχιστο τη φυλλάδα σας και έλα μετά να κάνεις διάλογο και άσε στη γωνία τα περί ανωνυμίας.
-# rules = kai, palatal_k, verb_lexical, verb_nu_doubling, final_nu, definite_articles
+# rules = kai, diminutives, verb_lexical, verb_nu_doubling, final_nu, definite_articles
 1	Πήαιννε	πηαίννω	VERB	_	Aspect=Imp|Mood=Imp|Number=Sing|Person=2|VerbForm=Fin|Voice=Act	0	root	_	_
 2	λοιπόν	λοιπόν	INTJ	_	_	1	discourse	_	_
-3	παιδάτζ̆ι	παιδί	NOUN	_	Case=Voc|Degree=Dim|Gender=Neut|Number=Sing	1	vocative	_	_
+3	παιδούι	παιδί	NOUN	_	Case=Voc|Degree=Dim|Gender=Neut|Number=Sing	1	vocative	_	_
 4	μου	εγώ	PRON	_	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	3	nmod	_	_
 5	να	να	SCONJ	_	_	6	mark	_	_
 6	διαβάσεις	διαβάζω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=2|VerbForm=Fin|Voice=Act	1	advcl	_	_
@@ -40148,16 +40148,16 @@
 # English_translation = get the point
 # Gloss = enter.PRS.1SG in=DEF.ACC.SG.N meaning.ACC.SG.N
 # MWE Token IDs = 10 11 12 13
-# text = Τα παιδάτζ̆ια με μουσιτζ̆ήν τζ̆αι σχετικά τραγουδάτζ̆ια αρχίζουσιν να μπαίννουσιν στο νόημαν της χρήσιμης αυτής δράσης.
+# text = Τα παιδούθτζ̆ια με μουσιτζ̆ήν τζ̆αι σχετικά τραγουδούθτζ̆ια αρχίζουσιν να μπαίννουσιν στο νόημαν της χρήσιμης αυτής δράσης.
 # text_orig = Τα παιδάκια με μουσική και σχετικά τραγουδάκια αρχίζουν να μπαίνουν στο νόημα της χρήσιμης αυτής δράσης.
-# rules = kai, palatal_k, verb_nu_doubling, verb_3pl, final_nu
+# rules = kai, diminutives, palatal_k, verb_nu_doubling, verb_3pl, final_nu
 1	Τα	ο	DET	_	Case=Nom|Definite=Def|Gender=Neut|Number=Plur|PronType=Art	2	det	_	_
-2	παιδάτζ̆ια	παιδί	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Plur	8	nsubj	_	_
+2	παιδούθτζ̆ια	παιδί	NOUN	_	Case=Nom|Degree=Dim|Gender=Neut|Number=Plur	8	nsubj	_	_
 3	με	με	ADP	_	_	4	case	_	_
 4	μουσιτζ̆ήν	μουσιτζ̆ή	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	8	obl	_	_
 5	τζ̆αι	τζ̆αι	CCONJ	_	_	7	cc	_	_
 6	σχετικά	σχετικός	ADJ	_	Case=Acc|Gender=Neut|Number=Plur	7	amod	_	_
-7	τραγουδάτζ̆ια	τραγούδι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Plur	4	conj	_	_
+7	τραγουδούθτζ̆ια	τραγούδι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Plur	4	conj	_	_
 8	αρχίζουσιν	αρχίζω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
 9	να	να	SCONJ	_	_	10	mark	_	_
 10	μπαίννουσιν	μπαίννω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	8	xcomp	_	ParsemeMWE=1:VID
@@ -40637,9 +40637,9 @@
 # English_translation = be broke
 # Gloss = be.PRS.1SG broke.NOM.SG.M
 # MWE Token IDs = 6 7
-# text = Τωρά, αν έλαχεν να είσαστιν ρέστοι τζ̆αι άνεργοι, έχοντας όμως έναν σπιτάτζ̆ιν, η λύση υπάρχει
+# text = Τωρά, αν έλαχεν να είσαστιν ρέστοι τζ̆αι άνεργοι, έχοντας όμως έναν σπιτούιν, η λύση υπάρχει
 # text_orig = Τώρα, αν έλαχε να είστε ρέστοι και άνεργοι, έχοντας όμως ένα σπιτάκι, η λύση υπάρχει
-# rules = kai, adv_tora, palatal_k, verb_final_nu, eimai, final_nu, indefinite_articles_and_nums
+# rules = kai, adv_tora, diminutives, verb_final_nu, eimai, final_nu, indefinite_articles_and_nums
 1	Τωρά	τωρά	ADV	_	PronType=Dem	18	advmod	_	SpaceAfter=No
 2	,	,	PUNCT	_	_	4	punct	_	PunctType=Comm
 3	αν	αν	SCONJ	_	_	4	mark	_	_
@@ -40653,7 +40653,7 @@
 11	έχοντας	έχοντας	VERB	_	Aspect=Imp|VerbForm=Conv|Voice=Act	7	conj	_	_
 12	όμως	όμως	CCONJ	_	_	14	cc	_	_
 13	έναν	ένας	DET	_	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	14	det	_	_
-14	σπιτάτζ̆ιν	σπίτι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	11	obj	_	SpaceAfter=No
+14	σπιτούιν	σπίτι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	11	obj	_	SpaceAfter=No
 15	,	,	PUNCT	_	_	18	punct	_	PunctType=Comm
 16	η	ο	DET	_	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	17	det	_	_
 17	λύση	λύση	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	18	nsubj	_	_
@@ -44398,7 +44398,7 @@
 # MWE Token IDs = 5 6 7
 # text = Τωρά λοιπόν που όλα σε τάξην εμπήκασιν, παντρεύκουνται τζ̆αι το μωρούιν τους βαπτίζουσιν.
 # text_orig = Τώρα λοιπόν που όλα σε τάξη μπήκαν, παντρεύονται και το μωράκι τους βαπτίζουν.
-# rules = kai, adv_tora, diminutives, verb_eyko, verb_nu_doubling, syllabic_augment, verb_passive, verb_3pl, final_nu
+# rules = kai, adv_tora, diminutives, palatal_k, verb_eyko, verb_nu_doubling, syllabic_augment, verb_passive, verb_3pl, final_nu
 1	Τωρά	τωρά	ADV	_	PronType=Dem	7	advmod	_	_
 2	λοιπόν	λοιπόν	INTJ	_	_	7	discourse	_	_
 3	που	που	ADV	_	PronType=Rel	7	advmod	_	_
@@ -44410,7 +44410,7 @@
 9	παντρεύκουνται	παντρεύκω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
 10	τζ̆αι	τζ̆αι	CCONJ	_	_	14	cc	_	_
 11	το	ο	DET	_	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	12	det	_	_
-12	μωρούιν	μωρούι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	14	obj	_	_
+12	μωρούιν	μωράτζ̆ι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	14	obj	_	_
 13	τους	εγώ	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|Poss=Yes|PronType=Prs	12	nmod	_	_
 14	βαπτίζουσιν	βαπτίζω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	9	conj	_	SpaceAfter=No
 15	.	.	PUNCT	_	_	9	punct	_	PunctType=Peri
@@ -47126,10 +47126,10 @@
 23	υπάρχουσιν	υπάρχω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	11	ccomp	_	SpaceAfter=No
 24	.	.	PUNCT	_	_	11	punct	_	PunctType=Peri
 
-# text = Σε 45 λεπτά είχαμεν πιει μόλις έναν ποτηράτζ̆ιν κρασίν τζ̆αι εφύγαμεν στο πιτς φυτίλιν.
+# text = Σε 45 λεπτά είχαμεν πιει μόλις έναν ποτηρούιν κρασίν τζ̆αι εφύγαμεν στο πιτς φυτίλιν.
 # sent_id = el_gud-ud-train-2268
 # text_orig = Σε 45 λεπτά είχαμε πιει μόλις ένα ποτηράκι κρασί και φύγαμε στο πιτς φυτίλι.
-# rules = kai, palatal_k, verb_nu_doubling, syllabic_augment, verb_final_nu, final_nu, indefinite_articles_and_nums
+# rules = kai, diminutives, verb_nu_doubling, syllabic_augment, verb_final_nu, final_nu, indefinite_articles_and_nums
 1	Σε	σε	ADP	_	_	3	case	_	_
 2	45	45	NUM	_	Case=Acc|Gender=Neut|Number=Plur|NumType=Card	3	nummod	_	_
 3	λεπτά	λεπτά	NOUN	_	Case=Acc|Gender=Neut|Number=Plur	5	obl	_	_
@@ -47137,7 +47137,7 @@
 5	πιει	πίννω	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	0	root	_	_
 6	μόλις	μόλις	ADV	_	_	8	advmod	_	_
 7	έναν	ένας	DET	_	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	8	det	_	_
-8	ποτηράτζ̆ιν	ποτήρι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	5	obj	_	_
+8	ποτηρούιν	ποτήρι	NOUN	_	Case=Acc|Degree=Dim|Gender=Neut|Number=Sing	5	obj	_	_
 9	κρασίν	κρασί	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	8	nmod	_	_
 10	τζ̆αι	τζ̆αι	CCONJ	_	_	11	cc	_	_
 11	εφύγαμεν	τρώω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	5	conj	_	_

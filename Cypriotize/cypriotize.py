@@ -283,49 +283,95 @@ KAPPA = R(rf'(?<![γκσΓΚΣ])[κΚ](?={FRONT})')            # κ before a fro
 
 FRICATIVE = r''
 STOP = r''
+
+
+
 DIMINUTIVE_EXCEPTIONS = {
-            'κοπελίτσα': 'κοπελλούα',
-        }
+    'κοπελίτσα': 'κοπελλούα',
+    'κοπελίτσες': 'κοπελλούες',
+}
 
 DIMINUTIVE_NEUT = R(r'άκι$', re.I)
+DIMINUTIVE_NEUT_PL = R(r'άκια$', re.I)
+
 DIMINUTIVE_FEM = R(r'(ίτσα|ούλα)$', re.I)
+DIMINUTIVE_FEM_PL = R(r'(ίτσες|ούλες)$', re.I)
+
+MASC_DIMINUTIVES = {
+    'ανθρωπάκος': ('ανθρωπούι', 'Neut'),
+    'ανθρωπάκο': ('ανθρωπούι', 'Neut'),
+    'ανθρωπάκοι': ('ανθρωπούθκια', 'Neut'),
+    'ανθρωπάκους': ('ανθρωπούθκια', 'Neut'),
+}
+
 
 @rule
 def diminutives(s):
     """Convert Standard Greek diminutives to Cypriot."""
 
     for t in s.find(
-            upos='NOUN',
-            feats={'Number': 'Sing','Degree': 'Dim'},
-            mwt=False
-
+        upos='NOUN',
+        feats={
+            'Number': {'Sing', 'Plur'},
+            'Gender': {'Neut', 'Fem', 'Masc'},
+            'Degree': 'Dim'
+        },
+        mwt=False
     ):
 
+        form = t.form.lower()
+
         gender = t.feats.get('Gender')
+        number = t.feats.get('Number')
         case = t.feats.get('Case')
 
-        # Restrict to nominative, accusative and vocative
+        new_form = form
+        new_gender = gender
+
+        # Genitive transformations are not implemented yet
         if case not in {'Nom', 'Acc', 'Voc'}:
             continue
 
         # Lexical exceptions
-        if t.lemma.lower() in DIMINUTIVE_EXCEPTIONS:
-            new = DIMINUTIVE_EXCEPTIONS[t.lemma.lower()]
-            t.form = keep_case(t.form, new)
-            t.lemma = new
-            continue
+        if form in DIMINUTIVE_EXCEPTIONS:
+
+            new_form = DIMINUTIVE_EXCEPTIONS[form]
 
         # Neuter diminutives
-        if gender == 'Neut':
-            if DIMINUTIVE_NEUT.search(t.lemma):
-                t.form = DIMINUTIVE_NEUT.sub('ούι', t.form)
-                t.lemma = DIMINUTIVE_NEUT.sub('ούι', t.lemma)
+        elif gender == 'Neut':
+
+            if number == 'Sing':
+                new_form = DIMINUTIVE_NEUT.sub(
+                    'ούι', form
+                )
+            else:
+                new_form = DIMINUTIVE_NEUT_PL.sub(
+                    'ούθκια', form
+                )
 
         # Feminine diminutives
         elif gender == 'Fem':
-            if DIMINUTIVE_FEM.search(t.lemma):
-                t.form = DIMINUTIVE_FEM.sub('ούα', t.form)
-                t.lemma = DIMINUTIVE_FEM.sub('ούα', t.lemma)
+
+            if number == 'Sing':
+                new_form = DIMINUTIVE_FEM.sub(
+                    'ούα', form
+                )
+            else:
+                new_form = DIMINUTIVE_FEM_PL.sub(
+                    'ούες', form
+                )
+
+        # Masculine diminutives
+        elif gender == 'Masc':
+
+            if form in MASC_DIMINUTIVES:
+                new_form, new_gender = MASC_DIMINUTIVES[form]
+
+        # Update surface form and gender
+        # Preserve the original base lemma
+        if new_form != form:
+            t.form = keep_case(t.form, new_form)
+            t.feats['Gender'] = new_gender
 @rule
 def palatal_k(s):
     ## 77 Newton + 51! + 111!!!
@@ -413,8 +459,16 @@ GREEK_CONSONANTS = R(r'^[βγδζθκλμνξπρστφχψ]', re.I)
 AUGMENT_PREFIX = R(r'^[εέ]', re.I)
 
 @rule
+@rule
 def syllabic_augment(s):
-    """Preserve syllabic augment in past-tense verbs. See sent. 99, 148! """
+    """Preserve syllabic augment in past-tense verbs.
+
+    VM1: Prefix augment to the verb stem in past tenses.
+    VM2: Realise augment as ε.
+    Augment is optional for vowel-initial stems.
+
+    Newton (1972), VM1–VM2, pp. 73–74.
+    """
 
     for t in s.find(
         upos='VERB',
@@ -425,11 +479,10 @@ def syllabic_augment(s):
         mwt=False
     ):
 
-        # Only consonant-initial lemmas
-        if not GREEK_CONSONANTS.match(t.lemma):
+        if not t.form:
             continue
 
-        # Only consonant-initial forms
+        # Preserve existing augment and vowel-initial forms
         if not GREEK_CONSONANTS.match(t.form):
             continue
 
