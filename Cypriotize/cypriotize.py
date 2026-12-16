@@ -593,7 +593,11 @@ def clitics_after_verb(s):
         if verb.matches(upos="AUX") and not verb.matches(lemma="είμαι"):
             continue
         if any(verb.matches(children=c) for c in KEEP_BEFORE_IF_VERB_HAS_CHILD):
-            continue
+            if not verb.prev:
+                continue
+            two_words_ago = verb.prev.prev or None
+            if two_words_ago not in ('και', 'τζ̆αι'): ## exclusion --> A dynamic account of clitic positioning in Cypriot Greek, page 5 "An tze (*ton) ida ton."
+                continue
         cluster, t = [], verb.prev
         while t and t.head is verb and t.matches(**CLITIC): # gather all clitics positioned before their verb
             cluster.insert(0, t)
