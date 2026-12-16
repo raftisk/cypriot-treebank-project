@@ -318,7 +318,7 @@ def palatal_k(s):
 
 CHI = R(rf'(?<![γκσΓΚΣ])[χΧ](?={FRONT})')
 @rule
-def x_to_deep_s(s):
+def x_to_aspirated_s(s):
     ## 77 Newton + 51! + 111!!!
     ## Can apply at end of stem! However, only on colloquial or very common words...
     for t in s.find(not_=dict(upos='PROPN'), mwt=False):   # names untouched; words inside MWTs untouched (exceptions live here)
@@ -401,7 +401,8 @@ def verb_nu_doubling(s):
         if t.matches(**IMPERFECTIVE_STEM):
             t.form = NU_STEM.sub(r'\1νν', t.form)
 
-GREEK_CONSONANTS = R(r'^[βγδζθκλμνξπρστφχψ]', re.I)
+CONSONANTS = "βγδζθκλμνξπρστφχψ"
+GREEK_CONSONANTS = R(rf'^[{CONSONANTS}]', re.I)
 AUGMENT_PREFIX = R(r'^[εέ]', re.I)
 
 @rule
