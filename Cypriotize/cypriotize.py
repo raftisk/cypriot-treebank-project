@@ -275,6 +275,20 @@ def adv_poly(s): lex(s, 'πολύ', 'πολλά', upos='ADV')
 @rule
 def adv_tora(s): lex(s, 'τώρα', 'τωρά', upos='ADV')
 
+@rule
+def adv_edw(s): lex(s, 'εδώ', 'δαμαί', upos='ADV', where= lambda t: 'fixed' not in {
+                                                                        getattr(t.next, 'deprel', None),
+                                                                        getattr(t.prev, 'deprel', None),
+                                                                        t.deprel,
+                                                                    }, mwt=False)
+
+@rule
+def adv_ekei(s): lex(s, 'εκεί', 'τζ̆ειαμαί', upos='ADV', where= lambda t: 'fixed' not in {
+                                                                        getattr(t.next, 'deprel', None),
+                                                                        getattr(t.prev, 'deprel', None),
+                                                                        t.deprel,
+                                                                    }, mwt=False)
+
 #@rule
 #def adv_poly(s): lex(s, 'πολύ', 'πολλά', upos='ADV')
 DIPHTHONGS = r'[εαου][ίι]|[εαο][υύ]'
