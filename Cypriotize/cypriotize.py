@@ -189,6 +189,8 @@ def rule(f):
     return f          # rules run in the order they are defined, on every sentence
 
 def keep_case(old:str, new:str):
+    fully_upper = old[-1].isupper()
+    if fully_upper: return new.upper()
     return new[0].upper() + new[1:] if old[:1].isupper() else new
 
 def is_accented(_str:str):
@@ -762,19 +764,76 @@ def demonstrative_pronouns_and_det(s):
         if t.feats['Case'] == 'Acc':
             if VOWELS.find(t.form[-1]) > -1 : t.form += 'ν'
 
+CONSONANT_GROUPS = {
+    "voiceless_stops": ["π", "τ", "κ"],
+    "voiced_fricatives": ["β", "δ", "γ"],
+    "voiceless_fricatives": ["φ", "θ", "χ"],
+    "voiceless_sibilants": ["σ", "ς"],
+    "voiced_sibilants": ["ζ"],
+    "voiced_liquids": ["λ", "ρ"],
+    "voiced_nasals": ["μ", "ν"],
+    "double": ["ξ", "ψ"],
+}
+
+# Πρέπει να ρωτήσουμε κατά πόσο αυτές οι λέξεις είναι σωστές/επαρκείς
+EUPHONIC_TRIGGERS = ["τον", "την", "τις", "τες", "εν", "δεν", "μη", "μην", "αν", "εάν", "άμα", "άμαν"]
+
+def is_valid_cluster_for_euphonic(cluster, count_voiced_stops=True):
+    """The coverage of this filter is not perfect - e.g. does not differentiate [c] from [k].
+    However, it should be good enough for our purposes, since the rule itself is unlikely to have full
+    coverage in natural language."""
+
+    assert len(cluster) == 2
+
+    if cluster[0] not in CONSONANTS:
+        return False
+
+    if not count_voiced_stops:
+        if cluster in ("μπ", "ντ", "γκ", "γγ"):
+            return False
+
+    double = f"[{''.join(CONSONANT_GROUPS['double'])}]"
+    geminate_or_doubles = R(rf"^({CONSONANTS})\1+|^{double}", re.I)
+    voiced_sibilants = R(rf"^[{''.join(CONSONANT_GROUPS['voiced_sibilants'])}]|^τζ", re.I)
+
+    if re.match(geminate_or_doubles, cluster) or re.match(voiced_sibilants, cluster):
+        return True
+
+    if cluster[1] not in CONSONANTS: # since [0] is not double, if second letter is vowel, it is invalid
+        return False
+
+    comp1 = [(gr, c) for gr, con in CONSONANT_GROUPS.items() for c in con if cluster[0] == c][0]
+    comp2 = [(gr, c) for gr, con in CONSONANT_GROUPS.items() for c in con if cluster[len(comp1[1]):] == c][0]
+    type1 = comp1[0]
+    type2 = comp2[0]
+
+    if type1 == type2 or type1.startswith('voiceless') and type2.startswith('voiced'):
+        return False
+    return True
+
+@rule
+def euphonic_prothesis(s):
+    """Currently, this rule writes MGloss as euphonic-??? to avoid having to use a translation library."""
+    # Newton p. 83, 3.2.6
+    for v in s.find(upos='VERB', feats={'VerbForm': 'Fin'}, where= lambda x: is_valid_cluster_for_euphonic(x.form[:2])):
+        previous = v.prev.form if v.prev else None
+        if previous in EUPHONIC_TRIGGERS:
+            v.form = "ι-" + v.form
+            v.misc['MSeg'] = v.form
+            v.misc['MGloss'] = 'euphonic-???' ## I did not want to import a translation library, so I'm leaving as is for now.
+
 @rule
 def tountos_tzeintos_mwt(s):
     for t in s.find(upos={"DET", "PRON"},
                     form=R(r'^(?i:τούτ)|^(?i:τζ̆ε[ιί])'), mwt=False, # ε not followed by ι
                     ):
         #, feats = {'Polarity': 'Neg'}, any_ = True
-        if not t.next or not t.next.matches(feats={'PronType': 'Art'},
-                                            mwt=False):
+        if not t.next or not t.next.matches(feats={'PronType': 'Art'}):
             continue
 
         match_length = re.search(R(r'^(?i:τού)|^(?i:τζ̆ε[ιί])'), t.form).end()
 
-        final_form = f'{t.form[:match_length]}ν{t.next.form}'
+        final_form = keep_case(t.form, f'{t.form[:match_length]}ν{'τ'+t.next.form if t.next.form[0].lower() != 'τ' else t.next.form}')
 
         if "SpaceAfter" in t.next.misc:
             s.make_mwt([t, t.next], final_form,
