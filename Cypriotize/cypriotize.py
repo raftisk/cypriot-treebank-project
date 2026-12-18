@@ -795,7 +795,7 @@ CONSONANT_GROUPS = {
 }
 
 # Πρέπει να ρωτήσουμε κατά πόσο αυτές οι λέξεις είναι σωστές/επαρκείς
-EUPHONIC_TRIGGERS = ["τον", "την", "τις", "τες", "εν", "δεν", "μη", "μην", "αν", "εάν", "άμα", "άμαν"]
+EUPHONIC_TRIGGERS = ["τον", "την", "τις", "τες", "εν", "δεν", "μη", "μην", "αν", "εάν", "άμα"]
 
 def is_valid_cluster_for_euphonic(cluster, count_voiced_stops=True):
     """The coverage of this filter is not perfect - e.g. does not differentiate [c] from [k].
