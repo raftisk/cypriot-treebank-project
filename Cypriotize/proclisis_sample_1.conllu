@@ -1,0 +1,134 @@
+# sent_id = sample_1__1
+# text = Αν και τον είδα τις προάλλες , δεν μιλήσαμε .
+1	Αν	αν	SCONJ	_	ExtPos=SCONJ	4	mark	_	_
+2	και	και	CCONJ	_	_	1	fixed	_	_
+3	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	obj	_	_
+4	είδα	βλέπω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	9	advcl	_	_
+5	τις	ο	DET	_	Case=Acc|Definite=Def|ExtPos=ADV|Gender=Fem|Number=Plur|PronType=Art	4	advmod	_	_
+6	προάλλες	προάλλα	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	5	fixed	_	_
+7	,	,	PUNCT	_	_	4	punct	_	_
+8	δεν	δεν	PART	_	Polarity=Neg	9	advmod	_	_
+9	μιλήσαμε	μιώ	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+10	.	.	PUNCT	_	_	9	punct	_	_
+
+# sent_id = sample_1__2
+# text = Δεν γνωρίζω αν τον έκανε πέρα .
+1	Δεν	δεν	PART	_	Polarity=Neg	2	advmod	_	_
+2	γνωρίζω	γνωρίζω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	αν	αν	SCONJ	_	_	5	mark	_	_
+4	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	5	obj	_	_
+5	έκανε	κάνω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	2	ccomp	_	_
+6	πέρα	πέρα	ADV	_	_	5	advmod	_	_
+7	.	.	PUNCT	_	_	2	punct	_	_
+
+# sent_id = sample_1__3
+# text = Φοβάμαι μήπως και τον δω .
+1	Φοβάμαι	φοβούμαι	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
+2	μήπως	μήπως	SCONJ	_	ExtPos=SCONJ	5	mark	_	_
+3	και	και	CCONJ	_	_	2	fixed	_	_
+4	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	5	obj	_	_
+5	δω	βλέπω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|VerbForm=Fin|Voice=Act	1	advcl	_	_
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = sample_1__4
+# text = Ενώ το διάβαζε, είδε τον Γιώργο .
+1	Ενώ	ενώ	SCONJ	_	_	3	mark	_	_
+2	το	εγώ	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	3	obj	_	_
+3	διάβαζε,	διάβαζω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	4	advcl	_	_
+4	είδε	βλέπω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	τον	ο	DET	_	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	6	det	_	_
+6	Γιώργο	Γιώργος	PROPN	_	Case=Acc|Gender=Masc|Number=Sing	4	obj	_	_
+7	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = sample_1__5
+# text = Είπε ότι το διάβασε .
+1	Είπε	λέω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+2	ότι	ότι	SCONJ	_	_	4	mark	_	_
+3	το	εγώ	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	4	obj	_	_
+4	διάβασε	βλέπω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	1	ccomp	_	_
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = sample_1__6
+# text = Λυπάμαι που τον είδες .
+1	Λυπάμαι	λυπω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
+2	που	που	SCONJ	_	_	4	mark	_	_
+3	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	obj	_	_
+4	είδες	βλέπω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act	1	advcl	_	_
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = sample_1__7
+# text = Είπε ότι τον Γιάννη τον ξέρω .
+1	Είπε	λέω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+2	ότι	ότι	SCONJ	_	_	6	mark	_	_
+3	τον	ο	DET	_	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_
+4	Γιάννη	Γιάννης	PROPN	_	Case=Acc|Gender=Masc|Number=Sing	6	obj	_	_
+5	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	6	expl	_	_
+6	ξέρω	ξέρω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	1	ccomp	_	_
+7	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = sample_1__8
+# text = Μόλις τον είδα .
+1	Μόλις	μόλις	SCONJ	_	_	3	mark	_	_
+2	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	obj	_	_
+3	είδα	βλέπω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = sample_1__9
+# text = Αν τον δείτε, πείτε του ότι ήρθα .
+1	Αν	αν	SCONJ	_	_	3	mark	_	_
+2	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	obj	_	_
+3	δείτε,	βλέπω	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=2|VerbForm=Fin|Voice=Act	4	advcl	_	_
+4	πείτε	λέω	VERB	_	Aspect=Perf|Mood=Imp|Number=Plur|Person=2|VerbForm=Fin|Voice=Act	0	root	_	_
+5	του	εγώ	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	iobj	_	_
+6	ότι	ότι	SCONJ	_	_	7	mark	_	_
+7	ήρθα	έρχομαι	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	4	ccomp	_	_
+8	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = sample_1__10
+# text = Θέλω να τον δω .
+1	Θέλω	θέλω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+2	να	να	SCONJ	_	_	4	mark	_	_
+3	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	obj	_	_
+4	δω	βλέπω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|VerbForm=Fin|Voice=Act	1	ccomp	_	_
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = sample_1__11
+# text = Δεν τον ξέρω .
+1	Δεν	δεν	PART	_	Polarity=Neg	3	advmod	_	_
+2	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	obj	_	_
+3	ξέρω	ξέρω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+4	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = sample_1__12
+# text = Ποιος τον είδε ;
+1	Ποιος	ποιος	PRON	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Int	3	nsubj	_	_
+2	τον	εγώ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	obj	_	_
+3	είδε	βλέπω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	;	;	PUNCT	_	_	3	punct	_	_
+
+# sent_id = sample_1__13
+# text = Κάνε το .
+1	Κάνε	κάω	VERB	_	Aspect=Perf|Mood=Imp|Number=Sing|Person=2|VerbForm=Fin|Voice=Act	0	root	_	_
+2	το	ο	DET	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	1	obj	_	_
+3	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = sample_1__14
+# text = Πολλοί άνθρωποι το κάνουν σωστά .
+1	Πολλοί	πολλος	DET	_	Case=Nom|Gender=Masc|Number=Plur	2	det	_	_
+2	άνθρωποι	άνθρωπος	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	4	nsubj	_	_
+3	το	εγώ	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	4	obj	_	_
+4	κάνουν	κάνω	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+5	σωστά	σωστά	ADV	_	_	4	advmod	_	_
+6	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = sample_1__15
+# text = Έκανε τόση φασαρία ενώ δεν του είπα τίποτα .
+1	Έκανε	κάνω	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+2	τόση	τόσος	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	3	det	_	_
+3	φασαρία	φασαρία	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	1	obj	_	_
+4	ενώ	ενώ	SCONJ	_	_	7	mark	_	_
+5	δεν	δεν	PART	_	Polarity=Neg	7	advmod	_	_
+6	του	εγώ	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	iobj	_	_
+7	είπα	λέω	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	1	advcl	_	_
+8	τίποτα	τίποτα	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Neg	7	obj	_	_
+9	.	.	PUNCT	_	_	1	punct	_	_

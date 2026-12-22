@@ -13,6 +13,8 @@ from pathlib import Path
 import unicodedata
 import logging
 
+from certifi import where
+
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
 R = re.compile  # shorthand for regex filters:  form=R(r'^κ')
@@ -576,28 +578,44 @@ CLITIC = dict(upos='PRON', feats={'PronType': 'Prs', 'Poss': None},           # 
               form=R(rf'(?i)^({forms})$'), ## case-insensitive match
               deprel={'obj', 'iobj', 'obl', 'expl'}, mwt=False)
 REVERSE_CLUSTER = False            # μου το είπε → είπεν το μου (True) or είπε μου το (False)
-KEEP_BEFORE_IF_VERB_HAS_CHILD = [                      ### contexts where the clitic stays before the verb
-    dict(upos='SCONJ'),                    #   να μου πεις, ότι τους είπα
+MAINTAIN_PROCLISIS_IF_VERB_CHILDREN_ARE = [                      ### contexts where the clitic stays before the verb
+    dict(upos='SCONJ', where=lambda t: t.next and t.next.form not in ('και', 'τζ̆αι')),                    #   ότι τον ξέρω -> ότι  (αν και τον είδα -> αν τζαι είδα τον)
     dict(lemma={'θα', 'εννά', 'ας'}),                        #   εννά μου πει
-    dict(feats={'Polarity': 'Neg'}),                 #   negation: uncomment to keep εν μου το είπε
+    dict(feats={'Polarity': 'Neg'}, where=lambda t: t.next and t.next.form not in ('και', 'τζ̆αι')),                 #   negation: uncomment to keep εν μου το είπε
     dict(feats={'PronType': 'Int'})
 ]
 
 @rule
 def clitics_after_verb(s):
-    # Newton p. 64-5
+    """
+    Move pronominal clitics from before their verb to after it.
+
+    Cypriot Greek places clitic pronouns after the verb (Newton, pp. 64-5),
+    where Standard Greek has them before it, e.g. "τον είδα" -> "είδα τον".
+    For each verb (or the copula είμαι), the contiguous run of clitics
+    immediately preceding it and depending on it is collected as a cluster
+    and repositioned after the verb.
+
+    A verb is skipped when:
+      - the sentence contains no clitics;
+      - it is an auxiliary other than είμαι;
+      - it has a child in KEEP_BEFORE_IF_VERB_HAS_CHILD (a trigger that keeps
+        clitics proclitic) and is not preceded two words earlier by και/τζ̆αι
+        (cf. "An tze (*ton) ida ton", Stergios, Cypriot clitic positioning account, p. 5);
+      - no clitics directly precede it.
+
+    """
     if not s.find(**CLITIC):
         logging.info('No valid clitics')
         return
     for verb in s.find(upos={'VERB', 'AUX'}):
         if verb.matches(upos="AUX") and not verb.matches(lemma="είμαι"):
             continue
-        if any(verb.matches(children=c) for c in KEEP_BEFORE_IF_VERB_HAS_CHILD):
-            if not verb.prev:
-                continue
-            two_words_ago = verb.prev.prev or None
-            if two_words_ago not in ('και', 'τζ̆αι'): ## exclusion --> A dynamic account of clitic positioning in Cypriot Greek, page 5 "An tze (*ton) ida ton."
-                continue
+        if any(verb.matches(children=c) for c in MAINTAIN_PROCLISIS_IF_VERB_CHILDREN_ARE):
+            continue
+            #two_words_ago = verb.prev.prev.form or None
+            #if two_words_ago not in ('και', 'τζ̆αι'): ## exclusion --> A dynamic account of clitic positioning in Cypriot Greek, page 5 "An tze (*ton) ida ton."
+            #    continue
         cluster, t = [], verb.prev
         while t and t.head is verb and t.matches(**CLITIC): # gather all clitics positioned before their verb
             cluster.insert(0, t)
