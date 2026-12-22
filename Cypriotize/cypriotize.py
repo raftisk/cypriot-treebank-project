@@ -881,16 +881,17 @@ def tountos_tzeintos_mwt(s):
 
 
 @rule
-def ennen_mwt(s):
+def annen_ennen_mwt(s):
     for t in s.find(feats={'Polarity': 'Neg'},
-                    form=R(r'^(?i:εν)$'), mwt=False,  # ε not followed by ι
+                    form=R(r'^(?i:[εα]ν)$'), mwt=False,  # ε not followed by ι
                     ):
         # , feats = {'Polarity': 'Neg'}, any_ = True
         if not t.next or not t.next.matches(form=R(r"^(?i:έν')$"),
                                             mwt=False):
             continue
-
-        final_form = keep_case(t.form, f"έννεν'")
+        
+        l = 'αέ' if t.form[0].lower() in ('α', 'ά') else 'έε'
+        final_form = keep_case(t.form, f"{l[0]}νν{l[1]}ν'")
 
         if "SpaceAfter" in t.next.misc:
             s.make_mwt([t, t.next], final_form,
@@ -901,7 +902,10 @@ def ennen_mwt(s):
 
 @rule
 def phonological_mwt(s):
-    """This must fire after all rules."""
+    """
+    This must fire after all rules.
+    ...-ου ε-... -> ...-ο-...
+    """
     for t in s.find(not_=dict(upos={"DET", "PRON", "NOUN", "VERB"}),
                     form=R(r'(?i:ο[υύ])$'), mwt=False, # ε not followed by ι
                     ):
