@@ -882,14 +882,14 @@ def tountos_tzeintos_mwt(s):
 
 @rule
 def annen_ennen_mwt(s):
-    for t in s.find(feats={'Polarity': 'Neg'},
+    for t in s.find(upos={"SCONJ", "PART"},
                     form=R(r'^(?i:[εα]ν)$'), mwt=False,  # ε not followed by ι
                     ):
         # , feats = {'Polarity': 'Neg'}, any_ = True
         if not t.next or not t.next.matches(form=R(r"^(?i:έν')$"),
                                             mwt=False):
             continue
-        
+
         l = 'αέ' if t.form[0].lower() in ('α', 'ά') else 'έε'
         final_form = keep_case(t.form, f"{l[0]}νν{l[1]}ν'")
 
